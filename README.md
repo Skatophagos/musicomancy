@@ -37,7 +37,7 @@ Lines are read from the bottom up; each line is the interval between two neighbo
 Two settings sit at the top of the page.
 
 - **Tuning**: *sānfēn sǔnyì* (Pythagorean), twelve-tone equal temperament, or just intonation from the tonic.
-- **Huángzhōng =** C (256 Hz, the default), D (288 Hz) or F (341.33 Hz). The notes on the keyboard stay where they are; the *lǜ* names move, and the branches, stations and signs move with them.
+- **Huángzhōng =** any of the twelve notes; C = 256 Hz is the default. The notes on the keyboard stay where they are; the *lǜ* names move, and the branches, stations and signs move with them.
 
 ## What is from the sources and what is invented
 
@@ -55,7 +55,7 @@ Two settings sit at the top of the page.
 - Reading *yáng* and *yīn* as major and minor seconds, and *tiān*, *dì*, *rén* as fourth, major third and minor third.
 - Which lodge, province or *shǒu* goes with which chord. The lodge Jiǎo 角 is left out because it shares its name with the degree *jué* 角, and Jǐng 井 is called Dōngjǐng 東井 to keep it apart from the hexagram Jǐng.
 - The planets, asteroids, lunar nodes and zodiac signs attached to the degrees and the *lǜ*.
-- The pitch standard. Huángzhōng = C = 256 Hz by default, so that A = 432 Hz in the Pythagorean series; D = 288 Hz and F = 341.33 Hz come from the same chain of fifths and keep A at 432. C is the usual convention in modern writing, F goes back to Amiot (1779), who wrote the five notes from *gōng* as fa, sol, la, ut, ré, and D follows Japanese theory, where Huángzhōng answers to *ichikotsu* 壱越. The numbers are chosen for being round. The actual pitch of Huángzhōng changed from dynasty to dynasty and nothing is claimed about it.
+- The pitch standard. Huángzhōng = C = 256 Hz by default, so that A = 432 Hz in the Pythagorean series. It can be moved to any of the twelve notes; every setting takes its frequency from the one chain of fifths that runs through C = 256 and A = 432 Hz (D♭ 269.70, D 288, E♭ 303.41, E 319.64, F 341.33, G♭ 359.59, G 384, A♭ 404.54, A 432, B♭ 455.11, B 479.46), at a place from which eleven fifths upward still reach that A, so A stays at 432 Hz throughout. Four of the settings have a tradition behind them: C is the usual convention in modern writing; F goes back to Amiot (1779), who wrote the five notes from *gōng* as fa, sol, la, ut, ré; D follows Japanese theory, where Huángzhōng answers to *ichikotsu* 壱越; and A is the note that in Japan itself bears the name 黃鐘 (*ōshiki*), after the mode *ōshikichō* that ends on it (Hynes-Tawa 2021, n. 19, on both D and A). The rest are there for the sake of “what if”. The numbers are chosen for being round. The actual pitch of Huángzhōng changed from dynasty to dynasty and nothing is claimed about it.
 - A fifth line under the tetragram for the *biǎo*. The *Tàixuán* has no such line. Matching *tiān*, *dì*, *rén* with the three ways of cutting a whole tone is likewise this page’s own idea; Ṣafī al-Dīn used only the first.
 
 ## On the name
@@ -76,6 +76,7 @@ This page foretells nothing. It borrows the signs of divination to write music d
 - *Zhōulǐ* 周禮, “Chūnguān” 春官, Dàshī 大師, with the commentary of Zhèng Xuán 鄭玄; *Zuǒzhuàn* 左傳, Xiāng 襄 18.
 - *Jìnshū* 晉書, juàn 11, “Tiānwén zhì shàng” 天文志上 (the twelve stations and their branches).
 - Amiot, Joseph-Marie. 1779. *Mémoire sur la musique des Chinois, tant anciens que modernes*. Paris: Nyon.
+- Hynes-Tawa, Liam. 2021. “Tonic, Final, Kyū: Tonal Mappings in the Meiji Period and Beyond.” *Analytical Approaches to World Music* 9 (1).
 - Ṣafī al-Dīn al-Urmawī. *Kitāb al-Adwār* and *al-Risāla al-Sharafiyya* (thirteenth century). French translation in Rodolphe d’Erlanger, *La musique arabe*, vol. 3 (Paris: Geuthner, 1938).
 - Wright, Owen. 1978. *The Modal System of Arab and Persian Music, A.D. 1250–1300*. Oxford: Oxford University Press.
 
@@ -93,7 +94,7 @@ Built with the help of Claude (Anthropic).
 
 ### 中文簡介
 
-Musicomancy，以樂為占的一場遊戲：單一網頁，中英雙語，預設英文，頁首可切換。頁內的工具叫《易玄律譜》，用《周易》六十四卦記七聲音階（陽 = 大二度，陰 = 小二度），用《太玄》的爻記疊置和弦（天 = 純四度，地 = 大三度，人 = 小三度）；九州配三和弦，二十八宿（去角）配七和弦，八十一首配九和弦。五正聲配五星，五清聲配四顆小行星與黑月，二變配月交點，十二律配十二宮。黃鐘預設為 C = 256 Hz，也可定在 D（288 Hz）或 F（341.33 Hz）；律制可選三分損益、十二平均律、純律。十二律配十二宮按辰名對應（黃鐘 = 子 = 玄枵 = 寶瓶），另一種按日躔的算法見「凡例」。
+Musicomancy，以樂為占的一場遊戲：單一網頁，中英雙語，預設英文，頁首可切換。頁內的工具叫《易玄律譜》，用《周易》六十四卦記七聲音階（陽 = 大二度，陰 = 小二度），用《太玄》的爻記疊置和弦（天 = 純四度，地 = 大三度，人 = 小三度）；九州配三和弦，二十八宿（去角）配七和弦，八十一首配九和弦。五正聲配五星，五清聲配四顆小行星與黑月，二變配月交點，十二律配十二宮。黃鐘預設為 C = 256 Hz，也可定在十二個音的任何一個；律制可選三分損益、十二平均律、純律。十二律配十二宮按辰名對應（黃鐘 = 子 = 玄枵 = 寶瓶），另一種按日躔的算法見「凡例」。
 
 七個分頁：分析（鍵盤與發聲）、和弦譜、六十四卦、太玄、十二律、凡例、彩蛋。彩蛋一頁把薩菲丁（Ṣafī al-Dīn al-Urmawī）十七律裡五個全音的 3⁵ = 243 種切法，排成《太玄》的二百四十三表。
 

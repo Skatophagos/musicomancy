@@ -371,18 +371,24 @@ const LU0 = [
   {zh:'無射', py:'Wúyì',       zhi:'戌', zhiPy:'xū',   ci:'降婁', ciPy:'Xiánglóu', zod:'♈', zodZh:'白羊', zodEn:'Aries',       yang:true,  west:'A♯', b:10},
   {zh:'應鐘', py:'Yìngzhōng',  zhi:'亥', zhiPy:'hài',  ci:'娵訾', ciPy:'Jūzī',     zod:'♓', zodZh:'雙魚', zodEn:'Pisces',      yang:false, west:'B',  b:5}
 ];
-/* Huángzhōng may sit on C, D or F. Each choice takes its frequency from the same chain of fifths
-   (C 256, D 288, F 341.33 Hz), so A = 432 Hz belongs to all three series. */
-const HZ_OPTS = [{pc:0, f:256}, {pc:2, f:288}, {pc:5, f:1024 / 3}];
-const FIFTHS = 'FCGDAEB', FIFTH_POS = [1, 8, 3, 10, 5, 0, 7, 2, 9, 4, 11, 6];   // place of each pitch class on the line of fifths, F = 0
+/* Huángzhōng may sit on any of the twelve notes. Each takes its frequency from the one chain of fifths that runs
+   through C = 256 and A = 432 Hz, at a place (F♭ … A) from which eleven fifths upward still reach that A, so A is
+   432 Hz in every series. HZ_N[pc] = that place, counted in fifths from C. */
+const HZ_N = [0, -5, 2, -3, -8, -1, -6, 1, -4, 3, -2, -7];
+const FIFTHS = 'FCGDAEB', PLAIN = {'F♭':'E', 'C♭':'B', 'E♯':'F', 'B♯':'C', 'F♯♯':'G', 'C♯♯':'D'};
+// name of a place on the line of fifths, F = 0: … B♭ F C G D A E B F♯ …
+const spell = pos => FIFTHS[((pos % 7) + 7) % 7] + (pos < 0 ? '♭'.repeat(-Math.floor(pos / 7)) : '♯'.repeat(Math.floor(pos / 7)));
+const plain = s => PLAIN[s] || s;   // the key a far-fetched spelling falls on
+const HZ_OPTS = HZ_N.map((n, pc) => { let f = 256 * 3 ** n; while (f >= 512) f /= 2; while (f < 256) f *= 2; return {pc, f, name:plain(spell(n + 1))}; });
 let HZ_PC = 0, HZ_F = 256;
 const LU = [];
 function setHuangzhong(pc){
-  const o = HZ_OPTS.find(x => x.pc === pc) || HZ_OPTS[0];
+  const o = HZ_OPTS[pc] || HZ_OPTS[0];
   HZ_PC = o.pc; HZ_F = o.f;
   LU0.forEach((l, k) => {
-    const pos = FIFTH_POS[HZ_PC] + l.b;   // spell each lǜ by its step in the chain: E♯, not F, eleven fifths above C
-    LU[(k + HZ_PC) % 12] = Object.assign({}, l, {k, west:FIFTHS[pos % 7] + '♯'.repeat(Math.floor(pos / 7))});
+    const i = (k + HZ_PC) % 12, west = spell(HZ_N[HZ_PC] + 1 + l.b);   // spelled by its step in the chain: E♯, not F, eleven fifths above C
+    LU[i] = Object.assign({}, l, {k, west});
+    WEST[i] = plain(west);   // the names of the keys follow: B♭ rather than A♯ when the chain runs through the flats
   });
 }
 setHuangzhong(0);
@@ -1100,7 +1106,7 @@ function analyzeSheet(items){
 (() => {
 'use strict';
 /* SITE is null in the plain build; the published site passes {repo, version} and gets the kicker, the note on the name and the footer. */
-const SITE = {"repo": "https://github.com/Skatophagos/musicomancy", "version": "1.1.0"};
+const SITE = {"repo": "https://github.com/Skatophagos/musicomancy", "version": "1.2.0"};
 const LANG_KEY = 'yixuan-lang';
 let EN = true;
 try { if (localStorage.getItem(LANG_KEY) === 'zh') EN = false; } catch (e){}
@@ -1123,7 +1129,8 @@ const trim = (x, d) => Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)
 const hzHz = () => trim(HZ_F, 2);
 const hzLog = () => trim(Math.log2(HZ_F), 5);
 function hzLine(){
-  const a = LU[9];   // 落在 A 上的那一律：三種黃鐘之下 A 都是 432 Hz
+  const a = LU[9];   // 落在 A 上的那一律：不論黃鐘定在哪裡，A 都是 432 Hz
+  if (HZ_PC === 9) return L('黃鐘 = A = 432 Hz。', `Huángzhōng ${hz('黃鐘')} = A = 432 Hz.`);
   return L(`黃鐘 = ${WEST[HZ_PC]} = ${hzHz()} Hz，${a.zh} = A = 432 Hz。`,
     `Huángzhōng ${hz('黃鐘')} = ${WEST[HZ_PC]} = ${hzHz()} Hz, ${a.py} ${hz(a.zh)} = A = 432 Hz.`);
 }
@@ -1173,7 +1180,7 @@ function fillStatic(){
     '周易六十四卦記七聲音階，太玄八十一首記疊置和弦。五正聲配五星，五清聲配四顆小行星與黑月，二變配月交點；十二律配十二宮。' + hzLine(),
     `Heptatonic scales are written as the sixty-four hexagrams of the Zhōuyì ${hz('周易')}, stacked chords as the tetragrams of the Tàixuán ${hz('太玄')}. The five principal degrees take the five planets, the five qīng ${hz('清')} degrees take four asteroids and the Black Moon, and the two biàn ${hz('變')} degrees take the lunar nodes; the twelve lǜ ${hz('律')} take the twelve signs. ${hzLine()}`);
   $('#hzLabel').innerHTML = L('黃鐘 =', `Huángzhōng ${hz('黃鐘')} =`);
-  $('#hzSel').innerHTML = HZ_OPTS.map(o => `<option value="${o.pc}">${WEST[o.pc]} · ${trim(o.f, 2)} Hz</option>`).join('');
+  $('#hzSel').innerHTML = HZ_OPTS.map(o => `<option value="${o.pc}">${o.name} · ${trim(o.f, 2)} Hz</option>`).join('');
   $('#hzSel').value = String(HZ_PC);
   $('#tuningLabel').textContent = L('律制', 'Tuning');
   $('#tuning').innerHTML = [['py', '三分損益（生鐘分）', 'Sānfēn sǔnyì 三分損益 (Pythagorean)'], ['et', '十二平均律', '12-tone equal temperament'], ['ji', '純律（以主音為準）', 'Just intonation (from the tonic)']]
@@ -1795,10 +1802,10 @@ function renderLegend(){
     <p>${L('於是亢至女以天起，虛至畢以地起，觜至軫以人起。和弦標記仍按爻象：屬七和弦（地人人）為畢，小七和弦（人地人）為星，大七和弦（地人地）為昴。八十一首的名稱與編號不動，只在「太玄」頁提供伏羲式排列。',
       `So Kàng ${hz('亢')} to Nǚ ${hz('女')} begin with tiān, Xū ${hz('虛')} to Bì ${hz('畢')} with dì, and Zī ${hz('觜')} to Zhěn ${hz('軫')} with rén. The chord labels stay with their line patterns: the dominant seventh (dì rén rén) is Bì ${hz('畢')}, the minor seventh (rén dì rén) Xīng ${hz('星')}, the major seventh (dì rén dì) Mǎo ${hz('昴')}. The names and numbers of the eighty-one tetragrams are unchanged; the Tàixuán page only offers a Fúxī-style layout of them.`)}</p></article>
   <article class="card"><div class="ct">${L('附註 · 黃鐘定在哪個音', 'Note · the pitch of Huángzhōng')}</div>
-    <p>${L('頁首可以把黃鐘定在 C、D 或 F。C 是現代論著通行的記法。F 見於錢德明（Amiot，1779），他把宮、商、角、徵、羽寫作 fa、sol、la、ut、ré。D 是日本樂律的對應：黃鐘相當於壱越。三者都只是記法；歷代黃鐘的實際音高各不相同，本頁不作考定。',
-      `Huángzhōng can be set to C, D or F at the top of the page. C is the usual convention in modern writing. F goes back to Amiot (1779), who wrote the notes gōng, shāng, jué, zhǐ, yǔ as fa, sol, la, ut, ré. D follows Japanese theory, where Huángzhōng answers to ichikotsu ${hz('壱越')}. All three are ways of writing: the actual pitch of Huángzhōng changed from dynasty to dynasty, and nothing is claimed about it here.`)}</p>
-    <p class="note">${L('三個選項的頻率取自同一條五度鏈：C = 256、D = 288、F = 341.33 Hz，所以三分損益之下 A 都是 432 Hz。鍵盤上的音不動，動的是律名，以及跟著律名走的辰、次、宮。',
-      'The three options take their frequency from one chain of fifths: C = 256, D = 288, F = 341.33 Hz, so in the sānfēn sǔnyì series A is 432 Hz under all three. The notes on the keyboard stay where they are. What moves is the lǜ names, and with them the chén, the stations and the signs.')}</p></article>
+    <p>${L('頁首可以把黃鐘定在十二個音的任何一個，其中四個各有來歷。C 是現代論著通行的記法。F 見於錢德明（Amiot，1779），他把宮、商、角、徵、羽寫作 fa、sol、la、ut、ré。D 是日本樂律的對應：黃鐘相當於壱越。A 是日本叫做黃鐘（ōshiki）的那個音，得名於以它為主音的黃鐘調。其餘的音留給「假如」。歷代黃鐘的實際音高各不相同，本頁不作考定。',
+      `Huángzhōng can be set to any of the twelve notes at the top of the page. Four of them have a tradition behind them. C is the usual convention in modern writing. F goes back to Amiot (1779), who wrote the notes gōng, shāng, jué, zhǐ, yǔ as fa, sol, la, ut, ré. D follows Japanese theory, where Huángzhōng answers to ichikotsu ${hz('壱越')}. A is the note that in Japan bears the name ${hz('黃鐘')} (ōshiki), after the mode ōshikichō ${hz('黃鐘調')} that ends on it. The rest are there for the sake of “what if”. The actual pitch of Huángzhōng changed from dynasty to dynasty, and nothing is claimed about it here.`)}</p>
+    <p class="note">${L('每個選項的頻率都取自經過 C = 256、A = 432 Hz 的同一條五度鏈，所以三分損益之下 A 始終是 432 Hz。鍵盤上的音不動，動的是律名，以及跟著律名走的辰、次、宮。',
+      'Every option takes its frequency from the one chain of fifths that runs through C = 256 and A = 432 Hz, so in the sānfēn sǔnyì series A is 432 Hz whatever the setting. The notes on the keyboard stay where they are. What moves is the lǜ names, and with them the chén, the stations and the signs.')}</p></article>
   <article class="card"><div class="ct">${L('附註 · 十二律怎樣配十二宮', 'Note · how the signs are reckoned')}</div>
     <p>${L('律配月，月配辰：《史記·律書》「十一月也，律中黃鍾……其於十二子為子」。辰配次：《晉書·天文志》列十二次，玄枵「於辰在子」。次配宮：七政四餘與明清曆書以辰、次稱十二宮，子宮玄枵就是寶瓶。於是黃鐘 = 子 = 玄枵 = 寶瓶，大呂 = 丑 = 星紀 = 摩羯，以下逆著十二宮的次序走一圈。',
       `Each lǜ has a month and each month a chén ${hz('辰')}: the Shǐjì ${hz('史記')}, “Lǜshū” ${hz('律書')}, puts Huángzhōng in the eleventh month, which among the twelve branches is zǐ ${hz('子')}. Each chén has a station (cì ${hz('次')}): in the list of the Jìnshū ${hz('晉書')}, “Tiānwén zhì” ${hz('天文志')}, Xuánxiāo ${hz('玄枵')} is the station of zǐ. Each station has a sign: the qīzhèng sìyú ${hz('七政四餘')} astrologers and the Ming and Qing calendar books name the twelve signs by branch and station, and the house of zǐ, Xuánxiāo, is Aquarius. So Huángzhōng = zǐ = Xuánxiāo = Aquarius, Dàlǚ ${hz('大呂')} = chǒu ${hz('丑')} = Xīngjì ${hz('星紀')} = Capricorn, and so on, backwards through the zodiac.`)}</p>
