@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musicomancy · Yìxuán Lǜpǔ 易玄律譜</title>
+<meta name="description" content="Musicomancy: music written in the signs of divination. Scales as the sixty-four hexagrams of the Zhouyi, chords as the tetragrams of the Taixuan, with a keyboard, a lead-sheet reader and the 243 splittings of Safi al-Din’s seventeen-note scale. English / 中文.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Musicomancy · Yìxuán Lǜpǔ 易玄律譜">
+<meta property="og:description" content="Musicomancy: music written in the signs of divination. Scales as the sixty-four hexagrams of the Zhouyi, chords as the tetragrams of the Taixuan, with a keyboard, a lead-sheet reader and the 243 splittings of Safi al-Din’s seventeen-note scale. English / 中文.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23172029'/%3E%3Cpath d='M7 9h7m4 0h7M7 16h7m4 0h7M7 23h18' stroke='%23EE7366' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=LXGW+WenKai+TC&family=Noto+Sans+Symbols+2&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Layout: 鍵盤橫帶在上（像一排律管），分析結果以紙籤式卡片在下方鋪開；寬屏兩到三欄，手機單欄 */
+:root{
+  --paper:#ECEFEA; --surface:#F8F9F5; --ink:#1C2320; --muted:#5D6963; --rule:#C8D0C9;
+  --accent:#8F6B1C; --accent-soft:#EADFC2;
+  --yi:#BE3A2C; --xuan:#2A5596;
+  --key-w:#FCFDFA; --key-b:#25302B; --key-ink:#1C2320; --key-sel:#E3CC8E; --key-b-sel:#A07B25;
+  --key-edge:#C8D0C9; --key-label:#5D6963; --key-b-ink:#E8E3D2;
+  --wood:#3C7A55; --fire:#C0582F; --earth:#A9852A; --metal:#7E888D; --water:#2B3A47;
+  --f-display:"LXGW WenKai TC","Noto Serif TC","Songti TC",serif;
+  --f-hz:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-body:"Noto Serif","Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --f-sym:"Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols","Noto Sans Symbols",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#10161C; --surface:#172029; --ink:#E3E7E1; --muted:#97A39D; --rule:#2A3642;
+    --accent:#D8B55E; --accent-soft:#3B3424;
+    --yi:#EE7366; --xuan:#7EA9EE;
+    --key-w:#D7DCD5; --key-b:#0A0E12; --key-ink:#1C2320; --key-sel:#D8B55E; --key-b-sel:#B48E36;
+    --key-edge:#8E9893; --key-label:#4E5954; --key-b-ink:#E8E3D2;
+    --wood:#74C18F; --fire:#F08B63; --earth:#E0BD5F; --metal:#C8CFD3; --water:#8DB2D8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#10161C; --surface:#172029; --ink:#E3E7E1; --muted:#97A39D; --rule:#2A3642;
+  --accent:#D8B55E; --accent-soft:#3B3424;
+  --yi:#EE7366; --xuan:#7EA9EE;
+  --key-w:#D7DCD5; --key-b:#0A0E12; --key-ink:#1C2320; --key-sel:#D8B55E; --key-b-sel:#B48E36;
+  --key-edge:#8E9893; --key-label:#4E5954; --key-b-ink:#E8E3D2;
+  --wood:#74C18F; --fire:#F08B63; --earth:#E0BD5F; --metal:#C8CFD3; --water:#8DB2D8;
+  color-scheme:dark;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+html[lang="zh-Hant"] body{font-family:var(--f-hz)}
+.hz{font-family:var(--f-hz);font-style:normal}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 6px}
+.top-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+h1{font-family:var(--f-display);font-weight:400;font-size:42px;line-height:1.05;margin:0;letter-spacing:.06em;text-wrap:balance}
+h1 .hz{font-family:var(--f-display);font-size:.55em;letter-spacing:.1em;color:var(--muted);margin-left:.5em}
+.sub{color:var(--muted);font-size:14px;max-width:72ch;margin:8px 0 0}
+.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.kicker .hz{font-family:var(--f-hz);letter-spacing:.2em}
+.foot{display:flex;flex-wrap:wrap;gap:4px 20px;padding-block:14px 30px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted)}
+.foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.foot a:hover{color:var(--ink)}
+.tuning{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0;max-width:100%}
+.top-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;min-width:0;max-width:100%}
+select,input[type=text]{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:6px 8px;max-width:100%}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px;border-bottom:1px solid var(--rule)}
+nav.tabs a{color:var(--muted);text-decoration:none;padding:8px 0;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:18px 48px}
+.band{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.kb-scroll{overflow-x:auto;padding-bottom:4px}
+.kb{position:relative;display:flex;height:140px;user-select:none;-webkit-user-select:none}
+.key{position:relative;box-sizing:border-box;border:1px solid var(--key-edge);cursor:pointer;padding:0;font:inherit;color:var(--key-ink)}
+.key.white{width:34px;flex:0 0 34px;height:140px;background:var(--key-w);border-radius:0 0 4px 4px;border-left-width:0}
+.key.white:first-child{border-left-width:1px}
+.key.black{position:absolute;top:0;width:22px;height:88px;background:var(--key-b);border-color:var(--key-b);border-radius:0 0 3px 3px;z-index:2;color:var(--key-b-ink)}
+.key.white.on{background:var(--key-sel)}
+.key.black.on{background:var(--key-b-sel);border-color:var(--key-b-sel);color:var(--key-ink)}
+.key .kn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);writing-mode:vertical-rl;font-family:var(--f-hz);font-size:11px;letter-spacing:.1em;color:var(--key-label)}
+.key.on .kn{color:var(--key-ink)}
+.key .ko{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-family:var(--f-mono);font-size:10px;color:var(--key-label)}
+.key.black .kn{bottom:8px;writing-mode:horizontal-tb;font-size:10px;color:inherit;letter-spacing:0}
+.key.black .kn.kn-py{writing-mode:vertical-rl;font-family:var(--f-body);font-size:9px;bottom:6px}
+html[lang="en"] .key.white .kn{font-family:var(--f-body);font-size:10px;letter-spacing:.02em}
+.key.ref::after{content:"";position:absolute;left:50%;top:8px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--xuan)}
+.key.black.ref::after{background:var(--key-b-ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab{font-size:12px;letter-spacing:.14em;color:var(--muted);margin-right:4px}
+.btn{font:inherit;font-size:13.5px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);padding:5px 11px;border-radius:4px;cursor:pointer;line-height:1.4}
+.btn:hover{border-color:var(--accent)}
+.btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip{font:inherit;font-size:13px;border:1px solid var(--rule);background:transparent;color:var(--muted);padding:3px 8px;border-radius:999px;cursor:pointer}
+.chip.has{color:var(--ink);font-weight:600}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+form.parse{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+form.parse input{flex:1 1 220px;min-width:0}
+.err{color:var(--fire);font-size:13px}
+.results{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.card.span{grid-column:1/-1}
+.ct{font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.hl{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+.hl-name{font-family:var(--f-display);font-size:38px;line-height:1.1;letter-spacing:.04em}
+.hl-hz{font-family:var(--f-display);font-size:20px;color:var(--muted);letter-spacing:.12em}
+.hl-sub{font-size:15px;color:var(--muted)}
+.degs{display:flex;flex-wrap:wrap;gap:6px}
+.deg{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--rule);border-radius:4px;padding:2px 8px;font-size:14px}
+.sym{font-family:var(--f-sym);font-size:1.15em;line-height:1}
+.fig{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.fig svg{flex:0 0 auto}
+.fig > p, .fig > dl{flex:1 1 200px;min-width:0;margin:0}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px;min-width:0}
+dl.kv dt{color:var(--muted);white-space:nowrap}
+dl.kv dd{margin:0;min-width:0}
+.note{font-size:13px;color:var(--muted)}
+.warn{font-size:13.5px;border-left:3px solid var(--fire);padding:4px 10px;background:var(--accent-soft);margin:0}
+svg .ln.yi{fill:var(--yi)}
+svg .ln.xuan{fill:var(--xuan)}
+svg .ln.ghost{fill:none;stroke-width:1.4;stroke-dasharray:3 2}
+svg .ln.ghost.yi{stroke:var(--yi)}
+svg .ln.ghost.xuan{stroke:var(--xuan)}
+svg .ln.dim{opacity:.26}
+svg .dot{fill:var(--accent)}
+svg .hollow{fill:var(--surface);stroke:var(--muted);stroke-width:1.4}
+.tbl-wrap{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;font-size:13.5px;width:100%}
+th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap;vertical-align:middle}
+th{font-weight:600;font-size:12.5px;color:var(--muted)}
+td.num,th.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;font-size:12.5px}
+td.wrapcell{white-space:normal;min-width:16em}
+.el{display:inline-block;min-width:1.7em;text-align:center;border-radius:3px;padding:0 4px;font-size:12px;border:1px solid currentColor;line-height:1.5}
+.el.wood{color:var(--wood)} .el.fire{color:var(--fire)} .el.earth{color:var(--earth)} .el.metal{color:var(--metal)} .el.water{color:var(--water)}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:14px}
+.controls label{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;min-width:0;max-width:100%}
+.controls select{min-width:0;flex:0 1 auto}
+.ggrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+.ggrid.nine{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
+.gcard{font:inherit;text-align:left;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;cursor:pointer;color:var(--ink);display:flex;gap:10px;align-items:center;min-width:0}
+.ggrid.nine .gcard{flex-direction:column;align-items:flex-start}
+.gcard:hover{border-color:var(--accent)}
+.gcard .gt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gcard .gn{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.gcard .gm{font-size:12px;color:var(--muted);white-space:normal;line-height:1.35}
+.gcard.named .gm{color:var(--ink)}
+.gcard .gs{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.gcard .gd{font-size:11px;letter-spacing:.1em;color:var(--accent)}
+h2{font-family:var(--f-display);font-weight:400;font-size:26px;margin:28px 0 6px;letter-spacing:.04em}
+h2:first-child{margin-top:4px}
+.lead{color:var(--muted);font-size:14px;max-width:76ch;margin:0 0 12px}
+.legend{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.legend ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.legend p{margin:0}
+.formula{font-family:var(--f-mono);font-size:13px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;overflow-x:auto;white-space:pre}
+.empty{padding:28px 18px;text-align:center;color:var(--muted)}
+textarea{display:block;width:100%;box-sizing:border-box;min-height:11em;resize:vertical;font-family:var(--f-mono);font-size:14px;line-height:1.6;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;tab-size:4}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.help summary{cursor:pointer;font-size:13px;color:var(--muted)}
+details.help ul{margin:8px 0 0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+details.help code,.mono{font-family:var(--f-mono);font-size:12.5px}
+.sheet{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));margin-top:14px}
+.bar{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:6px 8px 8px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.barno{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.bar-items{display:flex;flex-wrap:wrap;gap:6px}
+.item{font:inherit;text-align:left;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:4px;padding:4px 6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 112px}
+.item:hover{border-color:var(--accent)}
+.item.playing{background:var(--accent-soft);border-color:var(--accent)}
+.item .sym-in{font-family:var(--f-mono);font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.item .nm{font-family:var(--f-display);font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.item .nm .hz{font-family:var(--f-display);font-size:.8em;color:var(--muted)}
+.item .lb,.item .gsc{font-size:12px;line-height:1.35;color:var(--muted);overflow-wrap:anywhere}
+.item .gsc b{font-weight:600;color:var(--ink)}
+.item .figs{display:flex;gap:10px;align-items:flex-end}
+.item .ctx{font-size:12px;color:var(--accent)}
+.item .out{font-size:12px;color:var(--fire)}
+.item.unknown{cursor:default}
+.item.unknown .sym-in{color:var(--fire);text-decoration:underline wavy var(--fire);text-underline-offset:3px}
+.item.nc{cursor:default;color:var(--muted)}
+.mode-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border-top:2px solid var(--accent);padding-top:8px;margin-top:6px}
+.mode-row:first-child{margin-top:0}
+.item.mode{flex:0 1 auto;flex-direction:row;align-items:center;gap:10px}
+.item.mode .gt{display:flex;flex-direction:column;gap:1px}
+.atlas{display:grid;grid-template-columns:max-content repeat(27,30px);gap:3px;min-width:max-content;align-items:center}
+.atlas.yx{grid-template-columns:max-content repeat(9,max-content);column-gap:10px}
+.atlas .grp{display:flex;gap:3px}
+.atlas .rl{font-family:var(--f-mono);font-size:11px;white-space:nowrap;color:var(--muted);padding-right:8px}
+.atlas .rl .hz{font-size:11px}
+.acell{box-sizing:border-box;width:30px;height:38px;padding:0;border:1px solid transparent;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:var(--paper)}
+.acell.chain{border-color:var(--wood)}
+.acell[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px}
+.acell svg{display:block}
+.egg-scale{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.egg-scale .ramp{display:flex;gap:2px}
+.egg-scale .ramp span{width:22px;height:12px;border-radius:2px;border:1px solid var(--rule)}
+.egg-scale .chainkey{display:inline-flex;align-items:center;gap:6px;margin-left:8px}
+.egg-scale .chainkey .acell{width:14px;height:12px;cursor:default;background:transparent}
+.ecode{font-family:var(--f-display);font-size:28px;letter-spacing:.1em;line-height:1.15}
+.ecode .hz{font-family:var(--f-display)}
+.ecode.small{font-family:var(--f-mono);font-size:16px;letter-spacing:.02em}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12.5px;border:1px solid var(--rule);border-radius:999px;padding:2px 9px;font-variant-numeric:tabular-nums}
+.badge.ok{border-color:var(--wood)}
+.badge b{font-weight:600}
+.enotes{display:flex;flex-wrap:wrap;gap:4px}
+.ent{font:inherit;font-family:var(--f-mono);font-size:12px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:4px;padding:3px 6px;cursor:pointer;text-align:center;line-height:1.25}
+.ent:hover{border-color:var(--accent)}
+.ent small{display:block;color:var(--muted);font-size:10.5px}
+.cstrip{display:flex;gap:3px;min-width:max-content}
+.cc{width:40px;box-sizing:border-box;border:1px solid var(--rule);border-radius:4px;padding:2px 0;text-align:center;font-family:var(--f-mono);font-size:11px;color:var(--muted);line-height:1.3}
+.cc small{display:block;font-size:10px}
+.cc.on{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.elist{display:flex;flex-direction:column;gap:5px}
+.elist h3{font-size:14px;font-weight:600;margin:8px 0 0}
+.elist h3:first-child{margin-top:0}
+.elist p{margin:0}
+.eitem{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13.5px;border-bottom:1px solid var(--rule);padding:3px 0}
+.btn.ebtn{font-size:12px;padding:1px 9px}
+.ebar{display:inline-block;height:8px;border-radius:2px;vertical-align:middle;margin-left:5px}
+table.etbl th,table.etbl td{padding:5px 5px}
+table.etbl th{white-space:normal;vertical-align:bottom;font-family:inherit}
+#view-egg .card ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px}
+#view-egg .card p{margin:0}
+@media (max-width:520px){ h1{font-size:34px} .hl-name{font-size:30px} .ggrid.nine .gcard{padding:8px} .item .nm{font-size:16px} }
+@media (prefers-reduced-motion:no-preference){ .btn,.chip,.gcard,.key{transition:background-color .12s,border-color .12s} }
+</style>
+</head>
+<body>
+<noscript><p style="max-width:40em;margin:2em auto;padding:0 16px">This page is drawn by JavaScript. Please enable it to use Musicomancy.</p></noscript>
+<header class="top wrap">
+  <div class="top-row">
+    <div>
+      <p class="kicker" id="pageKicker" hidden></p>
+      <h1 id="pageTitle"></h1>
+      <p class="sub" id="pageSub"></p>
+    </div>
+    <div class="top-ctl">
+      <label class="tuning" for="lang"><span>Language · <span class="hz" lang="zh-Hant">語言</span></span>
+        <select id="lang"><option value="en">English</option><option value="zh" lang="zh-Hant">中文（繁體）</option></select>
+      </label>
+      <label class="tuning" for="tuning"><span id="tuningLabel"></span>
+        <select id="tuning"></select>
+      </label>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="wrap">
+  <section class="view" id="view-analyze">
+    <div class="band">
+      <div class="kb-scroll"><div class="kb" id="kb" role="group"></div></div>
+      <div class="row"><span class="lab" id="lblExamples"></span><span class="row" id="presets"></span></div>
+      <form class="parse" id="parse">
+        <label class="lab" for="noteInput" id="lblInput"></label>
+        <input type="text" id="noteInput" autocomplete="off">
+        <button class="btn" type="submit" id="btnLoad"></button>
+        <button class="btn" type="button" id="clearBtn"></button>
+        <span class="err" id="parseErr" role="status"></span>
+      </form>
+      <div class="row"><span class="lab" id="lblRef"></span><span class="row" id="refChips"></span></div>
+    </div>
+    <div class="results" id="results" aria-live="polite"></div>
+  </section>
+
+  <section class="view" id="view-sheet" hidden>
+    <p class="lead" id="sheetLead"></p>
+    <div class="band">
+      <label class="lab" for="sheetInput" id="lblSheet"></label>
+      <textarea id="sheetInput" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+      <div class="row">
+        <button class="btn solid" type="button" id="sheetPlay"></button>
+        <button class="btn" type="button" id="sheetReset"></button>
+        <span class="note" id="sheetCount" role="status"></span>
+      </div>
+      <details class="help"><summary id="sheetHelpSum"></summary><div id="sheetHelp"></div></details>
+    </div>
+    <div class="sheet" id="sheetOut" aria-live="polite"></div>
+  </section>
+
+  <section class="view" id="view-gua" hidden>
+    <div class="controls">
+      <label for="guaTonic"><span id="lblGuaTonic"></span> <select id="guaTonic"></select></label>
+      <label for="guaOrder"><span id="lblGuaOrder"></span> <select id="guaOrder"></select></label>
+    </div>
+    <p class="lead" id="guaLead"></p>
+    <div class="ggrid" id="guaGrid"></div>
+  </section>
+
+  <section class="view" id="view-xuan" hidden>
+    <div class="controls">
+      <label for="xuanRoot"><span id="lblXuanRoot"></span> <select id="xuanRoot"></select></label>
+      <label for="xuanOrder"><span id="lblXuanOrder"></span> <select id="xuanOrder"></select></label>
+    </div>
+    <h2 id="hZhou"></h2>
+    <p class="lead" id="leadZhou"></p>
+    <div class="ggrid nine" id="zhouGrid"></div>
+    <h2 id="hSu"></h2>
+    <p class="lead" id="leadSu"></p>
+    <div class="ggrid" id="suGrid"></div>
+    <h2 id="hShou"></h2>
+    <p class="lead" id="leadShou"></p>
+    <div class="ggrid" id="shouGrid"></div>
+  </section>
+
+  <section class="view" id="view-lu" hidden>
+    <h2 id="hLu"></h2>
+    <p class="lead" id="leadLu"></p>
+    <div class="tbl-wrap" id="luTable"></div>
+    <h2 id="hSheng"></h2>
+    <p class="lead" id="leadSheng"></p>
+    <div class="tbl-wrap" id="shengTable"></div>
+    <h2 id="hTune"></h2>
+    <p class="lead" id="leadTune"></p>
+    <div class="tbl-wrap" id="tuneTable"></div>
+  </section>
+
+  <section class="view" id="view-legend" hidden>
+    <h2 id="hLegend"></h2>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="view" id="view-egg" hidden>
+    <h2 id="hEgg"></h2>
+    <p class="lead" id="leadEgg"></p>
+    <p class="lead" id="leadEgg2"></p>
+    <div class="band">
+      <div class="controls" style="margin:0">
+        <label for="eggOrder"><span id="lblEggOrder"></span> <select id="eggOrder"></select></label>
+      </div>
+      <div class="row"><span class="lab" id="lblEggMetric"></span><span class="row" id="eggMetrics"></span></div>
+      <div class="egg-scale" id="eggScale"></div>
+      <div class="kb-scroll"><div class="atlas" id="eggAtlas" role="group"></div></div>
+      <div class="row"><span class="lab" id="lblEggPicks"></span><span class="row" id="eggPicks"></span></div>
+    </div>
+    <div class="results">
+      <article class="card" id="eggDetail" aria-live="polite"></article>
+      <article class="card" id="eggLists"></article>
+      <article class="card" id="eggSafi"></article>
+      <article class="card" id="eggTrade"></article>
+      <article class="card" id="eggChord"></article>
+      <article class="card" id="eggNote"></article>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><div class="foot" id="pageFoot" hidden></div></footer>
+
+<script>
+/*CORE-START*/
+const LOG2_3 = Math.log2(3);
+const WEST = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const LU = [
+  {zh:'黃鐘', py:'Huángzhōng', zhi:'子', zhiPy:'zǐ',   ci:'玄枵', ciPy:'Xuánxiāo', zod:'♒', zodZh:'寶瓶', zodEn:'Aquarius',    yang:true,  west:'C',  b:0},
+  {zh:'大呂', py:'Dàlǚ',       zhi:'丑', zhiPy:'chǒu', ci:'星紀', ciPy:'Xīngjì',   zod:'♑', zodZh:'摩羯', zodEn:'Capricorn',   yang:false, west:'C♯', b:7},
+  {zh:'太簇', py:'Tàicù',      zhi:'寅', zhiPy:'yín',  ci:'析木', ciPy:'Xīmù',     zod:'♐', zodZh:'人馬', zodEn:'Sagittarius', yang:true,  west:'D',  b:2},
+  {zh:'夾鐘', py:'Jiāzhōng',   zhi:'卯', zhiPy:'mǎo',  ci:'大火', ciPy:'Dàhuǒ',    zod:'♏', zodZh:'天蠍', zodEn:'Scorpio',     yang:false, west:'D♯', b:9},
+  {zh:'姑洗', py:'Gūxiǎn',     zhi:'辰', zhiPy:'chén', ci:'壽星', ciPy:'Shòuxīng', zod:'♎', zodZh:'天秤', zodEn:'Libra',       yang:true,  west:'E',  b:4},
+  {zh:'仲呂', py:'Zhònglǚ',    zhi:'巳', zhiPy:'sì',   ci:'鶉尾', ciPy:'Chúnwěi',  zod:'♍', zodZh:'室女', zodEn:'Virgo',       yang:false, west:'E♯', b:11},
+  {zh:'蕤賓', py:'Ruíbīn',     zhi:'午', zhiPy:'wǔ',   ci:'鶉火', ciPy:'Chúnhuǒ',  zod:'♌', zodZh:'獅子', zodEn:'Leo',         yang:true,  west:'F♯', b:6},
+  {zh:'林鐘', py:'Línzhōng',   zhi:'未', zhiPy:'wèi',  ci:'鶉首', ciPy:'Chúnshǒu', zod:'♋', zodZh:'巨蟹', zodEn:'Cancer',      yang:false, west:'G',  b:1},
+  {zh:'夷則', py:'Yízé',       zhi:'申', zhiPy:'shēn', ci:'實沈', ciPy:'Shíchén',  zod:'♊', zodZh:'雙子', zodEn:'Gemini',      yang:true,  west:'G♯', b:8},
+  {zh:'南呂', py:'Nánlǚ',      zhi:'酉', zhiPy:'yǒu',  ci:'大梁', ciPy:'Dàliáng',  zod:'♉', zodZh:'金牛', zodEn:'Taurus',      yang:false, west:'A',  b:3},
+  {zh:'無射', py:'Wúyì',       zhi:'戌', zhiPy:'xū',   ci:'降婁', ciPy:'Xiánglóu', zod:'♈', zodZh:'白羊', zodEn:'Aries',       yang:true,  west:'A♯', b:10},
+  {zh:'應鐘', py:'Yìngzhōng',  zhi:'亥', zhiPy:'hài',  ci:'娵訾', ciPy:'Jūzī',     zod:'♓', zodZh:'雙魚', zodEn:'Pisces',      yang:false, west:'B',  b:5}
+];
+const ZHI = Array.from('子丑寅卯辰巳午未申酉戌亥');
+const ZHI_PY = ['zǐ','chǒu','yín','mǎo','chén','sì','wǔ','wèi','shēn','yǒu','xū','hài'];
+const SZF = ['1','2/3','8/9','16/27','64/81','128/243','512/729','1024/2187','4096/6561','8192/19683','32768/59049','65536/177147'];
+const PY = LU.map(l => { const b = l.b, k = Math.floor(b * LOG2_3 + 1e-9); return {b, a:-k, num:3 ** b, den:2 ** k, r:(3 ** b) / (2 ** k)}; });
+const JI = [1, 16/15, 9/8, 6/5, 5/4, 4/3, 45/32, 3/2, 8/5, 5/3, 9/5, 15/8];
+const SHENG = [
+  {zh:'宮',   py:'gōng',      sym:'♄', bodyZh:'土星',   bodyEn:'Saturn',          el:'土', kind:'正'},
+  {zh:'清宮', py:'qīnggōng',  sym:'⚳', bodyZh:'穀神星', bodyEn:'Ceres',           el:'土', kind:'清', noteZh:'穀神，薩圖恩之女；土爰稼穡', noteEn:'goddess of grain, daughter of Saturn; tǔ yuán jià sè 土爰稼穡'},
+  {zh:'商',   py:'shāng',     sym:'♀', bodyZh:'金星',   bodyEn:'Venus',           el:'金', kind:'正'},
+  {zh:'清商', py:'qīngshāng', sym:'⚴', bodyZh:'智神星', bodyEn:'Pallas',          el:'金', kind:'清', noteZh:'雅典娜的長矛', noteEn:'the spear of Athena'},
+  {zh:'角',   py:'jué',       sym:'♃', bodyZh:'木星',   bodyEn:'Jupiter',         el:'木', kind:'正'},
+  {zh:'清角', py:'qīngjué',   sym:'⚵', bodyZh:'婚神星', bodyEn:'Juno',            el:'木', kind:'清', noteZh:'朱庇特之妻；代紫炁（木餘）', noteEn:'wife of Jupiter; stands in for zǐqì 紫炁, the remainder of wood', yu:['紫炁','zǐqì']},
+  {zh:'變徵', py:'biànzhǐ',   sym:'☋', bodyZh:'降交點', bodyEn:'descending node', el:'火', kind:'變', noteZh:'羅睺（火餘）', noteEn:'luóhóu 羅睺, the remainder of fire', yu:['羅睺','luóhóu']},
+  {zh:'徵',   py:'zhǐ',       sym:'♂', bodyZh:'火星',   bodyEn:'Mars',            el:'火', kind:'正'},
+  {zh:'清徵', py:'qīngzhǐ',   sym:'⚶', bodyZh:'灶神星', bodyEn:'Vesta',           el:'火', kind:'清', noteZh:'維斯塔的火壇', noteEn:'the fire altar of Vesta'},
+  {zh:'羽',   py:'yǔ',        sym:'☿', bodyZh:'水星',   bodyEn:'Mercury',         el:'水', kind:'正'},
+  {zh:'清羽', py:'qīngyǔ',    sym:'⚸', bodyZh:'黑月',   bodyEn:'Black Moon',      el:'水', kind:'清', noteZh:'月孛（水餘），又稱閏', noteEn:'yuèbèi 月孛, the remainder of water; also called rùn 閏', yu:['月孛','yuèbèi']},
+  {zh:'變宮', py:'biàngōng',  sym:'☊', bodyZh:'升交點', bodyEn:'ascending node',  el:'土', kind:'變', noteZh:'計都（土餘）', noteEn:'jìdū 計都, the remainder of earth', yu:['計都','jìdū']}
+];
+const EL = {'土':{py:'tǔ', en:'earth', cls:'earth'}, '金':{py:'jīn', en:'metal', cls:'metal'}, '木':{py:'mù', en:'wood', cls:'wood'}, '火':{py:'huǒ', en:'fire', cls:'fire'}, '水':{py:'shuǐ', en:'water', cls:'water'}};
+const KIND_NAME = {'正':['正聲','zhèngshēng 正聲'], '清':['清聲','qīngshēng 清聲'], '變':['變聲','biànshēng 變聲']};
+const TRI = {'乾':[1,1,1],'兌':[1,1,0],'離':[1,0,1],'震':[1,0,0],'巽':[0,1,1],'坎':[0,1,0],'艮':[0,0,1],'坤':[0,0,0]};
+const TRI_IMG = {'乾':['天','Tiān'],'兌':['澤','Zé'],'離':['火','Huǒ'],'震':['雷','Léi'],'巽':['風','Fēng'],'坎':['水','Shuǐ'],'艮':['山','Shān'],'坤':['地','Dì']};
+const GUA_RAW = [
+  ['乾','Qián','乾','乾'],['坤','Kūn','坤','坤'],['屯','Zhūn','坎','震'],['蒙','Méng','艮','坎'],
+  ['需','Xū','坎','乾'],['訟','Sòng','乾','坎'],['師','Shī','坤','坎'],['比','Bǐ','坎','坤'],
+  ['小畜','Xiǎoxù','巽','乾'],['履','Lǚ','乾','兌'],['泰','Tài','坤','乾'],['否','Pǐ','乾','坤'],
+  ['同人','Tóngrén','乾','離'],['大有','Dàyǒu','離','乾'],['謙','Qiān','坤','艮'],['豫','Yù','震','坤'],
+  ['隨','Suí','兌','震'],['蠱','Gǔ','艮','巽'],['臨','Lín','坤','兌'],['觀','Guān','巽','坤'],
+  ['噬嗑','Shìhé','離','震'],['賁','Bì','艮','離'],['剝','Bō','艮','坤'],['復','Fù','坤','震'],
+  ['无妄','Wúwàng','乾','震'],['大畜','Dàxù','艮','乾'],['頤','Yí','艮','震'],['大過','Dàguò','兌','巽'],
+  ['坎','Kǎn','坎','坎'],['離','Lí','離','離'],['咸','Xián','兌','艮'],['恆','Héng','震','巽'],
+  ['遯','Dùn','乾','艮'],['大壯','Dàzhuàng','震','乾'],['晉','Jìn','離','坤'],['明夷','Míngyí','坤','離'],
+  ['家人','Jiārén','巽','離'],['睽','Kuí','離','兌'],['蹇','Jiǎn','坎','艮'],['解','Xiè','震','坎'],
+  ['損','Sǔn','艮','兌'],['益','Yì','巽','震'],['夬','Guài','兌','乾'],['姤','Gòu','乾','巽'],
+  ['萃','Cuì','兌','坤'],['升','Shēng','坤','巽'],['困','Kùn','兌','坎'],['井','Jǐng','坎','巽'],
+  ['革','Gé','兌','離'],['鼎','Dǐng','離','巽'],['震','Zhèn','震','震'],['艮','Gèn','艮','艮'],
+  ['漸','Jiàn','巽','艮'],['歸妹','Guīmèi','震','兌'],['豐','Fēng','震','離'],['旅','Lǚ','離','艮'],
+  ['巽','Xùn','巽','巽'],['兌','Duì','兌','兌'],['渙','Huàn','巽','坎'],['節','Jié','坎','兌'],
+  ['中孚','Zhōngfú','巽','兌'],['小過','Xiǎoguò','震','艮'],['既濟','Jìjì','坎','離'],['未濟','Wèijì','離','坎']
+];
+const SCALE_RAW = {
+  '2212221':['Ionian · 自然大調（新音階）','Ionian (natural major; xīn yīnjiē 新音階)'],
+  '2122212':['Dorian','Dorian'],
+  '1222122':['Phrygian','Phrygian'],
+  '2221221':['Lydian（古音階）','Lydian (gǔ yīnjiē 古音階)'],
+  '2212212':['Mixolydian（清商音階）','Mixolydian (qīngshāng yīnjiē 清商音階)'],
+  '2122122':['Aeolian · 自然小調','Aeolian (natural minor)'],
+  '1221222':['Locrian','Locrian'],
+  '2122221':['Melodic minor · 旋律小調','Melodic minor'],
+  '1222212':['Dorian ♭2','Dorian ♭2'],
+  '2222121':['Lydian augmented','Lydian augmented'],
+  '2221212':['Lydian dominant','Lydian dominant'],
+  '2212122':['Mixolydian ♭6（Melodic major）','Mixolydian ♭6 (melodic major)'],
+  '2121222':['Locrian ♮2','Locrian ♮2'],
+  '1212222':['Altered','Altered'],
+  '2122131':['Harmonic minor · 和聲小調','Harmonic minor'],
+  '1221312':['Locrian ♮6','Locrian ♮6'],
+  '2213121':['Ionian ♯5','Ionian ♯5'],
+  '2131212':['Dorian ♯4','Dorian ♯4'],
+  '1312122':['Phrygian dominant','Phrygian dominant'],
+  '3121221':['Lydian ♯2','Lydian ♯2'],
+  '1212213':['Ultralocrian（Altered ♭♭7）','Ultralocrian (altered ♭♭7)'],
+  '2212131':['Harmonic major · 和聲大調','Harmonic major'],
+  '2121312':['Dorian ♭5','Dorian ♭5'],
+  '1213122':['Phrygian ♭4','Phrygian ♭4'],
+  '2131221':['Lydian ♭3','Lydian ♭3'],
+  '1312212':['Mixolydian ♭2','Mixolydian ♭2'],
+  '3122121':['Lydian augmented ♯2','Lydian augmented ♯2'],
+  '1221213':['Locrian ♭♭7','Locrian ♭♭7'],
+  '1222221':['Neapolitan major','Neapolitan major'],
+  '1222131':['Neapolitan minor','Neapolitan minor'],
+  '2222211':['Leading whole-tone','Leading whole-tone'],
+  '1312131':['Double harmonic','Double harmonic'],
+  '2131131':['Hungarian minor','Hungarian minor'],
+  '222222':['全音音階（六聲）','Whole-tone (six notes)'],
+  '22323':['五聲宮調式','Pentatonic, gōng 宮 mode'],
+  '23232':['五聲商調式','Pentatonic, shāng 商 mode'],
+  '32322':['五聲角調式','Pentatonic, jué 角 mode'],
+  '23223':['五聲徵調式','Pentatonic, zhǐ 徵 mode'],
+  '32232':['五聲羽調式','Pentatonic, yǔ 羽 mode'],
+  '21212121':['減音階（全-半）','Octatonic (whole–half)'],
+  '12121212':['減音階（半-全）','Octatonic (half–whole)'],
+  '321132':['藍調音階','Blues scale'],
+  '22122111':['Bebop 屬音階','Bebop dominant'],
+  '22121121':['Bebop 大調音階','Bebop major']
+};
+const SCALES = {};
+for (const [k, v] of Object.entries(SCALE_RAW)) SCALES[k.split('').join(',')] = {zh:v[0], en:v[1]};
+function scaleName(cyc){ return SCALES[cyc.join(',')] || null; }
+
+const GUA_BY_CODE = {};
+const GUA = GUA_RAW.map(([zh, py, up, low], i) => {
+  const lines = TRI[low].concat(TRI[up]);
+  const steps = lines.map(y => y ? 2 : 1);
+  const closing = 12 - steps.reduce((s, x) => s + x, 0);
+  const cum = [0];
+  steps.forEach(s => cum.push(cum[cum.length - 1] + s));
+  let v = 0;
+  lines.forEach((y, k) => { if (y) v += 2 ** (5 - k); });
+  const same = up === low;
+  const g = {kw:i + 1, zh, py, up, low, lines, steps, closing, cum, xt:64 - v, code:lines.join(''),
+    fullZh: same ? `${zh}為${TRI_IMG[up][0]}` : `${TRI_IMG[up][0]}${TRI_IMG[low][0]}${zh}`,
+    fullPy: same ? `${py} wéi ${TRI_IMG[up][1]}` : `${TRI_IMG[up][1]} ${TRI_IMG[low][1]} ${py}`,
+    ch:String.fromCodePoint(0x4DC0 + i), mode:scaleName(closing > 0 ? steps.concat([closing]) : steps)};
+  GUA_BY_CODE[g.code] = g;
+  return g;
+});
+
+const XUAN_ZH = Array.from('中周礥閑少戾上干𤕠羨差童增銳達交䎡傒從進釋格夷樂爭務事更斷毅裝眾密親斂彊睟盛居法應迎遇竈大廓文禮逃唐常度永昆減唫守翕聚積飾疑視沈內去晦瞢窮割止堅成䦯失劇馴將難勤養');
+const XUAN_PY = ['Zhōng','Zhōu','Xián','Xián','Shǎo','Lì','Shàng','Gān','Shū','Xiàn','Chā','Tóng','Zēng','Ruì','Dá','Jiāo','Ruǎn','Xī',
+  'Cóng','Jìn','Shì','Gé','Yí','Lè','Zhēng','Wù','Shì','Gēng','Duàn','Yì','Zhuāng','Zhòng','Mì','Qīn','Liǎn','Qiáng',
+  'Suì','Shèng','Jū','Fǎ','Yìng','Yíng','Yù','Zào','Dà','Kuò','Wén','Lǐ','Táo','Táng','Cháng','Dù','Yǒng','Kūn',
+  'Jiǎn','Jìn','Shǒu','Xī','Jù','Jī','Shì','Yí','Shì','Chén','Nèi','Qù','Huì','Méng','Qióng','Gē','Zhǐ','Jiān',
+  'Chéng','Zhì','Shī','Jù','Xún','Jiāng','Nán','Qín','Yǎng'];
+const XSEMI = [5, 4, 3];
+const XNAME = [['天','tiān'], ['地','dì'], ['人','rén']];
+const XUAN = XUAN_ZH.map((zh, v) => ({
+  n:v + 1, zh, py:XUAN_PY[v], vals:[v % 3, Math.floor(v / 3) % 3, Math.floor(v / 9) % 3, Math.floor(v / 27)],
+  ch:String.fromCodePoint(0x1D306 + v)
+}));
+function xuanIndex(vals4){ return 27 * vals4[3] + 9 * vals4[2] + 3 * vals4[1] + vals4[0] + 1; }
+const XUAN_LABEL = {
+  1:['純四度疊置','quartal stack'], 2:['{R}6/9','{R}6/9'], 10:['{R}9sus4','{R}9sus4'], 26:['{R}7♯9（屬七升九）','{R}7♯9'],
+  27:['{R}°9（減九）','{R}°9'], 28:['{R}m11（So What 和弦）','{R}m11 (the So What chord)'], 29:['{R}6/9♯11','{R}6/9♯11'],
+  44:['{R}maj7♯9','{R}maj7♯9'], 45:['{R}ø9（半減九）','{R}ø9'], 51:['{R}m9（小九）','{R}m9'], 53:['{R}9（屬九）','{R}9'],
+  63:['{R}°M9','{R}°M9'], 69:['{R}mM9','{R}mM9'], 71:['{R}maj9（大九）','{R}maj9'], 72:['{R}ø7♭9','{R}ø7♭9'],
+  77:['{R}maj9♯5','{R}maj9♯5'], 78:['{R}m7♭9','{R}m7♭9'], 80:['{R}7♭9','{R}7♭9']
+};
+// 九州：《淮南子·墬形訓》，上北下南、左西右東；橫行＝上爻，直列＝下爻。鍵為「下爻上爻」。
+const ZHOU = {
+  '00':{zh:'台', py:'Tái', dirZh:'西北', dirEn:'northwest', label:['四度疊置','quartal stack']},
+  '10':{zh:'泲', py:'Jǐ',  dirZh:'正北', dirEn:'north',     label:['小六和弦（小三和弦第一轉位）','minor triad, first inversion']},
+  '20':{zh:'薄', py:'Bó',  dirZh:'東北', dirEn:'northeast', label:['大六和弦（大三和弦第一轉位）','major triad, first inversion']},
+  '01':{zh:'弇', py:'Yǎn', dirZh:'正西', dirEn:'west',      label:['大四六和弦（大三和弦第二轉位）','major triad, second inversion']},
+  '11':{zh:'冀', py:'Jì',  dirZh:'正中', dirEn:'centre',    label:['增三和弦','augmented triad']},
+  '21':{zh:'陽', py:'Yáng',dirZh:'正東', dirEn:'east',      label:['小三和弦','minor triad']},
+  '02':{zh:'戎', py:'Róng',dirZh:'西南', dirEn:'southwest', label:['小四六和弦（小三和弦第二轉位）','minor triad, second inversion']},
+  '12':{zh:'次', py:'Cì',  dirZh:'正南', dirEn:'south',     label:['大三和弦','major triad']},
+  '22':{zh:'神', py:'Shén',dirZh:'東南', dirEn:'southeast', label:['減三和弦','diminished triad']}
+};
+const ZHOU_GRID = ['00','10','20','01','11','21','02','12','22'];
+// 二十八宿（去角），依伏羲（先天）次序配三爻：最下一爻變化最慢，最上一爻最快。標記按爻象，依原表。
+const SU_NAMES = [['亢','Kàng'],['氐','Dī'],['房','Fáng'],['心','Xīn'],['尾','Wěi'],['箕','Jī'],['斗','Dǒu'],['牛','Niú'],['女','Nǚ'],
+  ['虛','Xū'],['危','Wēi'],['室','Shì'],['壁','Bì'],['奎','Kuí'],['婁','Lóu'],['胃','Wèi'],['昴','Mǎo'],['畢','Bì'],
+  ['觜','Zī'],['參','Shēn'],['東井','Dōngjǐng'],['鬼','Guǐ'],['柳','Liǔ'],['星','Xīng'],['張','Zhāng'],['翼','Yì'],['軫','Zhěn']];
+const SU_LABEL = {
+  '天天天':['{R}m11 / 四度疊置','{R}m11 / quartal stack'],
+  '天天地':['{R}11sus2','{R}11sus2'],
+  '天天人':['{R}11♭9sus4','{R}11♭9sus4'],
+  '地天天':['{R}6/9','{R}6/9'],
+  '地天地':['{R}6addm2','{R}6addm2'],
+  '地天人':['［小六和弦］','[minor triad, first inversion, octave doubled]'],
+  '人天天':['{R}m♯5addm9','{R}m♯5addm9'],
+  '人天地':['［大六和弦］','[major triad, first inversion, octave doubled]'],
+  '人天人':['{R}mM7♯5','{R}mM7♯5'],
+  '天地天':['{R}6/9sus4','{R}6/9sus4'],
+  '天地地':['{R}6/11sus♭9','{R}6/11sus♭9'],
+  '天地人':['［大四六和弦］','[major triad, second inversion, octave doubled]'],
+  '地地天':['{R}addm9','{R}addm9'],
+  '地地地':['［增三和弦］','[augmented triad, octave doubled]'],
+  '地地人':['增大七和弦','augmented major seventh'],
+  '人地天':['［小三和弦］','[minor triad, octave doubled]'],
+  '人地地':['小大七和弦','minor-major seventh'],
+  '人地人':['小七和弦','minor seventh'],
+  '天人天':['{R}sus♭2/4add♯5','{R}sus♭2/4add♯5'],
+  '天人地':['［小四六和弦］','[minor triad, second inversion, octave doubled]'],
+  '天人人':['{R}M11♯5sus4','{R}M11♯5sus4'],
+  '地人天':['［大三和弦］','[major triad, octave doubled]'],
+  '地人地':['大七和弦','major seventh'],
+  '地人人':['屬七和弦','dominant seventh'],
+  '人人天':['減大七和弦','diminished major seventh'],
+  '人人地':['半減七和弦','half-diminished seventh'],
+  '人人人':['減七和弦','diminished seventh']
+};
+const SU = {};
+const SU_LIST = [];
+for (let b = 0; b < 3; b++) for (let m = 0; m < 3; m++) for (let t = 0; t < 3; t++){
+  const n = 9 * b + 3 * m + t + 1, vals = [b, m, t];
+  const s = {n, zh:SU_NAMES[n - 1][0], py:SU_NAMES[n - 1][1], vals, label:SU_LABEL[vals.map(v => '天地人'[v]).join('')]};
+  SU[vals.join('')] = s;
+  SU_LIST.push(s);
+}
+const INV_SUFFIX = [null, ['家','jiā'], ['部','bù'], ['州','zhōu'], ['方','fāng']];
+const IV_NAME = [['同度（第七音即八度）','unison (the seventh note is the octave)'],['小二度','minor second'],['大二度','major second'],['小三度','minor third'],['大三度','major third'],['純四度','perfect fourth'],['三全音','tritone'],['純五度','perfect fifth'],['小六度','minor sixth'],['大六度','major sixth'],['小七度','minor seventh'],['大七度','major seventh']];
+
+const pcOf = m => ((m % 12) + 12) % 12;
+function relSet(pcs, t){ return [...new Set(pcs.map(p => (p - t + 12) % 12))].sort((a, b) => a - b); }
+function cycOf(rel){ const st = []; for (let i = 0; i < rel.length - 1; i++) st.push(rel[i + 1] - rel[i]); st.push(12 - rel[rel.length - 1]); return st; }
+
+const KIND = {1:['yi','yin','陰','yīn'], 2:['yi','yang','陽','yáng'], 3:['xuan','ren','人','rén'], 4:['xuan','di','地','dì'], 5:['xuan','tian','天','tiān']};
+function decompose(d){
+  let best = null;
+  for (let k = 2; k <= 14 && !best; k++){
+    for (let n5 = 0; n5 <= k; n5++) for (let n4 = 0; n4 <= k - n5; n4++){
+      const n3 = k - n5 - n4;
+      if (5 * n5 + 4 * n4 + 3 * n3 !== d) continue;
+      if (!best || n5 < best[0]) best = [n5, n4, n3];
+    }
+  }
+  if (!best) return null;
+  const [n5, n4, n3] = best;
+  return [...Array(n4).fill(4), ...Array(n3).fill(3), ...Array(n5).fill(5)];
+}
+function lineOf(semi, extra){ const [sys, kind, zh, py] = KIND[semi]; return Object.assign({sys, kind, zh, py, semi}, extra || {}); }
+function intervalLines(d, bottomMidi){
+  if (d >= 1 && d <= 5) return [lineOf(d, {top:bottomMidi + d})];
+  const parts = decompose(d) || [];
+  let cur = bottomMidi;
+  return parts.map((p, i) => { cur += p; return lineOf(p, {top:cur, topHollow:i < parts.length - 1}); });
+}
+
+function pyFreq(m){ const pc = pcOf(m), oct = Math.floor((m - 60) / 12); return 256 * PY[pc].r * 2 ** oct; }
+function freqOf(m, tuning, tonicPc){
+  if (tuning === 'et') return 256 * 2 ** ((m - 60) / 12);
+  if (tuning === 'ji'){ const d = (pcOf(m) - tonicPc + 12) % 12; return pyFreq(m - d) * JI[d]; }
+  return pyFreq(m);
+}
+
+function guaOfRel(rel){
+  if (rel.length === 7){
+    const st = cycOf(rel).slice(0, 6);
+    if (st.every(s => s === 1 || s === 2)) return GUA_BY_CODE[st.map(s => s === 2 ? 1 : 0).join('')];
+  }
+  if (rel.length === 6 && cycOf(rel).every(s => s === 2)) return GUA_BY_CODE['111111'];
+  return null;
+}
+function analyzeScale(pcs, tonicPc){
+  const rel = relSet(pcs, tonicPc);
+  const cyc = cycOf(rel);
+  const rotations = [];
+  for (const p of [...new Set(pcs)].sort((a, b) => a - b)){
+    const g = guaOfRel(relSet(pcs, p));
+    if (g) rotations.push({tonic:p, gua:g});
+  }
+  return {rel, cyc, gua:guaOfRel(rel), name:scaleName(cyc), rotations};
+}
+function shapeOfVals(vals){
+  if (vals.length === 2){ const z = ZHOU[vals.join('')]; return {kind:'zhou', zh:z.zh, py:z.py, label:z.label, z}; }
+  if (vals.length === 3){ const s = SU[vals.join('')]; return {kind:'su', zh:s.zh, py:s.py, label:s.label, n:s.n}; }
+  if (vals.length === 4){ const x = XUAN[xuanIndex(vals) - 1]; return {kind:'shou', zh:x.zh, py:x.py, label:XUAN_LABEL[x.n] || null, n:x.n}; }
+  return null;
+}
+function analyzeVoicing(notes){
+  const iv = [];
+  for (let i = 0; i < notes.length - 1; i++) iv.push(notes[i + 1] - notes[i]);
+  const lines = [];
+  iv.forEach((d, i) => lines.push(...intervalLines(d, notes[i])));
+  const xuanOnly = iv.length >= 2 && iv.every(d => d >= 3 && d <= 5);
+  let shape = null;
+  if (xuanOnly){
+    const vals = iv.map(d => 5 - d);
+    shape = iv.length <= 4 ? shapeOfVals(vals) : {kind:'over'};
+  }
+  return {iv, lines, xuanOnly, shape};
+}
+function tertianStack(rel, allow){
+  const need = new Set(rel); need.delete(0);
+  const path = [];
+  function dfs(cur){
+    if (!need.size) return true;
+    for (const step of allow){
+      const nx = (cur + step) % 12;
+      if (need.has(nx)){ need.delete(nx); path.push(step); if (dfs(nx)) return true; path.pop(); need.add(nx); }
+    }
+    return false;
+  }
+  return dfs(0) ? path.slice() : null;
+}
+function finishRoot(root, st, bassPc, implied){
+  const order = [root]; st.forEach(s => order.push((order[order.length - 1] + s) % 12));
+  const inv = order.indexOf(bassPc);
+  const shape = shapeOfVals(st.map(s => 5 - s));
+  return {root, st, inv, implied, shape};
+}
+function detectRoot(pcs, bassPc, refPc, refSounding){
+  const uniq = [...new Set(pcs)];
+  if (!refSounding){
+    const rel = relSet(uniq.concat([refPc]), refPc);
+    const st = tertianStack(rel, [4, 3]) || tertianStack(rel, [4, 3, 5]);
+    if (!st || st.length < 2 || st.length > 4) return null;
+    return finishRoot(refPc, st, bassPc, true);
+  }
+  if (uniq.length < 3) return null;
+  for (const r of [bassPc].concat(uniq.filter(p => p !== bassPc))){
+    const st = tertianStack(relSet(uniq, r), [4, 3]);
+    if (st && st.length >= 2 && st.length <= 4) return finishRoot(r, st, bassPc, false);
+  }
+  return null;
+}
+function chordScales(rootPc, pcs){
+  const rel = relSet(pcs, rootPc);
+  const out = [];
+  for (const g of GUA){
+    const sc = new Set(g.cum.map(x => x % 12));
+    if (rel.every(x => sc.has(x))) out.push({g, bold:g.cum.slice(1).map(x => rel.includes(x % 12))});
+  }
+  out.sort((a, b) => a.g.xt - b.g.xt);
+  return out;
+}
+// ---------- 文字輸入：調式、和弦標記、和弦譜 ----------
+const S2T = {};
+(function(){
+  const pairs = '讼訟师師谦謙随隨蛊蠱临臨观觀贲賁剥剝复復颐頤过過离離恒恆遁遯壮壯晋晉损損渐漸归歸丰豐兑兌涣渙节節济濟为為调調钟鐘吕呂宾賓则則无無应應黄黃夹夾声聲宫宮阶階乐樂减減亚亞几幾蓝藍鲁魯双雙变變属屬奥奧爱愛';
+  const a = Array.from(pairs);
+  for (let i = 0; i < a.length; i += 2) S2T[a[i]] = a[i + 1];
+})();
+const toTrad = s => Array.from(String(s)).map(c => S2T[c] || c).join('');
+const stripTones = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+const LU_ALIAS = {};
+LU.forEach((l, i) => { LU_ALIAS[l.zh] = i; });
+[['大簇', 2], ['太蔟', 2], ['大蔟', 2], ['中呂', 5]].forEach(([k, v]) => { LU_ALIAS[k] = v; });
+const LU_KEYS = Object.keys(LU_ALIAS).sort((a, b) => b.length - a.length);
+const LETTER = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
+function accVal(s){ let v = 0; for (const c of s) v += (c === '#' || c === '♯' || c === '＃') ? 1 : (c === 'b' || c === '♭') ? -1 : 0; return v; }
+const accTxt = s => Array.from(s).map(c => (c === '#' || c === '♯' || c === '＃') ? '♯' : '♭').join('');
+// 根音：律名、B♭／Bb／bB／B♭、F#／#F
+function parseRootStr(s){
+  s = String(s);
+  const t = toTrad(s);
+  for (const k of LU_KEYS) if (t.startsWith(k)){ const pc = LU_ALIAS[k]; return {pc, len:k.length, txt:WEST[pc], lu:true}; }
+  let m = s.match(/^([#b♯♭＃]{1,2})([A-Ga-g])/);
+  if (m) return {pc:(LETTER[m[2].toUpperCase()] + accVal(m[1]) + 24) % 12, len:m[0].length, txt:m[2].toUpperCase() + accTxt(m[1])};
+  m = s.match(/^([A-Ga-g])([#b♯♭＃]{0,2})/);
+  if (m) return {pc:(LETTER[m[1].toUpperCase()] + accVal(m[2]) + 24) % 12, len:m[0].length, txt:m[1].toUpperCase() + accTxt(m[2])};
+  return null;
+}
+
+function normMode(s){
+  return stripTones(toTrad(s)).toLowerCase()
+    .replace(/♭/g, 'b').replace(/[♯＃]/g, '#').replace(/♮/g, 'n')
+    .replace(/natural/g, 'n').replace(/flat/g, 'b').replace(/sharp/g, '#').replace(/\+/g, '#')
+    .replace(/[\s\-–—_.·・()（）'’\/]/g, '')
+    .replace(/(scale|mode)$/, '');
+}
+const MODE_ALIAS_RAW = {
+  '2212221':['major','ionian','dur','majeur','maggiore','大調','自然大調','大音階','新音階','清樂音階','伊奧尼亞'],
+  '2122122':['minor','naturalminor','aeolian','moll','mineur','minore','小調','自然小調','小音階','愛奧利亞'],
+  '2122212':['dorian','多利亞','多利安'],
+  '1222122':['phrygian','弗里幾亞','弗里吉亞'],
+  '2221221':['lydian','利底亞','呂底亞','古音階','雅樂音階'],
+  '2212212':['mixolydian','mixo','混合利底亞','混合呂底亞','清商音階','燕樂音階'],
+  '1221222':['locrian','洛克里亞'],
+  '2122131':['harmonicminor','和聲小調'],
+  '2122221':['melodicminor','jazzminor','ascendingmelodicminor','旋律小調','爵士小調'],
+  '1222212':['dorianb2','phrygian#6','phrygiann6','phrygian6'],
+  '2222121':['lydianaugmented','lydianaug','lydian#5'],
+  '2221212':['lydiandominant','lydiandom','lydianb7','overtone','acoustic','mixolydian#11','mixolydian#4','泛音音階'],
+  '2212122':['mixolydianb6','mixolydianb13','mixob6','melodicmajor','aeoliandominant','hindu'],
+  '2121222':['locrian#2','locriann2','locrian2','locriann9','halfdiminished','aeolianb5'],
+  '1212222':['altered','alteredscale','altereddominant','superlocrian','diminishedwholetone','變化音階'],
+  '1221312':['locrian#6','locriann6','locrian6'],
+  '2213121':['ionian#5','ionianaugmented'],
+  '2131212':['dorian#4','dorian#11','ukrainiandorian'],
+  '1312122':['phrygiandominant','phrygianmajor','spanishphrygian','freygish'],
+  '3121221':['lydian#2','lydian#9'],
+  '1212213':['ultralocrian','superlocrianbb7','alteredbb7'],
+  '2212131':['harmonicmajor','和聲大調'],
+  '2121312':['dorianb5'],
+  '1213122':['phrygianb4'],
+  '2131221':['lydianb3'],
+  '1312212':['mixolydianb2'],
+  '3122121':['lydianaugmented#2','lydian#2#5'],
+  '1221213':['locrianbb7'],
+  '1222221':['neapolitanmajor','那不勒斯大調'],
+  '1222131':['neapolitanminor','那不勒斯小調'],
+  '2222211':['leadingwholetone'],
+  '1312131':['doubleharmonic','doubleharmonicmajor','byzantine','雙和聲'],
+  '2131131':['hungarianminor','gypsyminor','doubleharmonicminor','匈牙利小調'],
+  '222222':['wholetone','全音音階'],
+  '22323':['pentatonic','majorpentatonic','pentatonicmajor','五聲','五聲音階','宮調式','五聲宮調式','宮調','gongdiao'],
+  '23232':['商調式','五聲商調式','商調','shangdiao','egyptian','suspendedpentatonic'],
+  '32322':['角調式','五聲角調式','角調','juediao','jiaodiao','mangong'],
+  '23223':['徵調式','五聲徵調式','徵調','zhidiao','ritsusen'],
+  '32232':['minorpentatonic','pentatonicminor','羽調式','五聲羽調式','羽調','yudiao'],
+  '321132':['blues','bluesscale','布魯斯音階','藍調音階'],
+  '22122111':['bebopdominant','bebop'],
+  '22121121':['bebopmajor'],
+  '21212121':['wholehalf','wholehalfdiminished','diminishedwholehalf','wh'],
+  '12121212':['halfwhole','halfwholediminished','diminishedhalfwhole','dominantdiminished','hw']
+};
+const MODE_ALIAS = {};
+for (const [st, names] of Object.entries(MODE_ALIAS_RAW)) for (const nm of names) MODE_ALIAS[normMode(nm)] = st.split('').map(Number);
+// 「C maj」「A min」：只在根音後有空格時接受
+const SPACED_ALIAS = {maj:[2,2,1,2,2,2,1], min:[2,1,2,2,1,2,2]};
+
+const GUA_BY_NAME = {}, GUA_BY_PY = {}, GUA_BY_PY0 = {};
+GUA.forEach(g => {
+  [g.zh, g.fullZh].forEach(n => { GUA_BY_NAME[toTrad(n)] = g; GUA_BY_NAME[n] = g; });
+  [g.py, g.fullPy].forEach(p => {
+    const k = p.toLowerCase().normalize('NFC').replace(/\s+/g, '');
+    GUA_BY_PY[k] = g;
+    const k0 = stripTones(k);
+    (GUA_BY_PY0[k0] = GUA_BY_PY0[k0] || []).includes(g) || GUA_BY_PY0[k0].push(g);
+  });
+});
+function guaLookup(rest, toned){
+  const t = toTrad(rest).replace(/[\s·・\-]/g, '');
+  if (!t) return null;
+  if (toned){
+    const zh = t.replace(/(調式|調|卦)$/, '');
+    if (GUA_BY_NAME[zh]) return GUA_BY_NAME[zh];
+    const p = t.toLowerCase().normalize('NFC').replace(/(diào|diao|guà|gua|mode|scale)$/, '');
+    return GUA_BY_PY[p] || null;
+  }
+  const p0 = stripTones(t.toLowerCase()).replace(/(diao|gua|mode|scale)$/, '');
+  const hit = GUA_BY_PY0[p0];
+  return hit && hit.length === 1 ? hit[0] : null;
+}
+function relOfSteps(steps){ const rel = [0]; steps.slice(0, -1).forEach(x => rel.push(rel[rel.length - 1] + x)); return rel; }
+function parseMode(str){
+  const s = String(str).trim();
+  const r = parseRootStr(s); if (!r) return null;
+  const rest = s.slice(r.len);
+  if (!rest.trim()) return null;
+  const spaced = /^\s/.test(rest);
+  let gua = guaLookup(rest, true), steps = null;
+  if (!gua){
+    const key = normMode(rest);
+    steps = MODE_ALIAS[key] || (spaced ? SPACED_ALIAS[key] : null) || null;
+    if (!steps) gua = guaLookup(rest, false);
+  }
+  if (gua) steps = gua.closing ? gua.steps.concat([gua.closing]) : gua.steps.slice();
+  if (!steps) return null;
+  const rel = relOfSteps(steps);
+  return {kind:'mode', tonic:r.pc, tonicTxt:r.txt, steps, rel, gua:gua || guaOfRel(rel), name:scaleName(steps), text:s};
+}
+
+// 和弦性質。回傳相對根音的半音數（可大於 12），看不懂則回傳 null。
+function normQ(q){
+  return String(q).replace(/[\s()（）,，\[\]]/g, '')
+    .replace(/♭/g, 'b').replace(/[♯＃]/g, '#').replace(/[–—−]/g, '-')
+    .replace(/[øØ∅]7?/g, 'm7b5')
+    .replace(/[°º˚]/g, 'dim')
+    .replace(/[Δ∆△^](?=\d)/g, 'maj')
+    .replace(/[Δ∆△^]/g, 'maj7')
+    .replace(/6\/9/g, '69');
+}
+function parseQuality(q0){
+  let q = normQ(q0);
+  const take = re => { const mm = q.match(re); if (mm){ q = q.slice(mm[0].length); return mm; } return null; };
+  let third = 4, fifth = 7, fam = 'dom', domWord = false;
+  if (take(/^(m|mi|min|Mi|MI|Min|MIN|-)(maj|Maj|MAJ|ma|Ma|MA|M)(?!dd)/)) { third = 3; fam = 'mM'; }
+  else if (take(/^(major|Major|maj|Maj|MAJ|ma(?!d)|Ma(?!d)|MA|M(?=add)|M(?![A-Za-z]))/)) fam = 'maj';
+  else if (take(/^(minor|Minor|min|Min|MIN|mi|Mi|MI|m(?!a(?!dd))|-)/)) { third = 3; fam = 'min'; }
+  else if (take(/^(dim|Dim|DIM|o(?=$|\d|M|maj|add|[b#]))/)) { third = 3; fifth = 6; fam = 'dim'; }
+  else if (take(/^(aug|Aug|AUG|\+)/)) { fifth = 8; fam = 'aug'; }
+  else if (/^5$/.test(q)) return [0, 7];
+  else if (take(/^(dominant|dom|Dom)/)) domWord = true;
+  let majSev = fam === 'maj' || fam === 'mM', sev = null, no3 = false, no5 = false, alt = false;
+  const sus = new Set(), ext = new Set();
+  let m, guard = 0;
+  while (q.length && guard++ < 24){
+    if (take(/^\//)) continue;
+    if (take(/^69/)) { ext.add(9); ext.add(14); continue; }
+    if (take(/^(maj|Maj|MAJ|ma|Ma|MA|M)(?=\d)/)) { majSev = true; continue; }
+    if ((m = take(/^sus(2|4|9)?/))) { sus.add(m[1] === '2' || m[1] === '9' ? 2 : 5); continue; }
+    if ((m = take(/^add(b|#|m|M)?(2|4|6|9|11|13)/))) {
+      const base = {2:2, 4:5, 6:9, 9:14, 11:17, 13:21}[m[2]];
+      ext.add(base + (m[1] === '#' ? 1 : (m[1] === 'b' || m[1] === 'm') ? -1 : 0)); continue;
+    }
+    if ((m = take(/^([b#+\-])(13|11|9|6|5|4|2)/))) {
+      const up = m[1] === '#' || m[1] === '+', n = +m[2];
+      if (n === 5) fifth = up ? 8 : 6;
+      else { const base = {2:2, 4:5, 6:9, 9:14, 11:17, 13:21}[n]; ext.delete(base); ext.add(base + (up ? 1 : -1)); }
+      continue;
+    }
+    if ((m = take(/^(13|11|9|7|6|4|2)/))) {
+      const n = +m[1];
+      if (n === 6) ext.add(9);
+      else if (n === 4) sus.add(5);
+      else if (n === 2) sus.add(2);
+      else {
+        sev = majSev ? 11 : fam === 'dim' ? 9 : 10;
+        if (n >= 9) ext.add(14);
+        if (n === 11 || (n === 13 && third === 3)) ext.add(17);
+        if (n === 11 && (fam === 'dom' || fam === 'aug')) no3 = true;
+        if (n === 13) ext.add(21);
+      }
+      continue;
+    }
+    if (take(/^alt(ered)?/)) { alt = true; continue; }
+    if (take(/^(no|omit)3/)) { no3 = true; continue; }
+    if (take(/^(no|omit)5/)) { no5 = true; continue; }
+    if (take(/^(dominant|dom)/)) { domWord = true; continue; }
+    if (take(/^\+$/)) { fifth = 8; continue; }
+    return null;
+  }
+  if (q.length) return null;
+  if (alt){ if (sev === null) sev = 10; no5 = true; ext.add(15); ext.add(20); }
+  if (sev === null && (domWord || fam === 'mM')) sev = fam === 'mM' ? 11 : 10;
+  const out = new Set([0]);
+  if (sus.size) sus.forEach(x => out.add(x)); else if (!no3) out.add(third);
+  if (!no5) out.add(fifth);
+  if (sev !== null) out.add(sev);
+  ext.forEach(x => out.add(x));
+  return [...out].sort((a, b) => a - b);
+}
+function parseChordSymbol(str){
+  let s = String(str).trim();
+  if (!s) return null;
+  let bassPc = null, bassTxt = null;
+  const k = s.lastIndexOf('/');
+  if (k > 0){
+    const b = s.slice(k + 1), rb = parseRootStr(b);
+    if (rb && rb.len === b.length){ bassPc = rb.pc; bassTxt = rb.txt; s = s.slice(0, k); }
+  }
+  const r = parseRootStr(s); if (!r) return null;
+  const qRaw = s.slice(r.len);
+  const tones = parseQuality(qRaw);
+  if (!tones) return null;
+  if (bassPc === r.pc){ bassPc = null; bassTxt = null; }
+  const qPretty = qRaw.replace(/#/g, '♯').replace(/b(?=\d)/g, '♭');
+  return {kind:'chord', root:r.pc, rootTxt:r.txt, bassPc, bassTxt, tones, text:String(str).trim(), pretty:r.txt + qPretty + (bassTxt ? '/' + bassTxt : '')};
+}
+
+// 按根音命名：在和弦音裡找最大的三度／四度疊置（優先只用三度），疊不進去的音列為「加」。
+function nameChord(root, tones, bassPc){
+  const byPc = new Map();
+  tones.forEach(t => { const p = ((t % 12) + 12) % 12; if (!byPc.has(p)) byPc.set(p, t); });
+  const others = [...byPc.keys()].filter(p => p !== 0);
+  let best = null;
+  for (let mask = 0; mask < (1 << others.length); mask++){
+    const sub = [0], removed = [];
+    others.forEach((p, i) => (mask & (1 << i)) ? sub.push(p) : removed.push(p));
+    if (sub.length < 3 || sub.length > 5) continue;
+    let cls = 0, st = tertianStack(sub, [4, 3]);
+    if (!st){ st = tertianStack(sub, [4, 3, 5]); cls = 1; }
+    if (!st) continue;
+    const key = [sub.length, -cls, removed.reduce((a, p) => a + byPc.get(p), 0)];
+    if (!best || key[0] > best.key[0] || (key[0] === best.key[0] && (key[1] > best.key[1] || (key[1] === best.key[1] && key[2] > best.key[2])))) best = {key, st, removed};
+  }
+  const bassRel = bassPc == null ? null : (bassPc - root + 12) % 12;
+  if (!best) return {shape:null, vals:[], members:tones.slice(), extras:[], inv:0, bassOut:bassRel !== null && !byPc.has(bassRel), bassExtra:false};
+  const members = [0];
+  best.st.forEach(x => members.push(members[members.length - 1] + x));
+  const extras = best.removed.map(p => byPc.get(p)).sort((a, b) => a - b);
+  const vals = best.st.map(x => 5 - x);
+  let inv = 0, bassOut = false, bassExtra = false;
+  if (bassRel !== null && bassRel !== 0){
+    const k = members.findIndex(t => t % 12 === bassRel);
+    if (k >= 0) inv = k; else if (byPc.has(bassRel)) bassExtra = true; else bassOut = true;
+  }
+  return {shape:shapeOfVals(vals), vals, members, extras, inv, bassOut, bassExtra};
+}
+const EXT_LABEL = {1:'♭2', 2:'2', 3:'♭3', 4:'3', 5:'4', 6:'♭5', 7:'5', 8:'♯5', 9:'6', 10:'♭7', 11:'7',
+  13:'♭9', 14:'9', 15:'♯9', 16:'♭11', 17:'11', 18:'♯11', 19:'5', 20:'♭13', 21:'13', 22:'♯13'};
+function extLabel(t, tones){
+  const has7 = tones.some(x => x % 12 === 7);
+  if (t === 8 && has7) return '♭6';
+  if (t === 6 && has7) return '♯4';
+  return EXT_LABEL[t] || EXT_LABEL[t % 12] || String(t);
+}
+// 實際排列：原位按疊置排；有斜線低音時，低音在下，其餘音在一個八度內由低到高。
+function chordVoicing(ch, nm){
+  nm = nm || nameChord(ch.root, ch.tones, ch.bassPc);
+  const rootM = 48 + ch.root;
+  const pcsRel = [...new Set(ch.tones.map(t => ((t % 12) + 12) % 12))];
+  if (ch.bassPc == null){
+    return [...new Set(nm.members.concat(nm.extras).map(t => rootM + t))].sort((a, b) => a - b);
+  }
+  const bassRel = (ch.bassPc - ch.root + 12) % 12;
+  if (pcsRel.includes(bassRel)){
+    const bassM = 48 + ch.bassPc;
+    const rest = pcsRel.filter(p => p !== bassRel).map(p => (p - bassRel + 12) % 12).sort((a, b) => a - b);
+    return [bassM].concat(rest.map(d => bassM + d));
+  }
+  const bassM = 48 + ch.bassPc;
+  let r = rootM; while (r <= bassM) r += 12;
+  return [bassM].concat([...new Set(nm.members.concat(nm.extras).map(t => r + t))].sort((a, b) => a - b));
+}
+
+// 和弦音階（預設）
+const MODE_STEPS = {
+  ionian:'2212221', dorian:'2122212', phrygian:'1222122', lydian:'2221221', mixolydian:'2212212', aeolian:'2122122', locrian:'1221222',
+  melmin:'2122221', lydaug:'2222121', lyddom:'2221212', mixob6:'2212122', locn2:'2121222', altered:'1212222', whole:'222222',
+  hw:'12121212', wh:'21212121'
+};
+function ruleScale(rel){
+  const h = x => rel.includes(x);
+  const M3 = h(4), m3 = h(3) && !M3, P5 = h(7);
+  const b5 = h(6) && !P5, s5 = h(8) && !P5, b7 = h(10), M7 = h(11);
+  if (m3 && b5 && h(9) && !b7 && !M7) return 'wh';
+  if (m3 && b5 && b7) return h(2) ? 'locn2' : 'locrian';
+  if (m3 && M7) return 'melmin';
+  if (m3 && b5) return 'locrian';
+  if (m3) return h(1) ? 'phrygian' : h(8) ? 'aeolian' : 'dorian';
+  if (M3 && M7) return h(8) ? 'lydaug' : h(6) ? 'lydian' : 'ionian';
+  if (M3 && b7){
+    const alt9 = h(1) || h(3);
+    if (alt9 && h(8)) return 'altered';
+    if (alt9) return 'hw';
+    if (h(6)) return 'lyddom';
+    if (s5) return 'whole';
+    if (h(8)) return 'mixob6';
+    return 'mixolydian';
+  }
+  if (!M3 && !h(3)) return b7 && h(1) ? 'phrygian' : 'mixolydian';
+  if (M3 && s5) return 'whole';
+  if (M3) return h(6) ? 'lydian' : 'ionian';
+  return 'ionian';
+}
+function defaultScaleFor(root, tones, ctx){
+  const rel = [...new Set(tones.map(t => ((t % 12) + 12) % 12))];
+  const abs = rel.map(d => (root + d) % 12);
+  let modeName = null;
+  if (ctx){
+    const ctxPcs = ctx.rel.map(d => (ctx.tonic + d) % 12);
+    if (abs.every(p => ctxPcs.includes(p))){
+      const r2 = relSet(ctxPcs, root), g = guaOfRel(r2);
+      if (g) return {root, gua:g, name:g.mode || scaleName(cycOf(r2)), from:'mode'};
+      modeName = scaleName(cycOf(r2)) || {zh:'調內音階', en:'the scale of the mode'};
+    }
+  }
+  const key = ruleScale(rel);
+  const steps = MODE_STEPS[key].split('').map(Number), srel = relOfSteps(steps);
+  const ruleName = scaleName(steps), ruleFits = rel.every(d => srel.includes(d));
+  if (ruleFits){
+    const g = guaOfRel(srel);
+    if (g) return {root, gua:g, name:ruleName, from:'rule', modeName};
+  }
+  const fit = chordScales(root, abs);
+  if (fit.length) return {root, gua:fit[0].g, name:fit[0].g.mode, from:'fit', jazz:ruleFits ? ruleName : null, modeName};
+  if (modeName) return {root, gua:null, name:modeName, from:'mode'};
+  return {root, gua:null, name:ruleFits ? ruleName : null, from:'none'};
+}
+// 按和弦功能拼寫音名（♭9 寫 A♭ 而非 G♯）
+const DEG_OF = {0:1, 1:2, 2:2, 3:3, 4:3, 5:4, 6:5, 7:5, 8:5, 9:6, 10:7, 11:7, 12:1, 13:2, 14:2, 15:2, 16:3, 17:4, 18:4, 19:5, 20:6, 21:6, 22:6};
+function spellTone(rootTxt, rootPc, t, tones){
+  const letters = 'CDEFGAB', li = letters.indexOf(rootTxt[0]);
+  const S = new Set(tones.map(x => x % 12));
+  let deg = DEG_OF[t] || 1;
+  if (t === 8 && S.has(7)) deg = 6;
+  if (t === 6 && S.has(7)) deg = 4;
+  if (t === 9 && S.has(3) && S.has(6) && !S.has(10) && !S.has(7)) deg = 7;
+  if (t === 3 && S.has(4)) deg = 2;
+  const L2 = letters[(li + deg - 1) % 7], target = (rootPc + t) % 12;
+  const diff = ((target - LETTER[L2]) % 12 + 18) % 12 - 6;
+  return L2 + ({'-2':'𝄫', '-1':'♭', '0':'', '1':'♯', '2':'𝄪'}[diff] || '');
+}
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+function romanOf(root, tones, ctx){
+  if (!ctx || ctx.rel.length !== 7) return null;
+  const d = (root - ctx.tonic + 12) % 12;
+  let i = ctx.rel.indexOf(d), acc = '';
+  if (i < 0){ i = ctx.rel.indexOf((d + 1) % 12); acc = '♭'; }
+  if (i < 0){ i = ctx.rel.indexOf((d + 11) % 12); acc = '♯'; }
+  if (i < 0) return null;
+  const S = new Set(tones.map(t => t % 12));
+  const minor = S.has(3) && !S.has(4);
+  let r = minor ? ROMAN[i].toLowerCase() : ROMAN[i];
+  if (minor && S.has(6) && !S.has(7)) r += S.has(10) ? 'ø' : '°';
+  else if (S.has(4) && S.has(8) && !S.has(7) && !S.has(10)) r += '+';
+  return acc + r;
+}
+
+// 和弦譜：以「|」分小節；調式行給出其後各和弦的調。
+function parseSheet(text){
+  const items = [];
+  let bar = 0, prev = null;
+  const lines = String(text).replace(/｜/g, '|').split(/\r?\n/);
+  for (const line of lines){
+    if (/^\s*\/\//.test(line)) continue;
+    for (const seg of line.split('|')){
+      const toks = seg.split(/[\s,，、]+/).map(t => t.replace(/^[\[\]{}:：]+|[\[\]{}:：]+$/g, '')).filter(Boolean);
+      const segItems = [];
+      for (let i = 0; i < toks.length;){
+        let hit = null;
+        for (let k = Math.min(5, toks.length - i); k >= 1 && !hit; k--){
+          const md = parseMode(toks.slice(i, i + k).join(' '));
+          if (md) hit = [md, k];
+        }
+        if (hit){ segItems.push(hit[0]); i += hit[1]; continue; }
+        const t = toks[i++];
+        if (/^[\/\-–—·.~_]+$/.test(t)) continue;
+        if (/^(n\.?c\.?|無和弦|无和弦)$/i.test(t)){ segItems.push({kind:'nc', text:t}); continue; }
+        if (/^[%％]+$/.test(t)){
+          segItems.push(prev ? Object.assign({}, prev, {text:t, repeat:true}) : {kind:'unknown', text:t});
+          continue;
+        }
+        const c = parseChordSymbol(t);
+        if (c){ segItems.push(c); prev = c; continue; }
+        segItems.push({kind:'unknown', text:t});
+      }
+      if (segItems.some(x => x.kind !== 'mode')) bar++;
+      segItems.forEach(x => { x.bar = x.kind === 'mode' ? null : bar; items.push(x); });
+    }
+  }
+  return items;
+}
+function analyzeSheet(items){
+  let ctx = null;
+  for (const it of items){
+    if (it.kind === 'mode'){ ctx = it; continue; }
+    if (it.kind !== 'chord') continue;
+    it.nm = nameChord(it.root, it.tones, it.bassPc);
+    it.voicing = chordVoicing(it, it.nm);
+    it.ds = defaultScaleFor(it.root, it.tones, ctx);
+    it.ctx = ctx;
+    it.pcs = [...new Set(it.tones.map(t => (it.root + t) % 12))];
+    if (ctx){
+      const ctxPcs = ctx.rel.map(d => (ctx.tonic + d) % 12);
+      it.out = it.tones.filter(t => !ctxPcs.includes((it.root + t) % 12)).map(t => ({pc:(it.root + t) % 12, txt:spellTone(it.rootTxt, it.root, t, it.tones)}));
+      it.roman = romanOf(it.root, it.tones, ctx);
+    } else { it.out = []; it.roman = null; }
+  }
+  return items;
+}
+/*CORE-END*/
+
+(() => {
+'use strict';
+/* SITE is null in the plain build; the published site passes {repo, version} and gets the kicker, the note on the name and the footer. */
+const SITE = {"repo": "https://github.com/Skatophagos/musicomancy", "version": "1.0.0"};
+const LANG_KEY = 'yixuan-lang';
+let EN = true;
+try { if (localStorage.getItem(LANG_KEY) === 'zh') EN = false; } catch (e){}
+document.documentElement.lang = EN ? 'en' : 'zh-Hant';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L = (zh, en) => EN ? en : zh;
+const hz = s => `<span class="hz" lang="zh-Hant">${s}</span>`;
+const N = (zh, py) => EN ? `${py} ${hz(zh)}` : zh;
+const NT = (zh, py) => EN ? `${py} ${zh}` : zh;
+const octOf = m => Math.floor(m / 12) - 1;
+const noteName = m => WEST[pcOf(m)] + octOf(m);
+const zod = pc => LU[pc].zod + '︎';
+const fmt = (x, d) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d);
+const sgn = (x, d) => (x >= 0 ? '+' : '−') + fmt(Math.abs(x), d);
+const lbl = (pair, rootPc) => pair ? esc(pair[EN ? 1 : 0].replace('{R}', WEST[rootPc])) : '';
+const modeTxt = (mode, fb) => mode ? esc(mode[EN ? 'en' : 'zh']) : (fb || L('無通用名', 'no common name'));
+const luN = pc => N(LU[pc].zh, LU[pc].py);
+const yyN = pc => LU[pc].yang ? N('陽律', 'yánglǜ') : N('陰呂', 'yīnlǚ');
+const zodN = pc => EN ? LU[pc].zodEn : LU[pc].zodZh;
+const KB_LO = 48, KB_HI = 83, WHITE = [0, 2, 4, 5, 7, 9, 11], KW = 34, BW = 22;
+
+// Name builders: Chinese string, pinyin string, and HTML for display.
+function guaTitle(pc, g){ return {zh:`${LU[pc].zh}${g.zh}調`, py:`${LU[pc].py} ${g.py} diào`}; }
+function shapeTitle(pc, s, inv){
+  const suf = inv > 0 && INV_SUFFIX[inv] ? INV_SUFFIX[inv] : null;
+  return {zh:`${LU[pc].zh}${s.zh}${suf ? suf[0] : ''}`, py:`${LU[pc].py} ${s.py}${suf ? ' ' + suf[1] : ''}`};
+}
+const tHTML = t => EN ? `${esc(t.py)} ${hz(t.zh)}` : esc(t.zh);
+
+const PRESETS = [
+  {zh:'D Dorian · 太簇革調', en:'D Dorian · Tàicù Gé diào', hz:'太簇革調', notes:[62,64,65,67,69,71,72], ref:2},
+  {zh:'So What 和弦 · 姑洗更', en:'So What chord · Gūxiǎn Gēng', hz:'姑洗更', notes:[52,57,62,67,71], ref:4},
+  {zh:'五聲宮調式', en:'Pentatonic, gōng mode', hz:'五聲宮調式', notes:[60,62,64,67,69], ref:0},
+  {zh:'C7 · 黃鐘畢', en:'C7 · Huángzhōng Bì', hz:'黃鐘畢', notes:[48,52,55,58], ref:0},
+  {zh:'C7/B♭ · 黃鐘畢州', en:'C7/B♭ · Huángzhōng Bì zhōu', hz:'黃鐘畢州', notes:[58,60,64,67], ref:10},
+  {zh:'C9 · 黃鐘永', en:'C9 · Huángzhōng Yǒng', hz:'黃鐘永', notes:[48,52,55,58,62], ref:0},
+  {zh:'Cm 四六和弦 · 林鐘戎', en:'Cm 6/4 · Línzhōng Róng', hz:'林鐘戎', notes:[55,60,63], ref:7},
+  {zh:'C 和聲小調', en:'C harmonic minor', notes:[60,62,63,65,67,68,71], ref:0},
+  {zh:'無根音 C9（B♭ D E G）', en:'Rootless C9 (B♭ D E G)', notes:[58,62,64,67], ref:0}
+];
+const state = {notes:[], ref:0, refAuto:true, tuning:'py'};
+
+/* ---------- static text ---------- */
+function fillStatic(){
+  $('#pageTitle').innerHTML = EN ? `Yìxuán Lǜpǔ${hz('易玄律譜')}` : '易玄律譜';
+  $('#pageKicker').hidden = !SITE;
+  $('#pageFoot').hidden = !SITE;
+  if (SITE){
+    $('#pageKicker').innerHTML = L(`Musicomancy · ${hz('樂與占')}`, 'Musicomancy · music and divination');
+    $('#pageFoot').innerHTML = [
+      L(`Musicomancy · 易玄律譜 v${esc(SITE.version)}`, `Musicomancy · Yìxuán Lǜpǔ ${hz('易玄律譜')} v${esc(SITE.version)}`),
+      `<a href="${esc(SITE.repo)}">${L('GitHub 原始碼與說明', 'Source and notes on GitHub')}</a>`,
+      L('MIT 授權', 'MIT licence'),
+      L('製作時有 Claude（Anthropic）協助', 'Built with the help of Claude (Anthropic)')
+    ].map(s => `<span>${s}</span>`).join('');
+  }
+  $('#pageSub').innerHTML = (SITE ? L('以樂為占（musicomancy）的一場遊戲。', 'A playful exercise in musicomancy, divination by music. ') : '') + L(
+    '周易六十四卦記七聲音階，太玄八十一首記疊置和弦。五正聲配五星，五清聲配四顆小行星與黑月，二變配月交點；十二律配十二宮。黃鐘 = C = 256 Hz，南呂 = A = 432 Hz。',
+    `Heptatonic scales are written as the sixty-four hexagrams of the Zhōuyì ${hz('周易')}, stacked chords as the tetragrams of the Tàixuán ${hz('太玄')}. The five principal degrees take the five planets, the five qīng ${hz('清')} degrees take four asteroids and the Black Moon, and the two biàn ${hz('變')} degrees take the lunar nodes; the twelve lǜ ${hz('律')} take the twelve signs. Huángzhōng ${hz('黃鐘')} = C = 256 Hz, Nánlǚ ${hz('南呂')} = A = 432 Hz.`);
+  $('#tuningLabel').textContent = L('律制', 'Tuning');
+  $('#tuning').innerHTML = [['py', '三分損益（生鐘分）', 'Sānfēn sǔnyì 三分損益 (Pythagorean)'], ['et', '十二平均律', '12-tone equal temperament'], ['ji', '純律（以主音為準）', 'Just intonation (from the tonic)']]
+    .map(([v, z, e]) => `<option value="${v}">${L(z, e)}</option>`).join('');
+  $('#tabs').setAttribute('aria-label', L('頁面', 'Pages'));
+  $('#tabs').innerHTML = [['analyze', '分析', 'Analyse'], ['sheet', '和弦譜', 'Lead sheet'], ['gua', '六十四卦', '64 guà 卦'], ['xuan', '太玄', 'Tàixuán 太玄'], ['lu', '十二律', '12 lǜ 律'], ['legend', '凡例', 'Key'], ['egg', '彩蛋', 'Easter egg']]
+    .map(([v, z, e]) => `<a href="#${v}" data-view="${v}">${L(z, e)}</a>`).join('');
+  $('#kb').setAttribute('aria-label', L('鍵盤，C3 到 B5', 'Keyboard, C3 to B5'));
+  $('#lblExamples').textContent = L('示例', 'Examples');
+  $('#lblInput').textContent = L('輸入音名', 'Notes');
+  $('#noteInput').placeholder = L('如 E3 A3 D4 G4 B4；也可寫和弦 Cmaj7 或調式 D dorian', 'e.g. E3 A3 D4 G4 B4, or a chord (Cmaj7) or a mode (D dorian)');
+  $('#btnLoad').textContent = L('載入', 'Load');
+  $('#clearBtn').textContent = L('清空', 'Clear');
+  $('#lblRef').textContent = L('主音／根音', 'Tonic / root');
+  $('#lblGuaTonic').textContent = L('主音', 'Tonic');
+  $('#lblGuaOrder').textContent = L('排列', 'Order');
+  $('#guaOrder').innerHTML = `<option value="kw">${L('文王序', 'King Wén order (文王序)')}</option><option value="xt">${L('先天序（由亮到暗）', 'Xiāntiān order (先天序), bright to dark')}</option>`;
+  $('#guaLead').innerHTML = L('每卦六爻自下而上：陽 = 大二度，陰 = 小二度，第七個音程隱含為回到八度的餘數。點任一卦，在「分析」裡打開這個調。',
+    `Read each hexagram from the bottom up: yáng ${hz('陽')} = major second, yīn ${hz('陰')} = minor second. The seventh step, back to the octave, is implied. Click a hexagram to open it in Analyse.`);
+  $('#lblXuanRoot').textContent = L('根音', 'Root');
+  $('#lblXuanOrder').textContent = L('八十一首排列', 'Order of the 81');
+  $('#xuanOrder').innerHTML = `<option value="fx">${L('伏羲式（下爻最慢）', 'Fúxī style (伏羲), bottom line slowest')}</option><option value="yx">${L('揚雄本序（下爻最快）', 'Yáng Xióng’s order (揚雄), bottom line fastest')}</option>`;
+  $('#hZhou').innerHTML = L('九州 · 三和弦', `Jiǔzhōu ${hz('九州')} · triads`);
+  $('#leadZhou').innerHTML = L('兩爻自下而上：天 = 純四度，地 = 大三度，人 = 小三度。按低音命名。州名與方位取《淮南子·墬形訓》，上北下南：橫行是上爻，直列是下爻。',
+    `Two lines, bottom up: tiān ${hz('天')} = perfect fourth, dì ${hz('地')} = major third, rén ${hz('人')} = minor third. Named from the bass. The provinces and their directions follow the Huáinánzǐ ${hz('淮南子')}, “Dìxíng” ${hz('墬形')}, laid out with north at the top: rows are the upper line, columns the lower line.`);
+  $('#hSu').innerHTML = L('二十八宿（去角）· 七和弦', `Twenty-eight xiù ${hz('二十八宿')}, without Jiǎo ${hz('角')} · seventh chords`);
+  $('#leadSu').innerHTML = L('三爻自下而上，按低音命名。去掉與角聲同名的角宿，井宿作東井以避井卦。二十七宿依伏羲（先天）次序配三爻：最下一爻變化最慢、最上一爻最快，所以亢至女九宿以天（純四度）起，虛至畢以地（大三度）起，觜至軫以人（小三度）起。',
+    `Three lines, bottom up, named from the bass. Jiǎo ${hz('角')} is dropped because it shares its name with the degree jué ${hz('角')}; Jǐng ${hz('井')} is called Dōngjǐng ${hz('東井')} to keep it apart from the hexagram Jǐng ${hz('井')}. The twenty-seven lodges follow the Fúxī ${hz('伏羲')} (xiāntiān ${hz('先天')}) order: the bottom line changes slowest and the top line fastest. Kàng ${hz('亢')} to Nǚ ${hz('女')} begin with tiān ${hz('天')} (a fourth), Xū ${hz('虛')} to Bì ${hz('畢')} with dì ${hz('地')} (a major third), Zī ${hz('觜')} to Zhěn ${hz('軫')} with rén ${hz('人')} (a minor third).`);
+  $('#hShou').innerHTML = L('八十一首 · 九和弦', `Eighty-one shǒu ${hz('首')} · ninth chords`);
+  $('#leadShou').innerHTML = L('四爻全用，自下而上為家、部、州、方。首名與編號照《太玄》本序，不變；排列可選伏羲式（家變化最慢，與二十八宿一致）或揚雄本序（家變化最快）。',
+    `All four lines, bottom up: jiā ${hz('家')}, bù ${hz('部')}, zhōu ${hz('州')}, fāng ${hz('方')}. Names and numbers are those of the Tàixuán ${hz('太玄')} and do not change. The grid can be laid out Fúxī style (jiā changes slowest, as with the lodges) or in Yáng Xióng’s ${hz('揚雄')} own order (jiā changes fastest).`);
+  $('#hLu').innerHTML = L('十二律', `The twelve lǜ ${hz('律')}`);
+  $('#leadLu').innerHTML = L('黃鐘 = C = 256 Hz，三分損益按《史記·律書》生鐘分連生十一次。頻率 = 256 × 3ᵇ × 2ᵃ，b 就是生鐘分的步數。',
+    `Huángzhōng ${hz('黃鐘')} = C = 256 Hz. Sānfēn sǔnyì ${hz('三分損益')} is applied eleven times, as in the shēngzhōngfēn ${hz('生鐘分')} of the Shǐjì ${hz('史記')}, “Lǜshū” ${hz('律書')}. Frequency = 256 × 3ᵇ × 2ᵃ, where b is the step in the shēngzhōngfēn.`);
+  $('#hSheng').innerHTML = L('十二聲與符號', 'Twelve degrees and their symbols');
+  $('#leadSheng').innerHTML = L('聲名按離主音的半音數計。五正聲配五星，五清聲配四顆小行星與黑月，二變配月交點；四個傳統偏音同時對應四餘。',
+    `Degrees are counted in semitones above the tonic. The principal degrees take the planets, the qīng ${hz('清')} degrees four asteroids and the Black Moon, the biàn ${hz('變')} degrees the lunar nodes. The four traditional piānyīn ${hz('偏音')} also match the sìyú ${hz('四餘')}, the four “remainders”.`);
+  $('#hTune').innerHTML = L('名同實異', 'Same names, different pitches');
+  $('#leadTune').innerHTML = L('同一組聲名，在三種律制下的音分（對宮）。', `The same five degrees, in cents above gōng ${hz('宮')}, under three tunings.`);
+  $('#hLegend').innerHTML = L('凡例', 'Key');
+  $('#sheetLead').innerHTML = L('用電腦鍵盤寫和弦譜。寫一個調式（如 C major、D dorian、太簇革調），其後的和弦便按這個調標出級數和調外音，和弦音階也先從調內取。每個和弦按根音命名（州、宿、首），並給出混寫爻與和弦音階之卦。點任一和弦或調式，在「分析」裡打開。',
+    `Type a lead sheet on the computer keyboard. Write a mode (C major, D dorian, Tàicù Gé diào ${hz('太簇革調')}) and the chords after it get a degree, their notes outside the mode, and a chord scale taken from the mode where possible. Each chord is named from its root (province, lodge or tetragram) and shown in mixed lines with its chord-scale hexagram. Click a chord or mode to open it in Analyse.`);
+  $('#lblSheet').textContent = L('和弦譜', 'Lead sheet');
+  $('#sheetReset').textContent = L('恢復示例', 'Restore example');
+  $('#sheetHelpSum').textContent = L('可以怎麼寫', 'What you can type');
+  $('#sheetHelp').innerHTML = L(`<ul>
+    <li>小節用 <code>|</code> 分隔，換行隨意。<code>%</code> 重複上一個和弦，<code>N.C.</code> 是無和弦；<code>/</code>、<code>-</code> 當作節奏斜線，略過。以 <code>//</code> 開頭的行是註解。</li>
+    <li>升號寫 <code>#</code> 或 ♯，降號寫 <code>b</code> 或 ♭，放在字母前後都可以：<code>Bb</code>、<code>bB</code>、<code>B♭</code> 都是降 B。根音也可以寫律名，如 <code>黃鐘7</code>、<code>林鐘m7</code>。</li>
+    <li>調式：<code>C major</code>、<code>a minor</code>、<code>D dorian</code>、<code>E phrygian</code>、<code>F lydian</code>、<code>G mixolydian</code>、<code>B locrian</code>、<code>A harmonic minor</code>、<code>C melodic minor</code>（<code>jazz minor</code>）、<code>Bb lydian dominant</code>、<code>G altered</code>（<code>super locrian</code>）、<code>F# locrian #2</code>、<code>C whole tone</code>、<code>C half-whole</code>、<code>C pentatonic</code>、<code>A blues</code>；也可寫 <code>C 大調</code>、<code>a 小調</code>、<code>D 和聲小調</code>、<code>C 宮調式</code>、<code>A 羽調式</code>，或直接寫卦名：<code>太簇革調</code>、<code>D 革</code>、<code>D Gé diào</code>。簡體也認。</li>
+    <li>和弦：<code>7</code> = <code>dom7</code>；<code>maj7</code> = <code>M7</code> = <code>Ma7</code> = <code>Δ</code> = <code>Δ7</code> = <code>^7</code>；<code>m7</code> = <code>mi7</code> = <code>min7</code> = <code>-7</code>；<code>m7b5</code> = <code>ø</code> = <code>ø7</code> = <code>-7b5</code>；<code>dim7</code> = <code>o7</code> = <code>°7</code>；<code>mM7</code> = <code>m(maj7)</code> = <code>-Δ7</code>；<code>aug</code> = <code>+</code>；<code>7#5</code> = <code>7+5</code> = <code>+7</code>；<code>sus</code>、<code>sus4</code>、<code>sus2</code>；<code>6</code>、<code>m6</code>、<code>6/9</code> = <code>69</code>；<code>9</code>、<code>11</code>、<code>13</code>；<code>b9</code> <code>#9</code> <code>#11</code> <code>b13</code>（也可寫 <code>-9</code> <code>+9</code> <code>+11</code> <code>-13</code>，可加括號）；<code>add9</code>、<code>add2</code>、<code>add11</code>；<code>alt</code>；<code>5</code>；<code>no3</code>、<code>no5</code>；轉位和低音用斜線：<code>C/E</code>、<code>C7/Bb</code>。</li>
+    <li>命名：先在和弦音裡找最大的三度疊置（不夠時才用純四度），按根音命名，轉位加家、部、州、方；疊不進去的音列為「加」。和弦音階：和弦音都在調內，就用調內音階；否則按爵士慣例（屬七帶 ♭9、♭13 取 altered，帶 ♯11 取 lydian dominant，半減七取 locrian 等）。慣用音階不成卦時（如減音階有八個音），另給一個能容下所有和弦音的卦。</li></ul>`,
+    `<ul>
+    <li>Separate bars with <code>|</code>; line breaks are free. <code>%</code> repeats the previous chord and <code>N.C.</code> means no chord; <code>/</code> and <code>-</code> are rhythm slashes and are skipped. A line starting with <code>//</code> is a comment.</li>
+    <li>Sharps are <code>#</code> or ♯, flats <code>b</code> or ♭, before or after the letter: <code>Bb</code>, <code>bB</code> and <code>B♭</code> are all B flat. A root can also be a lǜ ${hz('律')} name, e.g. <code>黃鐘7</code>, <code>林鐘m7</code>.</li>
+    <li>Modes: <code>C major</code>, <code>a minor</code>, <code>D dorian</code>, <code>E phrygian</code>, <code>F lydian</code>, <code>G mixolydian</code>, <code>B locrian</code>, <code>A harmonic minor</code>, <code>C melodic minor</code> (<code>jazz minor</code>), <code>Bb lydian dominant</code>, <code>G altered</code> (<code>super locrian</code>), <code>F# locrian #2</code>, <code>C whole tone</code>, <code>C half-whole</code>, <code>C pentatonic</code>, <code>A blues</code>; Chinese terms such as <code>C 大調</code> (dàdiào), <code>a 小調</code> (xiǎodiào), <code>C 宮調式</code> (gōng diàoshì), <code>A 羽調式</code> (yǔ diàoshì); or a hexagram name: <code>太簇革調</code>, <code>D 革</code>, <code>D Gé diào</code>, <code>D Ge</code>. Simplified characters work too.</li>
+    <li>Chords: <code>7</code> = <code>dom7</code>; <code>maj7</code> = <code>M7</code> = <code>Ma7</code> = <code>Δ</code> = <code>Δ7</code> = <code>^7</code>; <code>m7</code> = <code>mi7</code> = <code>min7</code> = <code>-7</code>; <code>m7b5</code> = <code>ø</code> = <code>ø7</code> = <code>-7b5</code>; <code>dim7</code> = <code>o7</code> = <code>°7</code>; <code>mM7</code> = <code>m(maj7)</code> = <code>-Δ7</code>; <code>aug</code> = <code>+</code>; <code>7#5</code> = <code>7+5</code> = <code>+7</code>; <code>sus</code>, <code>sus4</code>, <code>sus2</code>; <code>6</code>, <code>m6</code>, <code>6/9</code> = <code>69</code>; <code>9</code>, <code>11</code>, <code>13</code>; <code>b9</code> <code>#9</code> <code>#11</code> <code>b13</code> (or <code>-9</code> <code>+9</code> <code>+11</code> <code>-13</code>, with or without brackets); <code>add9</code>, <code>add2</code>, <code>add11</code>; <code>alt</code>; <code>5</code>; <code>no3</code>, <code>no5</code>; slash bass: <code>C/E</code>, <code>C7/Bb</code>.</li>
+    <li>Naming: the largest stack of thirds among the chord tones (fourths only when thirds will not do) is named from the root, with jiā ${hz('家')}, bù ${hz('部')}, zhōu ${hz('州')} or fāng ${hz('方')} for inversions; notes that do not fit the stack are listed as “add”. Chord scale: if every chord tone lies in the current mode, the mode’s own scale on that root; otherwise the usual jazz choice (altered for a dominant with ♭9 and ♭13, lydian dominant with ♯11, locrian for half-diminished, and so on). When that scale is not a hexagram (the octatonic scales have eight notes), a hexagram that holds every chord tone is given as well.</li></ul>`);
+}
+
+/* ---------- drawing ---------- */
+function svgStack(lines, o){
+  o = o || {};
+  const u = o.u || 22, t = o.t || 8, g = o.g || 7, ml = 14, pad = 9;
+  const n = lines.length;
+  const W = ml + 3 * u + 4;
+  const extra = o.bottom ? g : 0;
+  const H = pad * 2 + n * t + Math.max(0, n - 1) * g + extra;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(o.label || lines.map(l => EN ? l.py : l.zh).join(' '))}">`;
+  lines.forEach((ln, i) => {
+    const y = H - pad - extra - (i + 1) * t - i * g;
+    const Ltot = ln.sys === 'yi' ? 2 * u : 3 * u;
+    const segs = {yang:1, yin:2, tian:1, di:2, ren:3}[ln.kind];
+    const sg = Math.max(3, Math.round(u * 0.3));
+    const segL = (Ltot - (segs - 1) * sg) / segs;
+    const x0 = ml + (3 * u - Ltot) / 2 + 2;
+    const cls = 'ln ' + ln.sys + (ln.ghost ? ' ghost' : '') + (o.bold ? (ln.bold ? ' b' : ' dim') : '');
+    for (let k = 0; k < segs; k++){
+      const x = x0 + k * (segL + sg);
+      s += ln.ghost
+        ? `<rect class="${cls}" x="${(x + 0.7).toFixed(1)}" y="${(y + 0.7).toFixed(1)}" width="${(segL - 1.4).toFixed(1)}" height="${(t - 1.4).toFixed(1)}" rx="1"/>`
+        : `<rect class="${cls}" x="${x.toFixed(1)}" y="${y}" width="${segL.toFixed(1)}" height="${t}" rx="1"/>`;
+    }
+    if (ln.topHollow || ln.topDot){
+      const cy = y - g / 2;
+      s += ln.topHollow ? `<circle class="hollow" cx="6" cy="${cy}" r="3.2"/>` : `<circle class="dot" cx="6" cy="${cy}" r="3.4"/>`;
+    }
+  });
+  if (o.bottom){
+    const cy = H - pad - g / 2 + 1;
+    s += o.bottom === 'hollow' ? `<circle class="hollow" cx="6" cy="${cy}" r="3.2"/>` : `<circle class="dot" cx="6" cy="${cy}" r="3.4"/>`;
+  }
+  return s + '</svg>';
+}
+const guaLines = g => g.lines.map(y => lineOf(y ? 2 : 1));
+const xuanLines = vals => vals.map(v => lineOf(XSEMI[v]));
+const lineWords = lines => lines.map(l => N(l.zh, l.py)).join(' ');
+
+/* ---------- audio ---------- */
+let actx = null;
+function audio(){
+  if (!actx){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = new AC(); }
+  if (actx.state === 'suspended') actx.resume();
+  return actx;
+}
+function tone(c, f, t0, dur, amp){
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(amp, t0 + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(7000, f * 9);
+  g.connect(lp); lp.connect(c.destination);
+  [[1, 1], [2, 0.4], [3, 0.18], [4, 0.09], [5, 0.04]].forEach(([h, a]) => {
+    const osc = c.createOscillator(); osc.type = 'sine'; osc.frequency.value = f * h;
+    const og = c.createGain(); og.gain.value = a;
+    osc.connect(og); og.connect(g); osc.start(t0); osc.stop(t0 + dur + 0.05);
+  });
+}
+function play(freqs, mode){
+  const c = audio(); if (!c || !freqs.length) return;
+  const t = c.currentTime + 0.05;
+  if (mode === 'arp') freqs.forEach((f, i) => tone(c, f, t + i * 0.34, 1.5, 0.22));
+  else freqs.forEach(f => tone(c, f, t, 2.6, 0.3 / Math.sqrt(freqs.length)));
+}
+
+/* ---------- keyboard ---------- */
+const keyEls = {};
+function buildKeyboard(){
+  const kb = $('#kb');
+  let wi = 0, html = '';
+  for (let m = KB_LO; m <= KB_HI; m++){
+    const pc = pcOf(m), white = WHITE.includes(pc);
+    const aria = `${noteName(m)} ${NT(LU[pc].zh, LU[pc].py)}`;
+    if (white){
+      html += `<button type="button" class="key white" data-m="${m}" aria-pressed="false" aria-label="${aria}" title="${aria}"><span class="kn"${EN ? '' : ' lang="zh-Hant"'}>${EN ? LU[pc].py : LU[pc].zh}</span>${pc === 0 ? `<span class="ko">C${octOf(m)}</span>` : ''}</button>`;
+      wi++;
+    } else {
+      html += `<button type="button" class="key black" data-m="${m}" aria-pressed="false" aria-label="${aria}" title="${aria}" style="left:${wi * KW - BW / 2}px"><span class="kn${EN ? ' kn-py' : ''}"${EN ? '' : ' lang="zh-Hant"'}>${EN ? LU[pc].py : LU[pc].zh[0]}</span></button>`;
+    }
+  }
+  kb.style.width = (wi * KW) + 'px';
+  kb.innerHTML = html;
+  kb.querySelectorAll('.key').forEach(el => { keyEls[el.dataset.m] = el; });
+}
+function onKeyClick(e){
+  const k = e.target.closest('.key'); if (!k) return;
+  const m = +k.dataset.m;
+  const i = state.notes.indexOf(m);
+  if (i >= 0) state.notes.splice(i, 1); else state.notes.push(m);
+  state.notes.sort((a, b) => a - b);
+  if (state.refAuto && state.notes.length) state.ref = pcOf(state.notes[0]);
+  const c = audio(); if (c && i < 0) tone(c, freqOf(m, state.tuning, state.ref), c.currentTime + 0.02, 1.2, 0.2);
+  update();
+}
+function paintKeyboard(){
+  for (let m = KB_LO; m <= KB_HI; m++){
+    const el = keyEls[m], on = state.notes.includes(m);
+    el.classList.toggle('on', on);
+    el.classList.toggle('ref', on && pcOf(m) === state.ref);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+function paintRef(){
+  const pcs = new Set(state.notes.map(pcOf));
+  let h = `<button type="button" class="chip${state.refAuto ? ' on' : ''}" data-auto="1">${L('隨低音', 'Follow the bass')}</button>`;
+  for (let pc = 0; pc < 12; pc++){
+    h += `<button type="button" class="chip${pcs.has(pc) ? ' has' : ''}${!state.refAuto && state.ref === pc ? ' on' : ''}" data-pc="${pc}" aria-pressed="${state.ref === pc}">${EN ? `${WEST[pc]} · ${LU[pc].py} ${hz(LU[pc].zh)}` : `${LU[pc].zh} ${WEST[pc]}`}</button>`;
+  }
+  $('#refChips').innerHTML = h;
+}
+
+/* ---------- results ---------- */
+function degChips(rel){
+  return `<div class="degs">${rel.map(d => `<span class="deg"><span class="sym">${SHENG[d].sym}</span>${N(SHENG[d].zh, SHENG[d].py)}</span>`).join('')}</div>`;
+}
+function wolfNote(rel, ref){
+  if (state.tuning !== 'py' || !rel.includes(7)) return '';
+  const t = 60 + ref, c = 1200 * Math.log2(freqOf(t + 7, 'py', ref) / freqOf(t, 'py', ref));
+  if (Math.abs(c - 701.955) < 1) return '';
+  return `<p class="warn">${L(
+    `宮徵之間只有 ${fmt(c, 1)} 音分（純五度是 702.0）。三分損益的十二律從黃鐘連生十一次，仲呂回不到黃鐘，以${LU[ref].zh}為宮時這個五度不純。`,
+    `Only ${fmt(c, 1)} cents between gōng ${hz('宮')} and zhǐ ${hz('徵')} (a pure fifth is 702.0). The twelve lǜ are generated from Huángzhōng in eleven steps and Zhònglǚ ${hz('仲呂')} cannot return to Huángzhōng, so with ${luN(ref)} as gōng this fifth is impure.`)}</p>`;
+}
+function guaChip(g, tonic, extra){
+  const t = guaTitle(tonic, g);
+  return `<button type="button" class="chip has" data-gua="${g.kw}" data-tonic="${tonic}">${tHTML(t)}${extra ? ' · ' + extra : ''}</button>`;
+}
+function guaCard(g, ref, sc){
+  const zong = GUA_BY_CODE[g.code.split('').reverse().join('')];
+  const cuo = GUA_BY_CODE[g.code.split('').map(c => c === '1' ? '0' : '1').join('')];
+  const nb = [];
+  for (let i = 0; i < 5; i++){
+    if (g.lines[i] === g.lines[i + 1]) continue;
+    const l2 = g.lines.slice(); [l2[i], l2[i + 1]] = [l2[i + 1], l2[i]];
+    nb.push(guaChip(GUA_BY_CODE[l2.join('')], ref, g.lines[i] ? L(`降第${i + 2}級`, `degree ${i + 2} ♭`) : L(`升第${i + 2}級`, `degree ${i + 2} ♯`)));
+  }
+  const short = gg => gg.mode ? esc(gg.mode[EN ? 'en' : 'zh'].split(/[ （(·]/)[0]) : '';
+  const rot = sc.rotations.filter(r => r.tonic !== ref).map(r => guaChip(r.gua, r.tonic, short(r.gua)));
+  const t = guaTitle(ref, g);
+  return `<article class="card">
+    <div class="ct">${L('卦象 · 音階', `Hexagram · scale`)}</div>
+    <div class="fig">${svgStack(guaLines(g), {u:28, t:10, g:8, label:NT(g.fullZh, g.fullPy)})}
+      <dl class="kv">
+        <dt>${L('調名', 'Name')}</dt><dd>${tHTML(t)}</dd>
+        <dt>${L('卦', `guà ${hz('卦')}`)}</dt><dd><span class="sym">${g.ch}</span> ${N(g.fullZh, g.fullPy)}</dd>
+        <dt>${L('序', 'Order')}</dt><dd>${L(`文王序第 ${g.kw} · 先天序第 ${g.xt}`, `King Wén no. ${g.kw} · Xiāntiān no. ${g.xt}`)}</dd>
+        <dt>${L('音階', 'Scale')}</dt><dd>${modeTxt(g.mode)}</dd>
+        <dt>${L('爻', 'Lines')}</dt><dd>${lineWords(guaLines(g))} ${L('（自下而上）', '(bottom up)')}</dd>
+        <dt>${L('收尾', 'Closing')}</dt><dd>${L(IV_NAME[g.closing][0], IV_NAME[g.closing][1])}${L('（隱含）', ' (implied)')}</dd>
+      </dl>
+    </div>
+    ${wolfNote(sc.rel, ref)}
+    <dl class="kv">
+      <dt>${N('綜卦', 'zōngguà')}</dt><dd>${guaChip(zong, ref, short(zong))} <span class="note">${L('上下顛倒，即從第七級往下讀', 'turned upside down: the scale read downward from degree 7')}</span></dd>
+      <dt>${N('錯卦', 'cuòguà')}</dt><dd>${guaChip(cuo, ref, short(cuo))} <span class="note">${L('陰陽互換，即大小二度對調', 'yīn and yáng swapped: major and minor seconds exchanged')}</span></dd>
+      <dt>${N('卦變', 'guàbiàn')}</dt><dd><div class="row">${nb.join('') || '—'}</div><span class="note">${L('相鄰一陰一陽對調，只改一個音', 'swap one adjacent yīn–yáng pair; only one note moves')}</span></dd>
+      ${rot.length ? `<dt>${L('同族', 'Same set')}</dt><dd><div class="row">${rot.join('')}</div><span class="note">${L('同一組音換主音', 'the same notes on another tonic')}</span></dd>` : ''}
+    </dl>
+  </article>`;
+}
+function scaleCard(sc, ref){
+  const steps = sc.cyc.slice(0, -1), closing = sc.cyc[sc.cyc.length - 1];
+  const lines = [];
+  let cur = 60 + ref;
+  steps.forEach(d => { lines.push(...intervalLines(d, cur)); cur += d; });
+  const ghost = intervalLines(closing, cur).map(l => Object.assign(l, {ghost:true, topHollow:false}));
+  const all = lines.concat(ghost);
+  const short = gg => gg.mode ? esc(gg.mode[EN ? 'en' : 'zh'].split(/[ （(·]/)[0]) : '';
+  const rot = sc.rotations.map(r => guaChip(r.gua, r.tonic, short(r.gua)));
+  return `<article class="card">
+    <div class="ct">${L('音階混寫 · 一個八度內', 'Scale in mixed lines · within one octave')}</div>
+    <div class="fig">${svgStack(all, {u:22, t:9, g:7})}
+      <dl class="kv">
+        <dt>${L('音階', 'Scale')}</dt><dd>${modeTxt(sc.name)}</dd>
+        <dt>${L('爻', 'Lines')}</dt><dd>${lineWords(lines)} <span class="note">｜${L('收尾', 'closing')} ${lineWords(ghost)}${L('（虛線，隱含）', ' (dashed, implied)')}</span></dd>
+        <dt>${L('步數', 'Steps')}</dt><dd>${sc.cyc.join(' ')} ${L('個半音', 'semitones')}</dd>
+      </dl>
+    </div>
+    ${sc.rel.length === 7 && !sc.gua ? `<p class="note">${L(`有大於大二度的音級，以${LU[ref].zh}為主音不能直接成卦。${rot.length ? '換個主音可以：' : '換任何主音也不能。'}`,
+      `A step larger than a major second means this cannot be a hexagram on ${luN(ref)}. ${rot.length ? 'On another tonic it can:' : 'No other tonic works either.'}`)}</p>${rot.length ? `<div class="row">${rot.join('')}</div>` : ''}` : ''}
+  </article>`;
+}
+function voicingCard(notes, vo, rc, ref, refSounding){
+  const bass = notes[0], bassPc = pcOf(bass);
+  let lines = [], bottom = '';
+  if (!refSounding){
+    const d = (bassPc - ref + 12) % 12 || 12;
+    lines = intervalLines(d, bass - d);
+    bottom = 'hollow';
+  }
+  const vLines = vo.lines.map(l => Object.assign({}, l));
+  if (refSounding && bassPc !== ref){
+    const hit = vLines.find(l => !l.topHollow && pcOf(l.top) === ref);
+    if (hit) hit.topDot = true;
+  }
+  lines = lines.concat(vLines);
+  if (!lines.length) return '';
+  const sh = vo.shape;
+  const shapeRow = sh && sh.kind !== 'over'
+    ? `<dt>${L('按低音', 'From the bass')}</dt><dd>${tHTML(shapeTitle(bassPc, sh, 0))}${sh.label ? ' · ' + lbl(sh.label, bassPc) : ''}${sh.kind === 'zhou' ? ` <span class="note">${L(`${sh.z.dirZh}的${sh.zh}州`, `${sh.py}zhōu ${hz(sh.zh + '州')}, ${sh.z.dirEn}`)}</span>` : ''}${sh.kind === 'su' ? ` <span class="note">${L(`第 ${sh.n} 宿`, `xiù no. ${sh.n}`)}</span>` : ''}${sh.kind === 'shou' ? ` <span class="note">${L(`太玄第 ${sh.n} 首`, `Tàixuán shǒu no. ${sh.n}`)}</span>` : ''}</dd>`
+    : sh && sh.kind === 'over' ? `<dt>${L('按低音', 'From the bass')}</dt><dd class="note">${L('超過四爻，八十一首寫不下（五爻共 243 種，見「彩蛋」頁）', 'More than four lines: beyond the 81 tetragrams (five lines give 243; see the Easter egg page)')}</dd>` : '';
+  const rootRow = rc ? `<dt>${L('按根音', 'From the root')}</dt><dd>${tHTML(shapeTitle(rc.root, rc.shape, rc.inv))}${rc.implied ? L('（無根音）', ' (rootless)') : ''}${rc.shape.label ? ' · ' + lbl(rc.shape.label, rc.root) : ''}<br><span class="note">${L(`根音${LU[rc.root].zh}（${WEST[rc.root]}），${['原位','第一轉位','第二轉位','第三轉位','第四轉位'][rc.inv] || '低音不在三度疊置裡'}`,
+      `root ${luN(rc.root)} (${WEST[rc.root]}), ${['root position','first inversion','second inversion','third inversion','fourth inversion'][rc.inv] || 'bass outside the stack of thirds'}`)}</span></dd>` : '';
+  return `<article class="card">
+    <div class="ct">${L('排列混寫 · 實際音高', 'Voicing in mixed lines · as played')}</div>
+    <div class="fig">${svgStack(lines, {u:22, t:9, g:7, bottom})}
+      <dl class="kv">
+        <dt>${L('爻', 'Lines')}</dt><dd>${lineWords(lines) || '—'}</dd>
+        ${shapeRow}${rootRow}
+        <dt>${L('音程', 'Intervals')}</dt><dd>${vo.iv.map(d => d < 12 ? L(IV_NAME[d][0], IV_NAME[d][1]) : L(`${d} 個半音`, `${d} semitones`)).join(L('、', ', ')) || '—'}</dd>
+      </dl>
+    </div>
+    ${lines.some(l => l.topHollow) || bottom ? `<p class="note">${L('空心圈是不發聲的音：無根音和弦的根，或超過純四度的間隔裡補出的音。', 'Hollow circles are silent notes: the root of a rootless chord, or a note supplied inside a gap wider than a fourth.')}</p>` : ''}
+  </article>`;
+}
+function chordScaleCard(root, pcs){
+  const list = chordScales(root, pcs.includes(root) ? pcs : pcs.concat([root]));
+  if (!list.length) return `<article class="card"><div class="ct">${L('可用卦', 'Hexagrams that contain it')}</div><p class="note">${L(`沒有哪一卦能在${LU[root].zh}上同時包含這些音。`, `No hexagram on ${luN(root)} contains all these notes.`)}</p></article>`;
+  return `<article class="card span">
+    <div class="ct">${L(`可用卦 · 以${LU[root].zh}（${WEST[root]}）為根展開成七聲音階，按先天序由亮到暗`, `Hexagrams that contain it · expanded to seven notes on ${WEST[root]}, bright to dark (Xiāntiān order)`)}</div>
+    <p class="note">${L('深色爻的上端是和弦音（相當於加粗），淺色爻是音階裡補出的經過音。點一卦打開這個調。', 'A dark line ends on a chord tone (the “bold” lines); a pale line ends on a passing note. Click a hexagram to open that scale.')}</p>
+    <div class="ggrid">${list.map(({g, bold}) => `<button type="button" class="gcard${g.mode ? ' named' : ''}" data-gua="${g.kw}" data-tonic="${root}">${svgStack(g.lines.map((y, i) => lineOf(y ? 2 : 1, {bold:bold[i]})), {u:14, t:6, g:4, bold:true, label:NT(g.fullZh, g.fullPy)})}<span class="gt"><span class="gn">${tHTML({zh:LU[root].zh + g.zh, py:`${LU[root].py} ${g.py}`})}</span><span class="gm">${modeTxt(g.mode)}</span></span></button>`).join('')}</div>
+  </article>`;
+}
+function noteTable(notes, ref){
+  const tun = state.tuning;
+  const rows = notes.map(m => {
+    const pc = pcOf(m), d = (pc - ref + 12) % 12, S = SHENG[d];
+    const f = freqOf(m, tun, ref), fT = freqOf(m - d, tun, ref);
+    const cAbs = 1200 * Math.log2(f / 256);
+    const el = EL[S.el];
+    return `<tr><td>${noteName(m)}</td><td>${luN(pc)}</td><td>${N(S.zh, S.py)}</td><td><span class="sym">${S.sym}</span> ${EN ? S.bodyEn : S.bodyZh}</td>
+      <td><span class="el ${el.cls}">${EN ? el.en : S.el}</span>${S.yu ? ' <span class="note">' + N(S.yu[0], S.yu[1]) + '</span>' : ''}</td>
+      <td><span class="sym">${zod(pc)}</span> ${zodN(pc)}</td><td><span class="sym">${LU[pc].yang ? '☉' : '☽'}</span> ${yyN(pc)}</td>
+      <td class="num">${fmt(f, 3)}</td><td class="num">${fmt(Math.log2(f), 5)}</td><td class="num">${fmt(cAbs, 1)}</td>
+      <td class="num">${fmt(1200 * Math.log2(f / fT), 1)}</td><td class="num">${sgn(cAbs - 100 * (m - 60), 1)}</td></tr>`;
+  }).join('');
+  const tname = {py:L('三分損益', 'Sānfēn sǔnyì'), et:L('十二平均律', 'equal temperament'), ji:L('純律', 'just intonation')}[tun];
+  return `<article class="card span">
+    <div class="ct">${L(`音表 · ${tname} · 黃鐘 C4 = 256 Hz`, `Notes · ${tname} · Huángzhōng C4 = 256 Hz`)}</div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>${L('音', 'Note')}</th><th>${N('律', 'lǜ')}</th><th>${L('聲', 'Degree')}</th><th>${L('符號', 'Symbol')}</th><th>${L('五行 · 四餘', 'Phase · remainder')}</th><th>${L('宮', 'Sign')}</th><th>${L('律呂', 'Lǜ / lǚ')}</th><th class="num">Hz</th><th class="num">log₂ f</th><th class="num">${L('音分（黃鐘 0）', 'Cents (Huángzhōng 0)')}</th><th class="num">${L('對主音', 'Above tonic')}</th><th class="num">${L('比平均律', 'vs. equal')}</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    <p class="note">${L('log₂ f 的整數部分是從 1 Hz 起算的第幾個八度，小數部分乘 1200 就是比黃鐘高多少音分。', 'The integer part of log₂ f counts octaves above 1 Hz; the fractional part × 1200 is the distance above Huángzhōng in cents.')}</p>
+  </article>`;
+}
+function renderResults(){
+  const el = $('#results');
+  const notes = state.notes;
+  if (!notes.length){
+    el.innerHTML = `<div class="card span empty">${L('點上面的鍵盤選音，或者先點一個示例。選七個音會給出卦，選三到五個疊置的音會給出州、宿或首。', 'Pick notes on the keyboard, or start from an example. Seven notes give a hexagram; three to five stacked notes give a province, a lunar lodge or a tetragram.')}</div>`;
+    return;
+  }
+  const ref = state.ref, bassPc = pcOf(notes[0]);
+  const pcs = [...new Set(notes.map(pcOf))];
+  const refSounding = pcs.includes(ref);
+  const scalePcs = refSounding ? pcs : pcs.concat([ref]);
+  const sc = analyzeScale(scalePcs, ref);
+  const vo = analyzeVoicing(notes);
+  const rc = (pcs.length >= 3 || !refSounding) ? detectRoot(pcs, bassPc, ref, refSounding) : null;
+  const setName = sc.name && scalePcs.length >= 5 ? sc.name : null;
+  const setTxt = setName ? L(`音集即${esc(setName.zh)}`, `the pitch set is ${esc(setName.en)}`) : '';
+
+  let t = null, sub = '';
+  if (sc.gua){ t = guaTitle(ref, sc.gua); sub = modeTxt(sc.gua.mode); }
+  else if (vo.shape && vo.shape.kind !== 'over'){
+    t = shapeTitle(bassPc, vo.shape, 0);
+    const rt = rc ? shapeTitle(rc.root, rc.shape, rc.inv) : null;
+    sub = [lbl(vo.shape.label, bassPc), rt && rt.zh !== t.zh ? L(`按根音 ${esc(rt.zh)}`, `from the root ${esc(rt.py)} ${hz(rt.zh)}`) : '', setTxt].filter(Boolean).join(' · ');
+  }
+  else if (rc){ t = shapeTitle(rc.root, rc.shape, rc.inv); sub = [rc.implied ? L('無根音', 'rootless') : '', lbl(rc.shape.label, rc.root), setTxt].filter(Boolean).join(' · '); }
+  else if (setName){ t = {zh:`${LU[ref].zh} ${setName.zh.split('（')[0]}`, py:`${WEST[ref]} ${setName.en}`}; sub = ''; }
+  const nameHTML = t
+    ? (EN ? `<div class="hl-name">${esc(t.py)}</div><div class="hl-hz" lang="zh-Hant">${esc(t.zh)}</div>` : `<div class="hl-name">${esc(t.zh)}</div>`)
+    : `<div class="hl-name">${L(`${notes.length} 個音`, `${notes.length} notes`)}</div>`;
+  const freqs = notes.map(m => freqOf(m, state.tuning, ref));
+  let html = `<article class="card span">
+    <div class="hl">
+      <div><div class="ct">${L('主音', 'Tonic')} ${luN(ref)}${L('（', ' (')}${WEST[ref]}${L('）', ')')} · ${N(LU[ref].zhi, LU[ref].zhiPy)} · ${LU[ref].yang ? '☉' : '☽'} ${yyN(ref)} · <span class="sym">${zod(ref)}</span> ${zodN(ref)}${refSounding ? '' : L(' · 不發聲', ' · silent')}</div>
+        ${nameHTML}<div class="hl-sub">${sub}</div></div>
+      <div class="row"><button type="button" class="btn solid" id="playArp">${L('依次奏', 'Play in turn')}</button><button type="button" class="btn" id="playChord">${L('同時奏', 'Play together')}</button></div>
+    </div>
+    ${degChips(sc.rel)}
+  </article>`;
+  if (sc.gua) html += guaCard(sc.gua, ref, sc);
+  else if (scalePcs.length >= 3) html += scaleCard(sc, ref);
+  html += voicingCard(notes, vo, rc, ref, refSounding);
+  if (!sc.gua && scalePcs.length >= 3 && scalePcs.length <= 6) html += chordScaleCard(rc ? rc.root : ref, pcs);
+  html += noteTable(notes, ref);
+  el.innerHTML = html;
+  $('#playArp').onclick = () => play(freqs, 'arp');
+  $('#playChord').onclick = () => play(freqs, 'chord');
+}
+function update(){ paintKeyboard(); paintRef(); renderResults(); }
+
+function loadNotes(notes, ref){
+  state.notes = [...new Set(notes)].sort((a, b) => a - b);
+  state.ref = ref;
+  state.refAuto = state.notes.length > 0 && pcOf(state.notes[0]) === ref;
+  update();
+}
+function goAnalyze(){ if (location.hash !== '#analyze') location.hash = '#analyze'; else window.scrollTo({top:0}); }
+function loadGua(g, tonic){
+  const base = 60 + tonic;
+  loadNotes((g.closing === 0 ? g.cum.slice(0, 6) : g.cum).map(x => base + x), tonic);
+  goAnalyze();
+}
+function loadChord(vals, root){
+  const out = [48 + root];
+  vals.forEach(v => out.push(out[out.length - 1] + XSEMI[v]));
+  loadNotes(out, root);
+  goAnalyze();
+}
+function parseNotes(str){
+  const toks = str.split(/[\s,，、]+/).filter(Boolean), out = [];
+  const base = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
+  for (const t of toks){
+    const mt = t.match(/^([A-Ga-g])([#♯b♭]?)(-?\d)?$/);
+    if (!mt) throw new Error(L(`看不懂「${t}」。請寫成 C4、F#3、Bb4 這樣的音名，或 Cmaj7 這樣的和弦、D dorian 這樣的調式。`, `“${t}” is not a note. Write notes like C4, F#3 or Bb4, a chord like Cmaj7, or a mode like D dorian.`));
+    let pc = base[mt[1].toUpperCase()];
+    if (mt[2] === '#' || mt[2] === '♯') pc += 1;
+    if (mt[2] === 'b' || mt[2] === '♭') pc -= 1;
+    out.push(((mt[3] === undefined ? 4 : +mt[3]) + 1) * 12 + pc);
+  }
+  if (!out.length) throw new Error(L('請至少輸入一個音名。', 'Enter at least one note.'));
+  return out;
+}
+
+/* ---------- lead sheet ---------- */
+const SHEET_KEY = 'yixuan-sheet-v1';
+const SHEET_DEFAULT = `C major
+| Dm7 G7 | Cmaj7 | A7alt | D-9 G7b9 |
+| CΔ7/E | Ebo7 | Dm9 | Gdom7sus4 G7 | C6/9 |
+A harmonic minor
+| Bø7 | E7b9 | Am(maj7) | Am6 |
+bB lydian dominant
+| Bb7#11 | % |
+太簇革調
+| Dm7 | Em7/D | Dm9 | Dm6/9 |`;
+let sheetItems = [];
+const mini = {u:10, t:5, g:3};
+const lblR = (pair, rootTxt) => pair ? esc(pair[EN ? 1 : 0].replace('{R}', rootTxt)) : '';
+function loadMode(md){
+  if (md.gua) loadGua(md.gua, md.tonic);
+  else { loadNotes(md.rel.map(d => 60 + md.tonic + d), md.tonic); goAnalyze(); }
+}
+function modeItemHTML(it, i){
+  const g = it.gua;
+  const nameTxt = it.name ? modeTxt(it.name) : L('無通用名', 'no common name');
+  const title = g ? tHTML(guaTitle(it.tonic, g)) : `${esc(it.tonicTxt)} · ${luN(it.tonic)}`;
+  let extra = '';
+  if (!g){
+    const rot = analyzeScale(it.rel.map(d => (it.tonic + d) % 12), it.tonic).rotations;
+    const short = gg => gg.mode ? esc(gg.mode[EN ? 'en' : 'zh'].split(/[ （(·]/)[0]) : '';
+    extra = `<span class="note">${it.rel.length === 7 ? L('以此為主音不成卦', 'not a hexagram on this tonic') : L(`${it.rel.length} 個音，不成卦`, `${it.rel.length} notes, not a hexagram`)}${rot.length ? L('；換主音：', '; on another tonic:') : ''}</span>${rot.map(r => guaChip(r.gua, r.tonic, short(r.gua))).join('')}`;
+  }
+  return `<div class="mode-row"><button type="button" class="item mode" data-sheet="${i}">
+    ${g ? svgStack(guaLines(g), mini) : ''}
+    <span class="gt"><span class="sym-in">${esc(it.text)}</span><span class="nm">${title}</span><span class="lb">${nameTxt}</span></span></button>${extra}</div>`;
+}
+function chordItemHTML(it, i){
+  const nm = it.nm, ds = it.ds, root = it.root;
+  const t = nm.shape ? shapeTitle(root, nm.shape, nm.inv) : null;
+  const nameH = t ? tHTML(t) : `${luN(root)}`;
+  const bits = [];
+  if (nm.shape && nm.shape.label) bits.push(lblR(nm.shape.label, it.rootTxt));
+  if (!nm.shape) bits.push(L('疊不成州宿首', 'no stack of thirds or fourths'));
+  if (nm.extras.length) bits.push(L('加 ', 'add ') + nm.extras.map(e => extLabel(e, it.tones)).join(' '));
+  if (nm.bassOut) bits.push(L(`低音 ${esc(it.bassTxt)} 在和弦外`, `bass ${esc(it.bassTxt)} outside the chord`));
+  else if (nm.bassExtra) bits.push(L(`低音 ${esc(it.bassTxt)} 是加音`, `bass ${esc(it.bassTxt)} is an added note`));
+  const vo = analyzeVoicing(it.voicing);
+  const figs = [svgStack(vo.lines, mini)];
+  let gsc;
+  const relC = it.tones.map(x => x % 12);
+  if (ds.gua){
+    const bold = ds.gua.cum.slice(1).map(x => relC.includes(x % 12));
+    figs.push(svgStack(ds.gua.lines.map((y, k) => lineOf(y ? 2 : 1, {bold:bold[k]})), {u:8, t:4, g:3, bold:true, label:NT(ds.gua.fullZh, ds.gua.fullPy)}));
+    const tag = {mode:L('調內', 'in the mode'), rule:L('慣用', 'usual'), fit:L('可容', 'holds it')}[ds.from] || '';
+    gsc = `<b>${tHTML(guaTitle(root, ds.gua))}</b> · ${modeTxt(ds.gua.mode)}${tag ? ` <span class="note">(${tag})</span>` : ''}`;
+    if (ds.jazz) gsc += `<br>${L('慣用', 'usual')} ${modeTxt(ds.jazz)}${L('，不成卦', ', not a hexagram')}`;
+    if (ds.modeName && ds.from !== 'mode') gsc += `<br>${L('調內', 'in the mode')} ${modeTxt(ds.modeName)}${L('，不成卦', ', not a hexagram')}`;
+  } else {
+    gsc = ds.name ? `${modeTxt(ds.name)}${L('，不成卦', ', not a hexagram')}` : L('沒有哪一卦容得下', 'no hexagram holds it');
+  }
+  let ctxH = '';
+  if (it.ctx){
+    const d = (root - it.ctx.tonic + 12) % 12, S = SHENG[d];
+    ctxH = `<span class="ctx">${it.roman ? esc(it.roman) + ' · ' : ''}<span class="sym">${S.sym}</span> ${N(S.zh, S.py)}</span>`;
+    if (it.out.length) ctxH += `<span class="out">${L('調外', 'outside')} ${it.out.map(o => esc(o.txt)).join(' ')}</span>`;
+  }
+  return `<button type="button" class="item" data-sheet="${i}">
+    <span class="sym-in">${esc(it.repeat ? '% ' + it.pretty : it.pretty)}</span>
+    <span class="nm">${nameH}</span>
+    <span class="lb">${bits.join(' · ')}</span>
+    <span class="figs">${figs.join('')}</span>
+    <span class="gsc">${gsc}</span>${ctxH}</button>`;
+}
+function renderSheet(){
+  const text = $('#sheetInput').value;
+  try { localStorage.setItem(SHEET_KEY, text); } catch (e){}
+  stopSheet();
+  sheetItems = analyzeSheet(parseSheet(text));
+  let html = '', cur = null, inner = '';
+  const flush = () => { if (cur !== null) html += `<div class="bar"><span class="barno">${cur}</span><div class="bar-items">${inner}</div></div>`; cur = null; inner = ''; };
+  sheetItems.forEach((it, i) => {
+    if (it.kind === 'mode'){ flush(); html += modeItemHTML(it, i); return; }
+    if (it.bar !== cur){ flush(); cur = it.bar; }
+    if (it.kind === 'chord') inner += chordItemHTML(it, i);
+    else if (it.kind === 'nc') inner += `<span class="item nc"><span class="sym-in">N.C.</span><span class="lb">${L('無和弦', 'no chord')}</span></span>`;
+    else inner += `<span class="item unknown"><span class="sym-in">${esc(it.text)}</span><span class="lb">${L('看不懂', 'not understood')}</span></span>`;
+  });
+  flush();
+  $('#sheetOut').innerHTML = html || `<div class="card empty" style="grid-column:1/-1">${L('在上面輸入調式與和弦。', 'Type modes and chords above.')}</div>`;
+  const nBars = sheetItems.reduce((m, x) => Math.max(m, x.bar || 0), 0);
+  const nCh = sheetItems.filter(x => x.kind === 'chord').length;
+  const nBad = sheetItems.filter(x => x.kind === 'unknown').length;
+  $('#sheetCount').textContent = L(`${nBars} 小節 · ${nCh} 個和弦${nBad ? ` · ${nBad} 處看不懂` : ''}`, `${nBars} bars · ${nCh} chords${nBad ? ` · ${nBad} not understood` : ''}`);
+  $('#sheetPlay').disabled = !nCh && !sheetItems.some(x => x.kind === 'mode');
+}
+let sheetTimers = [], sheetPlaying = false;
+function stopSheet(){
+  sheetTimers.forEach(clearTimeout); sheetTimers = [];
+  document.querySelectorAll('#sheetOut .item.playing').forEach(el => el.classList.remove('playing'));
+  if (sheetPlaying && actx){ try { actx.close(); } catch (e){} actx = null; }
+  sheetPlaying = false;
+  const b = $('#sheetPlay'); if (b) b.textContent = L('依次奏', 'Play through');
+}
+function playSheet(){
+  if (sheetPlaying){ stopSheet(); return; }
+  const c = audio(); if (!c) return;
+  sheetPlaying = true; $('#sheetPlay').textContent = L('停止', 'Stop');
+  const t0 = c.currentTime + 0.08;
+  let t = 0;
+  const mark = (i, at, dur) => {
+    sheetTimers.push(setTimeout(() => { const el = document.querySelector(`#sheetOut [data-sheet="${i}"]`); if (el) el.classList.add('playing'); }, at * 1000));
+    sheetTimers.push(setTimeout(() => { const el = document.querySelector(`#sheetOut [data-sheet="${i}"]`); if (el) el.classList.remove('playing'); }, (at + dur) * 1000));
+  };
+  sheetItems.forEach((it, i) => {
+    if (it.kind === 'mode'){
+      const ns = it.rel.map(d => 60 + it.tonic + d).concat([72 + it.tonic]);
+      ns.forEach((m, k) => tone(c, freqOf(m, state.tuning, it.tonic), t0 + t + k * 0.14, 0.45, 0.16));
+      mark(i, t, ns.length * 0.14);
+      t += ns.length * 0.14 + 0.3;
+    } else if (it.kind === 'chord'){
+      const amp = 0.3 / Math.sqrt(it.voicing.length);
+      it.voicing.forEach(m => tone(c, freqOf(m, state.tuning, it.root), t0 + t, 1.3, amp));
+      mark(i, t, 1.05);
+      t += 1.1;
+    } else if (it.kind === 'nc') t += 1.1;
+  });
+  sheetTimers.push(setTimeout(() => { sheetPlaying = false; sheetTimers = []; $('#sheetPlay').textContent = L('依次奏', 'Play through'); }, (t + 0.4) * 1000));
+}
+function initSheet(){
+  let saved = null;
+  try { saved = localStorage.getItem(SHEET_KEY); } catch (e){}
+  $('#sheetInput').value = saved != null && saved.trim() ? saved : SHEET_DEFAULT;
+  let timer = null;
+  $('#sheetInput').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(renderSheet, 250); });
+  $('#sheetReset').addEventListener('click', () => { $('#sheetInput').value = SHEET_DEFAULT; renderSheet(); });
+  $('#sheetPlay').addEventListener('click', playSheet);
+  $('#sheetOut').addEventListener('click', e => {
+    const b = e.target.closest('[data-sheet]'); if (!b) return;
+    const it = sheetItems[+b.dataset.sheet]; if (!it) return;
+    stopSheet();
+    if (it.kind === 'mode') loadMode(it);
+    else if (it.kind === 'chord'){ loadNotes(it.voicing, it.root); goAnalyze(); }
+  });
+  renderSheet();
+}
+
+/* ---------- browse views ---------- */
+function luOptions(sel){
+  return LU.map((l, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${EN ? `${WEST[i]} · ${l.py} ${l.zh}` : `${l.zh} ${WEST[i]}`}</option>`).join('');
+}
+function renderGuaGrid(){
+  const tonic = +$('#guaTonic').value, order = $('#guaOrder').value;
+  const list = GUA.slice().sort((a, b) => order === 'xt' ? a.xt - b.xt : a.kw - b.kw);
+  $('#guaGrid').innerHTML = list.map(g => `<button type="button" class="gcard${g.mode ? ' named' : ''}" data-gua="${g.kw}" data-tonic="${tonic}">
+    ${svgStack(guaLines(g), {u:14, t:6, g:4, label:NT(g.fullZh, g.fullPy)})}
+    <span class="gt"><span class="gn">${order === 'xt' ? g.xt : g.kw}. ${N(g.zh, g.py)}</span><span class="gm">${g.mode ? modeTxt(g.mode) : N(g.fullZh, g.fullPy)}</span><span class="gs">${g.steps.join('')}·${g.closing}</span></span></button>`).join('');
+}
+function chordNotesText(root, vals){
+  let pc = root; const out = [WEST[pc]];
+  vals.forEach(v => { pc = (pc + XSEMI[v]) % 12; out.push(WEST[pc]); });
+  return out.join(' ');
+}
+function renderXuanGrid(){
+  const root = +$('#xuanRoot').value;
+  const card = (vals, nameHTML, labelHTML, extraTop) =>
+    `<button type="button" class="gcard" data-chord="${vals.join('')}" data-root="${root}">${svgStack(xuanLines(vals), {u:12, t:6, g:4})}
+      <span class="gt">${extraTop || ''}<span class="gn">${nameHTML}</span><span class="gm">${labelHTML || ''}</span><span class="gs">${chordNotesText(root, vals)}</span></span></button>`;
+  $('#zhouGrid').innerHTML = ZHOU_GRID.map(k => { const z = ZHOU[k];
+    return card([+k[0], +k[1]], tHTML({zh:LU[root].zh + z.zh, py:`${LU[root].py} ${z.py}`}), lbl(z.label, root), `<span class="gd">${EN ? z.dirEn : z.dirZh}</span>`); }).join('');
+  $('#suGrid').innerHTML = SU_LIST.map(s => card(s.vals, `${s.n}. ${tHTML({zh:LU[root].zh + s.zh, py:`${LU[root].py} ${s.py}`})}`, lbl(s.label, root))).join('');
+  const fx = $('#xuanOrder').value !== 'yx';
+  const fxKey = x => 27 * x.vals[0] + 9 * x.vals[1] + 3 * x.vals[2] + x.vals[3];
+  const shou = fx ? XUAN.slice().sort((a, b) => fxKey(a) - fxKey(b)) : XUAN;
+  $('#shouGrid').innerHTML = shou.map((x, k) => card(x.vals, `${fx ? k + 1 : x.n}. ${tHTML({zh:LU[root].zh + x.zh, py:`${LU[root].py} ${x.py}`})}`, lbl(XUAN_LABEL[x.n], root),
+    fx ? `<span class="gd">${L(`太玄第 ${x.n} 首`, `Tàixuán no. ${x.n}`)}</span>` : '')).join('');
+}
+
+/* ---------- reference tables ---------- */
+function renderLuTables(){
+  const rows = LU.map((l, pc) => {
+    const p = PY[pc], f = 256 * p.r, c = 1200 * Math.log2(p.r);
+    return `<tr><td>${N(l.zh, l.py)}</td><td>${l.west}${pc === 5 ? L('（≈F）', ' (≈F)') : ''}</td><td>${N(l.zhi, l.zhiPy)}</td><td><span class="sym">${l.yang ? '☉' : '☽'}</span> ${yyN(pc)}</td>
+      <td><span class="sym">${zod(pc)}</span> ${zodN(pc)}${L('（', ' (')}${N(l.ci, l.ciPy)}${L('）', ')')}</td><td class="num">${SZF[l.b]}</td><td>${N(ZHI[l.b], ZHI_PY[l.b])} ${l.b}</td>
+      <td class="num">(${p.a}, ${p.b})</td><td class="num">${p.num}/${p.den}</td><td class="num">${fmt(f, 3)}</td><td class="num">${fmt(Math.log2(f), 5)}</td><td class="num">${fmt(c, 1)}</td><td class="num">${sgn(c - 100 * pc, 1)}</td></tr>`;
+  }).join('');
+  $('#luTable').innerHTML = `<table><thead><tr><th>${N('律', 'lǜ')}</th><th>${L('音名', 'Note')}</th><th>${N('辰', 'chén')}</th><th>${L('律呂', 'Lǜ / lǚ')}</th><th>${L('宮（次）', 'Sign (cì 次)')}</th><th class="num">${L('生鐘分（管長）', 'Shēngzhōngfēn (pipe length)')}</th><th>${L('第幾步', 'Step')}</th><th class="num">${L('指數 (a, b)', 'Exponents (a, b)')}</th><th class="num">${L('頻率比', 'Ratio')}</th><th class="num">Hz</th><th class="num">log₂ f</th><th class="num">${L('音分', 'Cents')}</th><th class="num">${L('比平均律', 'vs. equal')}</th></tr></thead><tbody>${rows}
+    <tr><td>${N('清黃鐘', 'qīng Huángzhōng')}</td><td>C</td><td colspan="3"></td><td class="num">1/2</td><td></td><td class="num">(1, 0)</td><td class="num">2/1</td><td class="num">512.000</td><td class="num">9.00000</td><td class="num">1200.0</td><td class="num">+0.0</td></tr></tbody></table>`;
+  $('#shengTable').innerHTML = `<table><thead><tr><th class="num">${L('半音', 'Semitones')}</th><th>${L('聲名', 'Degree')}</th><th>${L('類', 'Class')}</th><th>${L('符號', 'Symbol')}</th><th>${L('天體', 'Body')}</th><th>${N('五行', 'wǔxíng')}</th><th>${L('說明', 'Note')}</th></tr></thead><tbody>${SHENG.map((s, d) =>
+    `<tr><td class="num">${d}</td><td>${N(s.zh, s.py)}</td><td>${EN ? KIND_NAME[s.kind][1].replace(/(\S+) (\S+)$/, (m0, a, b) => `${a} ${hz(b)}`) : KIND_NAME[s.kind][0]}</td><td><span class="sym">${s.sym}</span></td><td>${EN ? s.bodyEn : s.bodyZh}</td><td><span class="el ${EL[s.el].cls}">${EN ? EL[s.el].en : s.el}</span></td><td class="wrapcell">${EN ? (s.noteEn || '').replace(/([㐀-鿿\u{20000}-\u{2ffff}]+)/gu, m0 => hz(m0)) : (s.noteZh || '')}</td></tr>`).join('')}</tbody></table>`;
+  const five = [0, 2, 4, 7, 9];
+  const py = five.map(d => 1200 * Math.log2(PY[d].r)), ji = five.map(d => 1200 * Math.log2(JI[d])), et = five.map(d => d * 100);
+  const row = (name, arr, extra) => `<tr><td>${name}</td>${arr.map(x => `<td class="num">${fmt(x, 1)}</td>`).join('')}<td class="note">${extra}</td></tr>`;
+  $('#tuneTable').innerHTML = `<table><thead><tr><th>${L('律制', 'Tuning')}</th>${five.map(d => `<th class="num">${N(SHENG[d].zh, SHENG[d].py)} <span class="sym">${SHENG[d].sym}</span></th>`).join('')}<th>${L('說明', 'Note')}</th></tr></thead><tbody>
+    ${row(N('三分損益', 'Sānfēn sǔnyì'), py, L('只用 2 和 3', 'primes 2 and 3 only'))}${row(L('純律', 'Just intonation'), ji, L('角 5/4、羽 5/3，用到 5', `jué 5/4 and yǔ 5/3 use the prime 5`))}${row(L('十二平均律', 'Equal temperament'), et, L('每個半音 100 音分', '100 cents per semitone'))}</tbody></table>`;
+}
+function renderLegend(){
+  const ex = (lines, o) => svgStack(lines, Object.assign({u:16, t:7, g:5}, o || {}));
+  const zhouRows = ZHOU_GRID.map(k => ZHOU[k]);
+  $('#legend').innerHTML = `
+  <article class="card"><div class="ct">${L('兩套爻', 'Two kinds of line')}</div>
+    <div class="fig">${ex([lineOf(2), lineOf(1)])}<p>${L('紅色是周易爻，長兩格：<b>陽</b> = 大二度，<b>陰</b> = 小二度。', `Red lines come from the Zhōuyì ${hz('周易')} and are two units long: <b>yáng</b> ${hz('陽')} = major second, <b>yīn</b> ${hz('陰')} = minor second.`)}</p></div>
+    <div class="fig">${ex([lineOf(5), lineOf(4), lineOf(3)])}<p>${L('藍色是太玄爻，長三格：<b>天</b> = 純四度，<b>地</b> = 大三度，<b>人</b> = 小三度。', `Blue lines come from the Tàixuán ${hz('太玄')} and are three units long: <b>tiān</b> ${hz('天')} = perfect fourth, <b>dì</b> ${hz('地')} = major third, <b>rén</b> ${hz('人')} = minor third.`)}</p></div>
+    <p class="note">${L('顏色和長度兩種區別同時保留，黑白列印時看長度也分得開。爻一律自下而上讀，每一爻是相鄰兩音之間的音程。', 'Colour and length both mark the difference, so the two kinds stay apart in black and white. Lines are always read from the bottom up; each line is the interval between two neighbouring notes.')}</p></article>
+  <article class="card"><div class="ct">${L('標記', 'Marks')}</div>
+    <div class="fig">${ex([lineOf(4), lineOf(3, {topDot:true}), lineOf(4)])}<p>${L('<b>點</b>：主音不在最低音時，標在主音所在的位置。', '<b>Dot</b>: marks the tonic when it is not the lowest note.')}</p></div>
+    <div class="fig">${ex([lineOf(3), lineOf(3, {topHollow:true}), lineOf(4)], {bottom:'hollow'})}<p>${L('<b>空心圈</b>：不發聲的音，比如無根音和弦的根，或超過純四度的間隔裡補出的音。', '<b>Hollow circle</b>: a silent note, such as the root of a rootless chord or a note supplied inside a gap wider than a fourth.')}</p></div>
+    <div class="fig">${ex([lineOf(2), lineOf(2), lineOf(3), lineOf(3, {ghost:true})])}<p>${L('<b>虛線爻</b>：隱含、不發聲的爻，比如音階回到八度的收尾。', '<b>Dashed line</b>: an implied, silent line, such as the closing step of a scale back to the octave.')}</p></div>
+    <p class="note">${L('在「可用卦」裡，深色爻的上端是和弦音，相當於加粗。', 'In “Hexagrams that contain it”, a dark line ends on a chord tone; this stands for the bold lines of the notation.')}</p></article>
+  <article class="card"><div class="ct">${L('命名', 'Naming')}</div><ul>
+    <li>${L('音階：主音律名 + 卦名 + 調，如太簇革調（D Dorian）。', `Scales: the tonic’s lǜ + hexagram + diào ${hz('調')}, e.g. Tàicù Gé diào ${hz('太簇革調')} (D Dorian).`)}</li>
+    <li>${L('三和弦用九州，七和弦用二十八宿（去角），九和弦用太玄八十一首。', `Triads take the nine provinces, seventh chords the twenty-eight xiù ${hz('宿')} without Jiǎo ${hz('角')}, ninth chords the eighty-one shǒu ${hz('首')} of the Tàixuán.`)}</li>
+    <li>${L('按低音：低音律名 + 州、宿或首名，如林鐘戎（G C E♭）、姑洗更（So What 和弦）。', `From the bass: the bass’s lǜ + province, lodge or tetragram, e.g. Línzhōng Róng ${hz('林鐘戎')} (G C E♭), Gūxiǎn Gēng ${hz('姑洗更')} (the So What chord).`)}</li>
+    <li>${L('按根音：根音律名 + 原位名 + 轉位後綴（家、部、州、方），如黃鐘陽部（Cm 第二轉位）、黃鐘畢州（C7/B♭）。', `From the root: the root’s lǜ + root-position name + an inversion suffix, jiā ${hz('家')}, bù ${hz('部')}, zhōu ${hz('州')} or fāng ${hz('方')}: e.g. Huángzhōng Yáng bù ${hz('黃鐘陽部')} (Cm, second inversion), Huángzhōng Bì zhōu ${hz('黃鐘畢州')} (C7/B♭).`)}</li>
+    <li>${L('常見七和弦：屬七為畢、小七為星、大七為昴、半減七為翼、減七為軫、小大七為柳。如 C7 = 黃鐘畢，Dm7 = 太簇星，Cmaj7 = 黃鐘昴。',
+      `Common sevenths: dominant = Bì ${hz('畢')}, minor = Xīng ${hz('星')}, major = Mǎo ${hz('昴')}, half-diminished = Yì ${hz('翼')}, diminished = Zhěn ${hz('軫')}, minor-major = Liǔ ${hz('柳')}. So C7 = Huángzhōng Bì ${hz('黃鐘畢')}, Dm7 = Tàicù Xīng ${hz('太簇星')}, Cmaj7 = Huángzhōng Mǎo ${hz('黃鐘昴')}.`)}</li>
+    <li>${L('「和弦譜」頁可以直接打字輸入調式與和弦標記，逐個命名並配卦。', `The Lead sheet page takes modes and chord symbols typed on the keyboard and names each one, with its hexagram.`)}</li></ul></article>
+  <article class="card"><div class="ct">${L('對應', 'Correspondences')}</div><ul>
+    <li>${L('五正聲配五星：宮 ♄ 土、商 ♀ 金、角 ♃ 木、徵 ♂ 火、羽 ☿ 水。', `Principal degrees and planets: gōng ${hz('宮')} ♄ earth, shāng ${hz('商')} ♀ metal, jué ${hz('角')} ♃ wood, zhǐ ${hz('徵')} ♂ fire, yǔ ${hz('羽')} ☿ water.`)}</li>
+    <li>${L('五清聲配四顆小行星與黑月：清宮 ⚳、清商 ⚴、清角 ⚵、清徵 ⚶、清羽 ⚸。', `Qīng degrees: qīnggōng ${hz('清宮')} ⚳ Ceres, qīngshāng ${hz('清商')} ⚴ Pallas, qīngjué ${hz('清角')} ⚵ Juno, qīngzhǐ ${hz('清徵')} ⚶ Vesta, qīngyǔ ${hz('清羽')} ⚸ Black Moon.`)}</li>
+    <li>${L('二變配月交點：變徵 ☋ 羅睺（火餘）、變宮 ☊ 計都（土餘）。清角、清羽同時對應紫炁（木餘）、月孛（水餘）。', `Biàn degrees and the lunar nodes: biànzhǐ ${hz('變徵')} ☋ luóhóu ${hz('羅睺')}, remainder of fire; biàngōng ${hz('變宮')} ☊ jìdū ${hz('計都')}, remainder of earth. Qīngjué and qīngyǔ also match zǐqì ${hz('紫炁')} (wood) and yuèbèi ${hz('月孛')} (water).`)}</li>
+    <li>${L('陽律 ☉、陰呂 ☽；十二律按十二辰配十二宮，黃鐘 = 子 = 玄枵 = 寶瓶。', `Yáng lǜ ☉, yīn lǚ ☽. The twelve lǜ take the signs through the twelve chén ${hz('辰')}: Huángzhōng = zǐ ${hz('子')} = Xuánxiāo ${hz('玄枵')} = Aquarius.`)}</li></ul></article>
+  <article class="card"><div class="ct">${L('附註 · 九州取哪一版', 'Note · which nine provinces')}</div>
+    <p>${L('《禹貢》《爾雅·釋地》《周禮·職方氏》《呂氏春秋·有始》的九州互有出入，青、徐、梁、營、幽、并各有取捨，但四家都有豫州。豫州與雷地豫卦同名，而本表以卦名稱音階，「黃鐘豫」就分不清是音階還是三和弦。',
+      `The nine provinces differ between the “Yǔgòng” ${hz('禹貢')}, the Ěryǎ ${hz('爾雅')} “Shìdì” ${hz('釋地')}, the Zhōulǐ ${hz('周禮')} “Zhífāngshì” ${hz('職方氏')} and the Lǚshì chūnqiū ${hz('呂氏春秋')} “Yǒushǐ” ${hz('有始')}, but all four include Yù ${hz('豫')}. Yù is also a hexagram, and hexagram names here name scales, so “Huángzhōng Yù” could be read as a scale or as a triad.`)}</p>
+    <p>${L('《淮南子·墬形訓》的九州（神、次、戎、弇、冀、台、泲、薄、陽）不與卦名、首名、宿名、律名重複，而且每州自帶方位：東南神州、正南次州、西南戎州、正西弇州、正中冀州、西北台州、正北泲州、東北薄州、正東陽州，正好排成九宮。',
+      `The provinces of the Huáinánzǐ ${hz('淮南子')} “Dìxíng” ${hz('墬形')} do not clash with any hexagram, tetragram, lodge or lǜ name, and each comes with a direction, so together they form a three-by-three grid: ${zhouRows.map(z => `${z.py} ${hz(z.zh)} ${z.dirEn}`).join(', ')}.`)}</p>
+    <p>${L('依上北下南、左西右東，橫行取上爻，直列取下爻：正中的冀州是地地，即把八度三等分的增三和弦；從西北到東南的對角線台、冀、神，是三種等距疊置（四度、增三、減三）；沿這條對角線翻轉，就是上下兩爻互換，也就是倒影，大小三和弦隨之互換（次與陽、泲與弇、薄與戎）。',
+      `With north at the top and west on the left, rows give the upper line and columns the lower line. The centre, Jì ${hz('冀')}, is dì-dì: the augmented triad, which divides the octave into three equal parts. The northwest–southeast diagonal, Tái ${hz('台')}, Jì ${hz('冀')}, Shén ${hz('神')}, holds the three equal stacks (fourths, augmented, diminished). Reflecting across that diagonal swaps the two lines, which inverts the chord, so major and minor change places: Cì ${hz('次')} and Yáng ${hz('陽')}, Jǐ ${hz('泲')} and Yǎn ${hz('弇')}, Bó ${hz('薄')} and Róng ${hz('戎')}.`)}</p></article>
+  <article class="card"><div class="ct">${L('附註 · 二十八宿的次序', 'Note · order of the lodges')}</div>
+    <p>${L('去掉角宿（與角聲同名），井宿改稱東井（避井卦），其餘二十七宿配二十七種三爻組合。三爻各取天、地、人，好比三位的三進制數，排法看哪一爻當「個位」。',
+      `Jiǎo ${hz('角')} is removed (it shares its name with the degree jué ${hz('角')}) and Jǐng ${hz('井')} becomes Dōngjǐng ${hz('東井')} (to avoid the hexagram Jǐng ${hz('井')}). The remaining twenty-seven lodges take the twenty-seven three-line stacks. Each line is tiān ${hz('天')}, dì ${hz('地')} or rén ${hz('人')}, so a stack is like a three-digit number in base three, and the order depends on which line counts as the units digit.`)}</p>
+    <p>${L('揚雄排八十一首，最下的家變化最快，等於把最下一爻當個位；先天（伏羲）六十四卦則是最上一爻變化最快、最下一爻最慢，等於把最下一爻當最高位。這裡取伏羲式：和弦的性質主要看最低的音程是純四度、大三度還是小三度，上方的音是衍生的，所以讓最下一爻最穩定，相鄰的宿低處相同。',
+      `Yáng Xióng ${hz('揚雄')} orders his eighty-one tetragrams with the bottom line, jiā ${hz('家')}, changing fastest, as if the bottom line were the units digit. The xiāntiān ${hz('先天')} (Fúxī ${hz('伏羲')}) order of the sixty-four hexagrams does the opposite: the top line changes fastest and the bottom line slowest, so the bottom line is the leading digit. The lodges follow the Fúxī order, because a chord’s character rests mainly on its lowest interval (a fourth, a major third or a minor third) and the notes above it are derived; the bottom line is kept the most stable, and neighbouring lodges share their lower part.`)}</p>
+    <p>${L('於是亢至女以天起，虛至畢以地起，觜至軫以人起。和弦標記仍按爻象：屬七和弦（地人人）為畢，小七和弦（人地人）為星，大七和弦（地人地）為昴。八十一首的名稱與編號不動，只在「太玄」頁提供伏羲式排列。',
+      `So Kàng ${hz('亢')} to Nǚ ${hz('女')} begin with tiān, Xū ${hz('虛')} to Bì ${hz('畢')} with dì, and Zī ${hz('觜')} to Zhěn ${hz('軫')} with rén. The chord labels stay with their line patterns: the dominant seventh (dì rén rén) is Bì ${hz('畢')}, the minor seventh (rén dì rén) Xīng ${hz('星')}, the major seventh (dì rén dì) Mǎo ${hz('昴')}. The names and numbers of the eighty-one tetragrams are unchanged; the Tàixuán page only offers a Fúxī-style layout of them.`)}</p></article>
+  <article class="card"><div class="ct">${L('換算', 'Arithmetic')}</div>
+    <div class="formula">${L('頻率比（三分損益） = 3ᵇ × 2ᵃ，b = 生鐘分步數\n頻率 = 256 × 頻率比（黃鐘 C4 = 256 Hz）\nlog₂ f = 8 + log₂(頻率比)\n音分 = 1200 × log₂(f ÷ 256)\n音程 = 兩音音分之差',
+      'ratio (Pythagorean) = 3ᵇ × 2ᵃ, b = shēngzhōngfēn step\nfrequency = 256 × ratio (Huángzhōng C4 = 256 Hz)\nlog₂ f = 8 + log₂(ratio)\ncents = 1200 × log₂(f ÷ 256)\ninterval = difference of cents')}</div>
+    <p class="note">${L('純律以三分損益下的主音為基準，再按 5-limit 比例取音。三分損益固定十二律，換主音時仲呂到黃鐘的五度只有 678.5 音分。',
+      `Just intonation takes the tonic from the Pythagorean series and builds 5-limit ratios above it. With the twelve Pythagorean lǜ fixed, the fifth from Zhònglǚ ${hz('仲呂')} to Huángzhōng is only 678.5 cents.`)}</p></article>${SITE ? `
+  <article class="card"><div class="ct">${L('名目 · Musicomancy', 'The name · Musicomancy')}</div>
+    <p>${L('Musicomancy 由希臘文 μουσική（樂）與 μαντεία（占）拼成，仿 bibliomancy（書占）一類的構詞，意思是以樂為占。這是為本頁起的名字，不是既有的術語。',
+      'Musicomancy is put together from Greek <i>mousikē</i> (music) and <i>manteia</i> (divination) on the pattern of bibliomancy: divination by music. It is a name made for this page, not an established term.')}</p>
+    <p>${L('以樂律為占，中國文獻裡倒是有的。《周禮·春官·大師》：「執同律以聽軍聲，而詔吉凶。」《左傳·襄公十八年》師曠：「吾驟歌北風，又歌南風，南風不競，多死聲，楚必無功。」六十甲子的納音，也是把五音配給干支。',
+      `Divining by pitch does have precedents in the Chinese sources. In the Zhōulǐ ${hz('周禮')} the Grand Music Master ${hz('大師')} takes up the pitch pipes, listens to the sound of the army and announces good or ill fortune (${hz('執同律以聽軍聲，而詔吉凶')}). In the Zuǒzhuàn ${hz('左傳')}, Xiāng ${hz('襄')} 18, Shī Kuàng ${hz('師曠')} sings a northern air and a southern one, finds the southern one weak and full of the sound of death, and concludes that Chǔ ${hz('楚')} will achieve nothing. The nàyīn ${hz('納音')} of the sexagenary cycle likewise gives each stem-and-branch pair one of the five notes.`)}</p>
+    <p class="note">${L('本頁不占吉凶，只是借占書的符號來記樂。', 'This page foretells nothing. It borrows the signs of divination to write music down.')}</p></article>` : ''}`;
+}
+
+/* ---------- 彩蛋：薩菲丁十七律的二百四十三種切法 ---------- */
+// 框架是薩菲丁自己的八度：兩個相連的四度（全、全、小半音）加一個全音，即 C D E F G A B♭。
+// 位置以五度計（C = 0）。五個全音自下而上：C→D、D→E、F→G、G→A、B♭→C。
+const E_FRAME = [0, 2, 4, -1, 1, 3, -2];
+const E_TONES = [['C', 'D', 0], ['D', 'E', 2], ['F', 'G', -1], ['G', 'A', 1], ['B♭', 'C', -2]];
+const E_OFF = [[-5, -10], [-5, 7], [12, 7]];          // 天 L L C、地 L C L、人 C L L
+const E_SPLIT = ['L L C', 'L C L', 'C L L'], E_SPLIT_ZH = ['半半差', '半差半', '差半半'];
+const E_ACC = {'-2':'♭♭', '-1':'♭', '0':'', '1':'♯', '2':'♯♯'};
+const E_ABJAD = ['A', 'B', 'J', 'D', 'H', 'W', 'Z', 'Ḥ', 'Ṭ', 'Y', 'YA', 'YB', 'YJ', 'YD', 'YH', 'YW', 'YZ'];
+const BIAO_ZH = ['一', '二', '三'];
+const eNm = p => 'FCGDAEB'[((p + 1) % 7 + 7) % 7] + E_ACC[Math.floor((p + 1) / 7)];
+const eC = d => { const x = d * LOG2_3; return 1200 * (x - Math.floor(x)); };
+const EGG = [], EGG_BY = {};
+for (let n = 0; n < 243; n++){
+  const v = [Math.floor(n / 81) % 3, Math.floor(n / 27) % 3, Math.floor(n / 9) % 3, Math.floor(n / 3) % 3, n % 3];
+  const S = new Set(E_FRAME);
+  E_TONES.forEach(([, , lo], t) => E_OFF[v[t]].forEach(o => S.add(lo + o)));
+  const P = [...S].sort((a, b) => a - b), has = p => S.has(p);
+  const pairs = d => P.filter(p => has(p + d)).map(p => [p, p + d]);
+  const shou = XUAN[xuanIndex([v[1], v[2], v[3], v[4]]) - 1];
+  const span = P[P.length - 1] - P[0] + 1;
+  const x = {fx:n + 1, yx:3 * (shou.n - 1) + v[0] + 1, v, code:v.map(i => XNAME[i][0]).join(''), shou, biao:v[0] + 1, P, span, chain:span === 17,
+    maj:P.filter(p => has(p - 8) && has(p + 1)),
+    neutri:P.filter(p => has(p - 20) && has(p + 1)),
+    h7:P.filter(p => has(p - 8) && has(p + 1) && has(p - 14)),
+    neu3:pairs(20), qt:[...pairs(24), ...pairs(25), ...pairs(26)],
+    changes:v.filter(i => i !== 0).length};
+  EGG.push(x); EGG_BY[x.code] = x;
+}
+const EGG_METRICS = [
+  {k:'neu3', zh:'中立三度', en:'neutral thirds', f:x => x.neu3.length},
+  {k:'qt', zh:'四分音程', en:'quarter-tone intervals', f:x => x.qt.length},
+  {k:'neutri', zh:'中立三和弦', en:'neutral triads', f:x => x.neutri.length},
+  {k:'maj', zh:'近純大三和弦', en:'near-just major triads', f:x => x.maj.length},
+  {k:'h7', zh:'近自然七和弦', en:'near-harmonic sevenths', f:x => x.h7.length},
+  {k:'span', zh:'五度鏈跨度', en:'span on the chain of fifths', f:x => x.span - 17},
+  {k:'changes', zh:'與原式不同處', en:'lines changed from the original', f:x => x.changes}
+];
+const EGG_PICKS = [
+  ['天天天天天', '薩菲丁原式', 'Ṣafī al-Dīn’s own'],
+  ['天天天天地', '只改一處，仍成鏈', 'one change, still a chain'],
+  ['天地天天天', '只改一處，就有中立三度', 'one change, and a neutral third appears'],
+  ['天人天人天', '最魔怔：四分音程最多', 'the wildest: most quarter-tone intervals'],
+  ['地人地人天', '兩全：中立與近純兼得', 'both at once: neutral and near-just'],
+  ['天地天地人', '近自然七和弦最多', 'most near-harmonic sevenths'],
+  ['人人人人人', '最偏升號的鏈', 'the sharpest chain']
+];
+const eggStore = {get(k){ try { return localStorage.getItem(k); } catch (e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch (e){} }};
+let eggSel = '天天天天天', eggMetric = 'neu3';
+
+function eggFig(v, o){
+  const w = o.w, t = o.t, g = o.g, gap = Math.max(2, Math.round(w * 0.12)), H = 5 * t + 4 * g;
+  let s = `<svg viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" aria-hidden="true">`;
+  v.forEach((val, i) => {
+    const y = H - (i + 1) * t - i * g, segs = val + 1, sl = (w - (segs - 1) * gap) / segs;
+    for (let k = 0; k < segs; k++) s += `<rect class="ln xuan" x="${(k * (sl + gap)).toFixed(1)}" y="${y}" width="${sl.toFixed(1)}" height="${t}" rx="0.6"/>`;
+  });
+  return s + '</svg>';
+}
+const eggNameTxt = x => EN ? `${x.shou.py} ${x.shou.zh}, biǎo ${x.biao}` : `${x.shou.zh}首${BIAO_ZH[x.biao - 1]}表`;
+const eggNameHTML = x => EN ? `${esc(x.shou.py)} ${hz(x.shou.zh)}, biǎo ${hz('表')} ${x.biao}` : `${x.shou.zh}首${BIAO_ZH[x.biao - 1]}表`;
+const eggHeat = a => a <= 0 ? 'var(--paper)' : `color-mix(in srgb, var(--fire) ${Math.round(14 + a * 60)}%, var(--paper))`;
+
+function renderEggAtlas(){
+  const M = EGG_METRICS.find(m => m.k === eggMetric), yx = $('#eggOrder').value === 'yx';
+  const list = EGG.slice().sort((a, b) => yx ? a.yx - b.yx : a.fx - b.fx);
+  const max = Math.max(...EGG.map(M.f), 1);
+  let h = '';
+  for (let r = 0; r < 9; r++){
+    h += `<div class="rl">${yx ? L(`第 ${9 * r + 1}–${9 * r + 9} 首`, `shǒu ${9 * r + 1}–${9 * r + 9}`)
+      : `C→D ${N(XNAME[Math.floor(r / 3)][0], XNAME[Math.floor(r / 3)][1])} · D→E ${N(XNAME[r % 3][0], XNAME[r % 3][1])}`}</div>`;
+    for (let c = 0; c < 27; c++){
+      const x = list[r * 27 + c], val = M.f(x);
+      if (yx && c % 3 === 0) h += `<div class="grp" title="${esc(L(`第 ${x.shou.n} 首 ${x.shou.zh}`, `shǒu ${x.shou.n}, ${x.shou.py} ${x.shou.zh}`))}">`;
+      const tip = `${eggNameTxt(x)} · ${x.code}${L('：', ': ')}${L(M.zh, M.en)} ${M.k === 'span' ? x.span : val}`;
+      h += `<button type="button" class="acell${x.chain ? ' chain' : ''}" data-egg="${x.code}" aria-pressed="${x.code === eggSel}" style="background:${eggHeat(val / max)}" title="${esc(tip)}" aria-label="${esc(tip)}">${eggFig(x.v, {w:20, t:3, g:2.5})}</button>`;
+      if (yx && c % 3 === 2) h += '</div>';
+    }
+  }
+  $('#eggAtlas').innerHTML = h;
+  $('#eggAtlas').classList.toggle('yx', yx);
+  $('#eggMetrics').innerHTML = EGG_METRICS.map(m => `<button type="button" class="chip${m.k === eggMetric ? ' on' : ''}" data-emetric="${m.k}" aria-pressed="${m.k === eggMetric}">${L(m.zh, m.en)}</button>`).join('');
+  $('#eggScale').innerHTML = `<span>${L(M.zh, M.en)}${M.k === 'span' ? L('（超出 17 的格數）', ' (places beyond 17)') : ''}</span><span>0</span><span class="ramp">${[0, .25, .5, .75, 1].map(s => `<span style="background:${eggHeat(s)}"></span>`).join('')}</span><span>${max}</span>
+    <span class="chainkey"><span class="acell chain" aria-hidden="true"></span>${L('綠框：十七個音仍是連續的五度鏈', 'green frame: the seventeen notes are still one unbroken chain of fifths')}</span>`;
+}
+function eggPlayBtn(kind, arg, label){ return `<button type="button" class="btn ebtn" data-eplay="${kind}" data-arg="${arg}">${label || L('聽', 'Play')}</button>`; }
+function renderEggDetail(){
+  const x = EGG_BY[eggSel];
+  const sorted = x.P.slice().sort((a, b) => eC(a) - eC(b));
+  const spanBadge = x.chain
+    ? `<span class="badge ok">${L(`連續 17 個五度：${eNm(x.P[0])} 到 ${eNm(x.P[16])}`, `17 fifths in a row: ${eNm(x.P[0])} to ${eNm(x.P[16])}`)}</span>`
+    : `<span class="badge">${L(`攤開 ${x.span} 格：${eNm(x.P[0])} 到 ${eNm(x.P[16])}，空 ${x.span - 17} 格`, `spread over ${x.span} places, ${eNm(x.P[0])} to ${eNm(x.P[16])}, ${x.span - 17} empty`)}</span>`;
+  let strip = '';
+  for (let p = -12; p <= 14; p++) strip += `<div class="cc${x.P.includes(p) ? ' on' : ''}">${eNm(p)}<small>${p > 0 ? '+' : ''}${p}</small></div>`;
+  $('#eggDetail').innerHTML = `<div class="ct">${L('選中的一式', 'Selected splitting')}</div>
+    <div class="fig">${eggFig(x.v, {w:56, t:8, g:6})}<div>
+      <div class="ecode">${EN ? hz(x.code) : x.code}</div>
+      ${EN ? `<div class="note">${x.v.map(i => XNAME[i][1]).join(' · ')} (bottom up)</div>` : ''}
+      <div>${eggNameHTML(x)}</div>
+      <div class="note">${L(`太玄第 ${x.shou.n} 首 · 揚雄序第 ${x.yx} 表 · 伏羲式第 ${x.fx} 式`, `Tàixuán no. ${x.shou.n} · no. ${x.yx} in Yáng Xióng’s order · no. ${x.fx} Fúxī style`)}</div></div></div>
+    <div class="note">${E_TONES.map(([a, b], t) => `${a}→${b} ${EN ? E_SPLIT[x.v[t]] : `${E_SPLIT_ZH[x.v[t]]}（${E_SPLIT[x.v[t]]}）`}`).join(L('；', '; '))}</div>
+    <div class="badges">${spanBadge}${[['近純大三和弦', 'near-just major triads', x.maj.length], ['中立三度', 'neutral thirds', x.neu3.length], ['中立三和弦', 'neutral triads', x.neutri.length], ['四分音程', 'quarter-tone intervals', x.qt.length], ['近自然七和弦', 'near-harmonic sevenths', x.h7.length]]
+      .map(([z, e, n]) => `<span class="badge">${L(z, e)} <b>${n}</b></span>`).join('')}</div>
+    <div class="row">${eggPlayBtn('scale', '', L('依次奏這十七個音', 'Play the seventeen notes'))}</div>
+    <div class="enotes">${sorted.map((p, i) => `<button type="button" class="ent" data-eplay="note" data-arg="${p}">${eNm(p)}<small>${fmt(eC(p), 1)}</small>${x.fx === 1 ? `<small>${E_ABJAD[i]}</small>` : ''}</button>`).join('')}</div>
+    ${x.fx === 1 ? `<p class="note">${L('第三行是原書用的 abjad 字母音名（A、B、J、D……），A 即這裡的 C。', 'The third line gives the abjad letter names used in the treatise (A, B, J, D …); A is the C of this page.')}</p>` : ''}
+    <div><span class="lab">${L('在五度鏈上的位置', 'Places on the chain of fifths')}</span><div class="kb-scroll" style="margin-top:6px"><div class="cstrip">${strip}</div></div></div>`;
+
+  const tri = ps => ps.map(eNm).join(' ');
+  const sec = (title, desc, items) => `<h3>${title}</h3><p class="note">${desc}</p>${items.length ? items.join('') : `<div class="note">${L('這一式裡沒有。', 'None in this splitting.')}</div>`}`;
+  $('#eggLists').innerHTML = `<div class="ct">${L('裡面藏著的音程', 'Intervals hidden inside')}</div><div class="elist">${[
+    sec(L('中立三和弦', 'Neutral triads'), L('根音 + 中立三度（360.9 音分，近 16/13）+ 純五度。', 'Root + neutral third (360.9 cents, close to 16/13) + pure fifth.'),
+      x.neutri.map(p => `<div class="eitem"><span class="mono">${tri([p, p - 20, p + 1])}</span><span class="note">0 · 360.9 · 702.0</span>${eggPlayBtn('tri', [p, p - 20, p + 1].join(','))}</div>`)),
+    sec(L('中立三度', 'Neutral thirds'), L('在五度鏈上相隔 20 格的兩個音，360.9 音分。', 'Two notes twenty places apart on the chain: 360.9 cents.'),
+      x.neu3.map(([a, b]) => `<div class="eitem"><span class="mono">${eNm(b)} → ${eNm(a)}</span><span class="note">${fmt(eC(a - b), 1)}${L(' 音分', ' cents')}</span>${eggPlayBtn('tri', b + ',' + a)}</div>`)),
+    sec(L('四分音程', 'Quarter-tone intervals'), L('相隔 24 到 26 格的兩個音，偏離平均律 47 到 51 音分，幾乎落在四分之一音上。', 'Two notes 24 to 26 places apart, 47 to 51 cents off equal temperament: almost on the quarter-tone grid.'),
+      x.qt.map(([a, b]) => `<div class="eitem"><span class="mono">${eNm(a)} → ${eNm(b)}</span><span class="note">${fmt(eC(b - a), 1)}${L(' 音分', ' cents')}</span>${eggPlayBtn('tri', a + ',' + b)}</div>`)),
+    sec(L('近純大三和弦', 'Near-just major triads'), L('根音 + 往下數 8 個五度的音（384.4 音分，比純大三度 5/4 低 2 音分）+ 純五度。寫出來像減四度，聽起來幾乎是純大三度。', 'Root + the note eight fifths below it (384.4 cents, 2 cents under the pure major third 5/4) + pure fifth. Spelled as a diminished fourth, heard as an almost pure major third.'),
+      x.maj.map(p => `<div class="eitem"><span class="mono">${tri([p, p - 8, p + 1])}</span>${eggPlayBtn('tri', [p, p - 8, p + 1].join(','))}</div>`)),
+    sec(L('近自然七和弦', 'Near-harmonic sevenths'), L('近純大三和弦再加相隔 14 格的音（972.6 音分，比自然七度 7/4 高 3.8 音分）。', 'A near-just major triad plus the note fourteen places below the root (972.6 cents, 3.8 cents above the harmonic seventh 7/4).'),
+      x.h7.map(p => `<div class="eitem"><span class="mono">${tri([p, p - 8, p + 1, p - 14])}</span>${eggPlayBtn('tri', [p, p - 8, p + 1, p - 14].join(','))}</div>`))
+  ].join('')}</div>`;
+
+  const semis = [0]; x.v.forEach(i => semis.push(semis[semis.length - 1] + XSEMI[i]));
+  $('#eggChord').innerHTML = `<div class="ct">${L('同一個五爻，讀成和弦', 'The same five lines, read as a chord')}</div>
+    <div class="fig">${svgStack(xuanLines(x.v), {u:14, t:6, g:4})}<div><div class="ecode small">${chordNotesText(0, x.v)}</div>
+      <div class="note">${L(`自下而上 ${x.v.map(i => ['純四度', '大三度', '小三度'][i]).join('、')}，從黃鐘（C）疊起。`, `Bottom up: ${x.v.map(i => ['a fourth', 'a major third', 'a minor third'][i]).join(', ')}, stacked on Huángzhōng ${hz('黃鐘')} (C).`)}</div></div></div>
+    <div class="row"><button type="button" class="btn" data-chord="${x.v.join('')}" data-root="0">${L('在「分析」裡打開', 'Open in Analyse')}</button>${eggPlayBtn('chord12', semis.join(','), L('聽這個和弦', 'Play the chord'))}</div>
+    <p class="note">${L('這是整活：本譜的太玄爻本來記和弦（天 = 純四度，地 = 大三度，人 = 小三度），所以同一個五爻也是一個六音的疊置和弦。兩種讀法之間沒有樂理上的必然聯繫，只是共用同一個 3⁵。',
+      'This one is for fun. In this notation the Tàixuán lines normally write chords (tiān = a fourth, dì = a major third, rén = a minor third), so the same five lines are also a six-note stacked chord. Nothing in music theory ties the two readings together; they simply share the same 3⁵.')}</p>`;
+  document.querySelectorAll('#eggAtlas .acell').forEach(el => el.setAttribute('aria-pressed', el.dataset.egg === eggSel ? 'true' : 'false'));
+}
+function renderEggStatic(){
+  $('#hEgg').innerHTML = L('彩蛋 · 薩菲丁十七律的二百四十三表', `Easter egg · the 243 biǎo ${hz('表')} of Ṣafī al-Dīn’s seventeen notes`);
+  $('#leadEgg').innerHTML = L(
+    '十三世紀的薩菲丁（Ṣafī al-Dīn al-Urmawī）把八度分成十七個音：每個全音切成兩個小半音 L（256/243，90.2 音分）和一個音差 C（23.5 音分）。一個八度有五個全音，各有三種切法，共 3⁵ = 243 種。這正好是《太玄》再往下分一層的數目：八十一首，每首三表，共二百四十三表。',
+    `In the thirteenth century Ṣafī al-Dīn al-Urmawī divided the octave into seventeen notes: every whole tone is cut into two limmas L (256/243, 90.2 cents) and one comma C (23.5 cents). An octave has five whole tones and each can be cut in three ways, so there are 3⁵ = 243 splittings. That is exactly the next level down in the Tàixuán ${hz('太玄')}: eighty-one shǒu ${hz('首')} of three biǎo ${hz('表')} each, two hundred and forty-three biǎo in all.`);
+  $('#leadEgg2').innerHTML = L(
+    '每種切法畫成五爻，自下而上是 C→D、D→E、F→G、G→A、B♭→C 五個全音。天 = 半半差（L L C），地 = 半差半（L C L），人 = 差半半（C L L）：爻斷幾次，音差上方就有幾個小半音。最下一爻當作表，上面四爻是首，所以每一式都有一個太玄名，如「中首一表」。點任一格看細節。',
+    `Each splitting is drawn as five lines; from the bottom up they are the whole tones C→D, D→E, F→G, G→A and B♭→C. Tiān ${hz('天')} = L L C, dì ${hz('地')} = L C L, rén ${hz('人')} = C L L: the number of breaks in the line is the number of limmas above the comma. The bottom line counts as the biǎo and the four lines above it as the shǒu, so every splitting has a Tàixuán name, such as “Zhōng ${hz('中')}, biǎo 1”. Click a cell for the details.`);
+  $('#lblEggOrder').textContent = L('排列', 'Order');
+  $('#eggOrder').innerHTML = `<option value="fx">${L('伏羲式（下爻最慢）', 'Fúxī style (伏羲), bottom line slowest')}</option><option value="yx">${L('揚雄本序（下爻最快，每首三表相連）', 'Yáng Xióng’s order (揚雄), bottom line fastest')}</option>`;
+  $('#lblEggMetric').textContent = L('著色依據', 'Colour by');
+  $('#lblEggPicks').textContent = L('值得一看', 'Worth a look');
+  $('#eggAtlas').setAttribute('aria-label', L('二百四十三種切法', 'The 243 splittings'));
+  $('#eggPicks').innerHTML = EGG_PICKS.map(([c, z, e]) => `<button type="button" class="btn" data-egg="${c}">${EN ? `${hz(c)} · ${e}` : `${c} · ${z}`}</button>`).join('');
+
+  const o = EGG_BY['天天天天天'], chains = EGG.filter(x => x.chain).length;
+  $('#eggSafi').innerHTML = `<div class="ct">${L('薩菲丁原式的特點', 'What marks Ṣafī al-Dīn’s own splitting')}</div><ul>
+    <li>${L('<b>一律同切。</b>他的八度是兩個相連的四度加一個全音（C D E F、F G A B♭、B♭ C），每個四度是全音、全音、小半音；五個全音全都切成 L L C。所以是五爻全天，排在第一式，太玄名是中首一表。',
+      `<b>One cut throughout.</b> His octave is two conjunct fourths plus a whole tone (C D E F, F G A B♭, B♭ C), each fourth being tone, tone, limma; all five whole tones are cut L L C. That makes five tiān lines, the first figure of all: Zhōng ${hz('中')}, biǎo 1.`)}</li>
+    <li>${L(`<b>一條不斷的五度鏈。</b>十七個音正好是連續的十七個五度：從 C 往上生四次到 E，往下生十二次到 D♭♭（比高八度的 C 只低一個音差）。等於三分損益不停在十二律，而且主要往下生。`,
+      `<b>One unbroken chain of fifths.</b> The seventeen notes are seventeen fifths in a row: four upward from C to E, twelve downward to D♭♭ (a comma below the upper C). It is sānfēn sǔnyì ${hz('三分損益')} carried past twelve notes, and mostly downward.`)}</li>
+    <li>${L(`<b>243 式裡只有 ${chains} 式成鏈。</b>它們是同一段鏈一格一格往升號方向滑出來的：每滑一格，就有一個全音的切法升一級（天→地→人），先後正是五度相生的次序 B♭、F、C、G、D。全天、全地、全人三種一律的切法都在其中，原式在最偏降號的一端。`,
+      `<b>Only ${chains} of the 243 are chains.</b> They are one segment sliding sharpward a place at a time: each slide raises one whole tone’s cut by a step (tiān → dì → rén), in the order of the fifths, B♭, F, C, G, D. The three uniform cuts (all tiān, all dì, all rén) are among them, and the original sits at the flat end.`)}</li>
+    <li>${L(`<b>近純三和弦最多。</b>近純大三和弦有 ${o.maj.length} 個（小三和弦同數），是 243 式中的最大值，只有成鏈的 ${chains} 式做得到。例如 C–F♭–G：F♭ 比 C 高 384.4 音分，離純大三度只差 2 音分。`,
+      `<b>The most near-just triads.</b> There are ${o.maj.length} near-just major triads (and as many minor), the maximum among the 243, reached only by the ${chains} chains. For example C–F♭–G: F♭ lies 384.4 cents above C, 2 cents short of a pure major third.`)}</li>
+    <li>${L('<b>沒有中立音程。</b>任兩個音在五度鏈上最多相隔 16 格，而中立三度要 20 格，四分音要 24 格以上。一般認為，實踐中的中立三度在這套理論裡是由 384 音分那個音（W，即 F♭ 的位置）代表的。',
+      '<b>No neutral intervals.</b> No two notes are more than 16 places apart on the chain, while a neutral third needs 20 and a quarter-tone 24 or more. It is usually held that the neutral third of practice was represented in this theory by the note at 384 cents (W, the F♭ of this page).')}</li>
+    <li>${L('<b>為什麼這樣選（推測）。</b>烏德琴各弦相隔純四度，品位橫跨各弦，所以每根弦上的四度必須分得一樣；一律同切正好保證這一點。這是我們的推測，不是薩菲丁的原話。',
+      '<b>Why this choice (a conjecture).</b> The strings of the ʿūd are a fourth apart and the frets run across all of them, so the fourth has to be divided the same way on every string; cutting every tone alike guarantees that. This is our inference, not Ṣafī al-Dīn’s own statement.')}</li></ul>
+    <div class="row"><button type="button" class="btn" data-egg="天天天天天">${L('看原式', 'Show the original')}</button></div>`;
+
+  const g = {};
+  EGG.forEach(x => (g[x.span] = g[x.span] || []).push(x));
+  const avg = (A, f) => A.reduce((s, x) => s + f(x), 0) / A.length;
+  const bar = (val, mx, col) => `<span class="ebar" style="width:${Math.round(val / mx * 26)}px;background:var(${col})"></span>`;
+  $('#eggTrade').innerHTML = `<div class="ct">${L('越連越和諧，越散越魔怔', 'The tighter the chain, the purer; the looser, the stranger')}</div>
+    <p class="note">${L('把 243 式按「十七個音在五度鏈上攤開多寬」分組，取平均。成鏈的幾式近純三和弦最多，中立音程一個都沒有；攤得越開，近純三和弦越少，中立三度和四分音越多。',
+      'The 243 splittings grouped by how widely their seventeen notes spread along the chain of fifths, with averages. The chains have the most near-just triads and no neutral intervals at all; the wider the spread, the fewer near-just triads and the more neutral thirds and quarter-tones.')}</p>
+    <div class="tbl-wrap"><table class="etbl"><thead><tr><th>${L('跨度（格）', 'Span (places)')}</th><th class="num">${L('式數', 'Count')}</th><th class="num">${L('近純大三和弦', 'Near-just triads')}</th><th class="num">${L('中立三度', 'Neutral thirds')}</th><th class="num">${L('四分音程', 'Quarter-tones')}</th></tr></thead><tbody>${
+      Object.keys(g).map(Number).sort((a, b) => a - b).map(k => { const A = g[k], a = avg(A, x => x.maj.length), b = avg(A, x => x.neu3.length), c = avg(A, x => x.qt.length);
+        return `<tr><td>${k}${k === 17 ? L('（成鏈）', ' (chain)') : ''}</td><td class="num">${A.length}</td><td class="num">${fmt(a, 1)}${bar(a, 8, '--wood')}</td><td class="num">${fmt(b, 1)}${bar(b, 4, '--fire')}</td><td class="num">${fmt(c, 1)}${bar(c, 5, '--xuan')}</td></tr>`; }).join('')}</tbody></table></div>`;
+
+  $('#eggNote').innerHTML = `<div class="ct">${L('名目與出處', 'Names and sources')}</div>
+    <p>${L('《漢書·揚雄傳》：「故《玄》三方、九州、二十七部、八十一家、二百四十三表、七百二十九贊。」本譜的太玄爻自下而上是家、部、州、方；這一頁在家的下面再添一爻當作表。《太玄》本身沒有第五爻，這是借用。再往下每表三贊，共七百二十九贊，正好留給第六爻。',
+      `The Hànshū ${hz('漢書')}, “Biography of Yáng Xióng” ${hz('揚雄傳')}: ${hz('故《玄》三方、九州、二十七部、八十一家、二百四十三表、七百二十九贊')} (“So the Xuán has three fāng, nine zhōu, twenty-seven bù, eighty-one jiā, two hundred and forty-three biǎo and seven hundred and twenty-nine zàn”). In this notation the Tàixuán lines are, bottom up, jiā ${hz('家')}, bù ${hz('部')}, zhōu ${hz('州')}, fāng ${hz('方')}; this page adds one more line below jiā and calls it biǎo ${hz('表')}. The Tàixuán itself has no fifth line: the usage is borrowed. Below it each biǎo has three zàn ${hz('贊')}, 729 in all, which would be a sixth line.`)}</p>
+    <p>${L('天、地、人與三種切法的對應是本頁自己定的，薩菲丁的書裡沒有；他只用了第一式。十七個音的音高依通行的整理：從起音往上四個五度、往下十二個五度，都是 2 和 3 的比。發聲以 C4 = 256 Hz 為準，不隨頁首的律制選項改變。',
+      `The matching of tiān, dì and rén with the three cuts is this page’s own; nothing like it is in Ṣafī al-Dīn, who used only the first figure. The pitches follow the usual reconstruction: four fifths above the starting note and twelve below, all ratios of 2 and 3. Sound is always given from C4 = 256 Hz and does not follow the tuning chosen at the top of the page.`)}</p>`;
+}
+function eggFreqs(ps){
+  const f0 = 256 * 2 ** (eC(ps[0]) / 1200), out = [f0];
+  let prev = f0;
+  ps.slice(1).forEach(p => { let f = f0 * 2 ** (eC(p - ps[0]) / 1200); while (f <= prev * 1.0001) f *= 2; out.push(f); prev = f; });
+  return out;
+}
+function eggPlay(kind, arg){
+  const c = audio(); if (!c) return;
+  const t = c.currentTime + 0.05;
+  if (kind === 'note'){ tone(c, 256 * 2 ** (eC(+arg) / 1200), t, 1.3, 0.25); return; }
+  if (kind === 'scale'){
+    EGG_BY[eggSel].P.map(eC).sort((a, b) => a - b).concat([1200]).forEach((cents, i) => tone(c, 256 * 2 ** (cents / 1200), t + i * 0.24, 0.9, 0.2));
+    return;
+  }
+  if (kind === 'chord12'){
+    const fs = arg.split(',').map(s => 128 * 2 ** (+s / 12));
+    fs.forEach((f, i) => tone(c, f, t + i * 0.12, 3, 0.26 / Math.sqrt(fs.length)));
+    return;
+  }
+  const fs = eggFreqs(arg.split(',').map(Number));
+  fs.forEach((f, i) => tone(c, f, t + i * 0.3, 1.2, 0.2));
+  fs.forEach(f => tone(c, f, t + fs.length * 0.3 + 0.15, 2.4, 0.28 / Math.sqrt(fs.length)));
+}
+function initEgg(){
+  renderEggStatic();
+  const s = eggStore.get('yixuan-egg-sel'), m = eggStore.get('yixuan-egg-metric'), o = eggStore.get('yixuan-egg-order');
+  if (EGG_BY[s]) eggSel = s;
+  if (EGG_METRICS.some(x => x.k === m)) eggMetric = m;
+  if (o === 'yx') $('#eggOrder').value = 'yx';
+  $('#eggOrder').addEventListener('change', e => { eggStore.set('yixuan-egg-order', e.target.value); renderEggAtlas(); });
+  $('#view-egg').addEventListener('click', e => {
+    const mb = e.target.closest('[data-emetric]');
+    if (mb){ eggMetric = mb.dataset.emetric; eggStore.set('yixuan-egg-metric', eggMetric); renderEggAtlas(); return; }
+    const pb = e.target.closest('[data-eplay]');
+    if (pb){ eggPlay(pb.dataset.eplay, pb.dataset.arg); return; }
+    const sb = e.target.closest('[data-egg]');
+    if (sb){ eggSel = sb.dataset.egg; eggStore.set('yixuan-egg-sel', eggSel); renderEggDetail(); }
+  });
+  renderEggAtlas(); renderEggDetail();
+}
+
+/* ---------- views ---------- */
+const VIEWS = ['analyze', 'sheet', 'gua', 'xuan', 'lu', 'legend', 'egg'];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'analyze';
+  VIEWS.forEach(x => { $('#view-' + x).hidden = x !== v; });
+  document.querySelectorAll('nav.tabs a').forEach(a => {
+    if (a.dataset.view === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+
+function renderPresets(){
+  $('#presets').innerHTML = PRESETS.map((p, i) => `<button type="button" class="btn" data-preset="${i}">${EN ? esc(p.en) + (p.hz ? ' ' + hz(p.hz) : '') : esc(p.zh)}</button>`).join('');
+}
+// 換語言：保留各選單的選擇，把所有文字重畫一遍。
+function renderAll(){
+  document.documentElement.lang = EN ? 'en' : 'zh-Hant';
+  const ids = ['tuning', 'guaTonic', 'guaOrder', 'xuanRoot', 'xuanOrder', 'eggOrder'], keep = {};
+  ids.forEach(id => { keep[id] = $('#' + id).value; });
+  fillStatic();
+  $('#guaTonic').innerHTML = luOptions(+keep.guaTonic || 0);
+  $('#xuanRoot').innerHTML = luOptions(+keep.xuanRoot || 0);
+  renderEggStatic();
+  ['tuning', 'guaOrder', 'xuanOrder', 'eggOrder'].forEach(id => { if (keep[id]) $('#' + id).value = keep[id]; });
+  $('#parseErr').textContent = '';
+  buildKeyboard(); renderPresets();
+  renderGuaGrid(); renderXuanGrid(); renderLuTables(); renderLegend();
+  renderSheet(); renderEggAtlas(); renderEggDetail();
+  route(); update();
+}
+function init(){
+  $('#lang').value = EN ? 'en' : 'zh';
+  $('#lang').addEventListener('change', e => {
+    EN = e.target.value !== 'zh';
+    try { localStorage.setItem(LANG_KEY, EN ? 'en' : 'zh'); } catch (err){}
+    renderAll();
+  });
+  fillStatic();
+  buildKeyboard();
+  $('#kb').addEventListener('click', onKeyClick);
+  renderPresets();
+  $('#presets').addEventListener('click', e => {
+    const b = e.target.closest('[data-preset]'); if (!b) return;
+    const p = PRESETS[+b.dataset.preset]; loadNotes(p.notes, p.ref);
+  });
+  $('#refChips').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.auto){ state.refAuto = true; if (state.notes.length) state.ref = pcOf(state.notes[0]); }
+    else { state.refAuto = false; state.ref = +b.dataset.pc; }
+    update();
+  });
+  $('#parse').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#noteInput').value.trim();
+    const toks = v.split(/[\s,，、]+/).filter(Boolean);
+    const asChord = str => { const ch = parseChordSymbol(str); if (!ch) return false; loadNotes(chordVoicing(ch), ch.root); return true; };
+    const asMode = str => { const md = parseMode(str); if (!md) return false; loadMode(md); return true; };
+    $('#parseErr').textContent = '';
+    // 單個記號優先當和弦（C7 是屬七，不是 C 的第七個八度）；C2–C5 這類仍當音名。
+    if (toks.length === 1 && !/^[A-Ga-g][#♯b♭]?[2-5]$/.test(toks[0]) && (asChord(toks[0]) || asMode(v))) return;
+    try { const ns = parseNotes(v); loadNotes(ns, pcOf(Math.min(...ns))); }
+    catch (err){ if (asMode(v) || asChord(v.replace(/\s+/g, ''))) return; $('#parseErr').textContent = err.message; }
+  });
+  $('#clearBtn').addEventListener('click', () => { state.notes = []; state.refAuto = true; $('#parseErr').textContent = ''; update(); });
+  $('#tuning').addEventListener('change', e => { state.tuning = e.target.value; renderResults(); });
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-gua]');
+    if (g){ loadGua(GUA[+g.dataset.gua - 1], +g.dataset.tonic); return; }
+    const c = e.target.closest('[data-chord]');
+    if (c) loadChord(c.dataset.chord.split('').map(Number), +c.dataset.root);
+  });
+  $('#guaTonic').innerHTML = luOptions(0);
+  $('#xuanRoot').innerHTML = luOptions(0);
+  $('#guaTonic').addEventListener('change', renderGuaGrid);
+  $('#guaOrder').addEventListener('change', renderGuaGrid);
+  $('#xuanRoot').addEventListener('change', renderXuanGrid);
+  $('#xuanOrder').addEventListener('change', renderXuanGrid);
+  renderGuaGrid(); renderXuanGrid(); renderLuTables(); renderLegend();
+  initSheet();
+  initEgg();
+  window.addEventListener('hashchange', route);
+  route();
+  const p = PRESETS[0]; loadNotes(p.notes, p.ref);
+}
+init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Musicomancy: Yìxuán Lǜpǔ 易玄律譜, music written in the signs of divination"
+abstract: >-
+  An interactive, self-contained web page (English / Chinese) that writes
+  seven-note scales as the sixty-four hexagrams of the Zhouyi and stacked chords
+  as the tetragrams of Yang Xiong's Taixuan, with a keyboard, a lead-sheet
+  reader, the twelve lü by sanfen sunyi, and the 243 splittings of Safi al-Din
+  al-Urmawi's seventeen-note octave laid out as the 243 biao of the Taixuan.
+  The arithmetic is computed and checkable; the correspondences are a game and
+  are marked as inventions.
+authors:
+  - alias: Skatophagos
+version: 1.0.0
+date-released: 2026-12-10
+license: MIT
+repository-code: "https://github.com/Skatophagos/musicomancy"
+url: "https://skatophagos.github.io/musicomancy/"
+keywords:
+  - music notation
+  - Yijing
+  - Taixuan
+  - Chinese music theory
+  - twelve lü
+  - Pythagorean tuning
+  - Safi al-Din al-Urmawi
+  - divination
+references:
+  - type: book
+    authors:
+      - family-names: Nylan
+        given-names: Michael
+    title: "The Canon of Supreme Mystery by Yang Hsiung: A Translation with Commentary of the T'ai hsüan ching"
+    year: 1993
+    publisher:
+      name: State University of New York Press
+  - type: book
+    authors:
+      - family-names: Wright
+        given-names: Owen
+    title: "The Modal System of Arab and Persian Music, A.D. 1250-1300"
+    year: 1978
+    publisher:
+      name: Oxford University Press
