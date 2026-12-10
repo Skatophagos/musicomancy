@@ -34,7 +34,10 @@ Lines are read from the bottom up; each line is the interval between two neighbo
 | Key | How to read the lines and marks, the table of correspondences, notes on the choices made, and the arithmetic. |
 | Easter egg | The 3⁵ = 243 ways of cutting the five whole tones of Ṣafī al-Dīn al-Urmawī’s seventeen-note octave, laid out as the 243 *biǎo* 表 of the *Tàixuán*, with what each splitting gains and loses. |
 
-Three tunings can be chosen at the top of the page: *sānfēn sǔnyì* (Pythagorean), twelve-tone equal temperament, and just intonation from the tonic.
+Two settings sit at the top of the page.
+
+- **Tuning**: *sānfēn sǔnyì* (Pythagorean), twelve-tone equal temperament, or just intonation from the tonic.
+- **Huángzhōng =** C (256 Hz, the default), D (288 Hz) or F (341.33 Hz). The notes on the keyboard stay where they are; the *lǜ* names move, and the branches, stations and signs move with them.
 
 ## What is from the sources and what is invented
 
@@ -44,6 +47,7 @@ Three tunings can be chosen at the top of the page: *sānfēn sǔnyì* (Pythagor
 - The names and numbering of the sixty-four hexagrams and of the eighty-one *shǒu*; the King Wén and *xiāntiān* orders; Yáng Xióng’s own order of the *shǒu*.
 - The four levels *fāng* 方, *zhōu* 州, *bù* 部, *jiā* 家 of a tetragram, and the further division into 243 *biǎo* 表 and 729 *zàn* 贊, as listed in the *Hànshū* 漢書, “Biography of Yáng Xióng”.
 - The nine provinces and their directions as given in the *Huáinánzǐ* 淮南子, “Dìxíng” 墬形.
+- Each link of the chain from *lǜ* to zodiac sign: the *lǜ* of each month and its branch (*Shǐjì*, “Lǜshū”: Huángzhōng, eleventh month, *zǐ* 子), the station of each branch (*Jìnshū* 晉書, “Tiānwén zhì” 天文志: Xuánxiāo 玄枵 for *zǐ*), and the sign of each station as named in *qīzhèng sìyú* 七政四餘 astrology and the Ming and Qing calendar books (Xuánxiāo = Aquarius). So Huángzhōng = *zǐ* = Xuánxiāo = Aquarius, Dàlǚ = *chǒu* = Xīngjì = Capricorn, and so on backwards through the zodiac. There is a second classical reckoning, by where the sun stands in the month of each *lǜ* (Zhèng Xuán 鄭玄 on the *Zhōulǐ*, Dàshī), which puts Huángzhōng in Capricorn and runs forwards; the two differ by one *liùhé* 六合 pairing. The page uses the first and says so in the Key.
 - Ṣafī al-Dīn’s division of the whole tone into two limmas and a comma (256/243, 256/243, 531441/524288) and the seventeen-note octave that results, in the usual reconstruction as a chain of fifths: four above the starting note and twelve below.
 
 **Invented here**
@@ -51,7 +55,7 @@ Three tunings can be chosen at the top of the page: *sānfēn sǔnyì* (Pythagor
 - Reading *yáng* and *yīn* as major and minor seconds, and *tiān*, *dì*, *rén* as fourth, major third and minor third.
 - Which lodge, province or *shǒu* goes with which chord. The lodge Jiǎo 角 is left out because it shares its name with the degree *jué* 角, and Jǐng 井 is called Dōngjǐng 東井 to keep it apart from the hexagram Jǐng.
 - The planets, asteroids, lunar nodes and zodiac signs attached to the degrees and the *lǜ*.
-- The pitch standard C = 256 Hz (so that A = 432 Hz in the Pythagorean series). It is chosen for its round numbers and is not a claim about any historical pitch.
+- The pitch standard. Huángzhōng = C = 256 Hz by default, so that A = 432 Hz in the Pythagorean series; D = 288 Hz and F = 341.33 Hz come from the same chain of fifths and keep A at 432. C is the usual convention in modern writing, F goes back to Amiot (1779), who wrote the five notes from *gōng* as fa, sol, la, ut, ré, and D follows Japanese theory, where Huángzhōng answers to *ichikotsu* 壱越. The numbers are chosen for being round. The actual pitch of Huángzhōng changed from dynasty to dynasty and nothing is claimed about it.
 - A fifth line under the tetragram for the *biǎo*. The *Tàixuán* has no such line. Matching *tiān*, *dì*, *rén* with the three ways of cutting a whole tone is likewise this page’s own idea; Ṣafī al-Dīn used only the first.
 
 ## On the name
@@ -69,7 +73,9 @@ This page foretells nothing. It borrows the signs of divination to write music d
 - Bān Gù 班固. *Hànshū* 漢書, juàn 87, “Yáng Xióng zhuàn” 揚雄傳.
 - Sīmǎ Qiān 司馬遷. *Shǐjì* 史記, juàn 25, “Lǜshū” 律書.
 - *Huáinánzǐ* 淮南子, “Dìxíng xùn” 墬形訓.
-- *Zhōulǐ* 周禮, “Chūnguān” 春官, Dàshī 大師; *Zuǒzhuàn* 左傳, Xiāng 襄 18.
+- *Zhōulǐ* 周禮, “Chūnguān” 春官, Dàshī 大師, with the commentary of Zhèng Xuán 鄭玄; *Zuǒzhuàn* 左傳, Xiāng 襄 18.
+- *Jìnshū* 晉書, juàn 11, “Tiānwén zhì shàng” 天文志上 (the twelve stations and their branches).
+- Amiot, Joseph-Marie. 1779. *Mémoire sur la musique des Chinois, tant anciens que modernes*. Paris: Nyon.
 - Ṣafī al-Dīn al-Urmawī. *Kitāb al-Adwār* and *al-Risāla al-Sharafiyya* (thirteenth century). French translation in Rodolphe d’Erlanger, *La musique arabe*, vol. 3 (Paris: Geuthner, 1938).
 - Wright, Owen. 1978. *The Modal System of Arab and Persian Music, A.D. 1250–1300*. Oxford: Oxford University Press.
 
@@ -87,7 +93,7 @@ Built with the help of Claude (Anthropic).
 
 ### 中文簡介
 
-Musicomancy，以樂為占的一場遊戲：單一網頁，中英雙語，預設英文，頁首可切換。頁內的工具叫《易玄律譜》，用《周易》六十四卦記七聲音階（陽 = 大二度，陰 = 小二度），用《太玄》的爻記疊置和弦（天 = 純四度，地 = 大三度，人 = 小三度）；九州配三和弦，二十八宿（去角）配七和弦，八十一首配九和弦。五正聲配五星，五清聲配四顆小行星與黑月，二變配月交點，十二律配十二宮。黃鐘 = C = 256 Hz，可選三分損益、十二平均律、純律。
+Musicomancy，以樂為占的一場遊戲：單一網頁，中英雙語，預設英文，頁首可切換。頁內的工具叫《易玄律譜》，用《周易》六十四卦記七聲音階（陽 = 大二度，陰 = 小二度），用《太玄》的爻記疊置和弦（天 = 純四度，地 = 大三度，人 = 小三度）；九州配三和弦，二十八宿（去角）配七和弦，八十一首配九和弦。五正聲配五星，五清聲配四顆小行星與黑月，二變配月交點，十二律配十二宮。黃鐘預設為 C = 256 Hz，也可定在 D（288 Hz）或 F（341.33 Hz）；律制可選三分損益、十二平均律、純律。十二律配十二宮按辰名對應（黃鐘 = 子 = 玄枵 = 寶瓶），另一種按日躔的算法見「凡例」。
 
 七個分頁：分析（鍵盤與發聲）、和弦譜、六十四卦、太玄、十二律、凡例、彩蛋。彩蛋一頁把薩菲丁（Ṣafī al-Dīn al-Urmawī）十七律裡五個全音的 3⁵ = 243 種切法，排成《太玄》的二百四十三表。
 

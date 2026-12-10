@@ -240,6 +240,9 @@ table.etbl th{white-space:normal;vertical-align:bottom;font-family:inherit}
       <label class="tuning" for="lang"><span>Language · <span class="hz" lang="zh-Hant">語言</span></span>
         <select id="lang"><option value="en">English</option><option value="zh" lang="zh-Hant">中文（繁體）</option></select>
       </label>
+      <label class="tuning" for="hzSel"><span id="hzLabel"></span>
+        <select id="hzSel"></select>
+      </label>
       <label class="tuning" for="tuning"><span id="tuningLabel"></span>
         <select id="tuning"></select>
       </label>
@@ -352,7 +355,9 @@ table.etbl th{white-space:normal;vertical-align:bottom;font-family:inherit}
 /*CORE-START*/
 const LOG2_3 = Math.log2(3);
 const WEST = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
-const LU = [
+/* LU0 and PY are indexed by lǜ (0 = Huángzhōng). LU, filled by setHuangzhong, is the same table turned so
+   that its index is the Western pitch class, which is what the rest of the page works in. */
+const LU0 = [
   {zh:'黃鐘', py:'Huángzhōng', zhi:'子', zhiPy:'zǐ',   ci:'玄枵', ciPy:'Xuánxiāo', zod:'♒', zodZh:'寶瓶', zodEn:'Aquarius',    yang:true,  west:'C',  b:0},
   {zh:'大呂', py:'Dàlǚ',       zhi:'丑', zhiPy:'chǒu', ci:'星紀', ciPy:'Xīngjì',   zod:'♑', zodZh:'摩羯', zodEn:'Capricorn',   yang:false, west:'C♯', b:7},
   {zh:'太簇', py:'Tàicù',      zhi:'寅', zhiPy:'yín',  ci:'析木', ciPy:'Xīmù',     zod:'♐', zodZh:'人馬', zodEn:'Sagittarius', yang:true,  west:'D',  b:2},
@@ -366,10 +371,25 @@ const LU = [
   {zh:'無射', py:'Wúyì',       zhi:'戌', zhiPy:'xū',   ci:'降婁', ciPy:'Xiánglóu', zod:'♈', zodZh:'白羊', zodEn:'Aries',       yang:true,  west:'A♯', b:10},
   {zh:'應鐘', py:'Yìngzhōng',  zhi:'亥', zhiPy:'hài',  ci:'娵訾', ciPy:'Jūzī',     zod:'♓', zodZh:'雙魚', zodEn:'Pisces',      yang:false, west:'B',  b:5}
 ];
+/* Huángzhōng may sit on C, D or F. Each choice takes its frequency from the same chain of fifths
+   (C 256, D 288, F 341.33 Hz), so A = 432 Hz belongs to all three series. */
+const HZ_OPTS = [{pc:0, f:256}, {pc:2, f:288}, {pc:5, f:1024 / 3}];
+const FIFTHS = 'FCGDAEB', FIFTH_POS = [1, 8, 3, 10, 5, 0, 7, 2, 9, 4, 11, 6];   // place of each pitch class on the line of fifths, F = 0
+let HZ_PC = 0, HZ_F = 256;
+const LU = [];
+function setHuangzhong(pc){
+  const o = HZ_OPTS.find(x => x.pc === pc) || HZ_OPTS[0];
+  HZ_PC = o.pc; HZ_F = o.f;
+  LU0.forEach((l, k) => {
+    const pos = FIFTH_POS[HZ_PC] + l.b;   // spell each lǜ by its step in the chain: E♯, not F, eleven fifths above C
+    LU[(k + HZ_PC) % 12] = Object.assign({}, l, {k, west:FIFTHS[pos % 7] + '♯'.repeat(Math.floor(pos / 7))});
+  });
+}
+setHuangzhong(0);
 const ZHI = Array.from('子丑寅卯辰巳午未申酉戌亥');
 const ZHI_PY = ['zǐ','chǒu','yín','mǎo','chén','sì','wǔ','wèi','shēn','yǒu','xū','hài'];
 const SZF = ['1','2/3','8/9','16/27','64/81','128/243','512/729','1024/2187','4096/6561','8192/19683','32768/59049','65536/177147'];
-const PY = LU.map(l => { const b = l.b, k = Math.floor(b * LOG2_3 + 1e-9); return {b, a:-k, num:3 ** b, den:2 ** k, r:(3 ** b) / (2 ** k)}; });
+const PY = LU0.map(l => { const b = l.b, k = Math.floor(b * LOG2_3 + 1e-9); return {b, a:-k, num:3 ** b, den:2 ** k, r:(3 ** b) / (2 ** k)}; });
 const JI = [1, 16/15, 9/8, 6/5, 5/4, 4/3, 45/32, 3/2, 8/5, 5/3, 9/5, 15/8];
 const SHENG = [
   {zh:'宮',   py:'gōng',      sym:'♄', bodyZh:'土星',   bodyEn:'Saturn',          el:'土', kind:'正'},
@@ -578,9 +598,9 @@ function intervalLines(d, bottomMidi){
   return parts.map((p, i) => { cur += p; return lineOf(p, {top:cur, topHollow:i < parts.length - 1}); });
 }
 
-function pyFreq(m){ const pc = pcOf(m), oct = Math.floor((m - 60) / 12); return 256 * PY[pc].r * 2 ** oct; }
+function pyFreq(m){ const k = pcOf(m - HZ_PC), oct = Math.floor((m - 60 - HZ_PC) / 12); return HZ_F * PY[k].r * 2 ** oct; }
 function freqOf(m, tuning, tonicPc){
-  if (tuning === 'et') return 256 * 2 ** ((m - 60) / 12);
+  if (tuning === 'et') return HZ_F * 2 ** ((m - 60 - HZ_PC) / 12);
   if (tuning === 'ji'){ const d = (pcOf(m) - tonicPc + 12) % 12; return pyFreq(m - d) * JI[d]; }
   return pyFreq(m);
 }
@@ -677,7 +697,7 @@ const toTrad = s => Array.from(String(s)).map(c => S2T[c] || c).join('');
 const stripTones = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 const LU_ALIAS = {};
-LU.forEach((l, i) => { LU_ALIAS[l.zh] = i; });
+LU0.forEach((l, i) => { LU_ALIAS[l.zh] = i; });
 [['大簇', 2], ['太蔟', 2], ['大蔟', 2], ['中呂', 5]].forEach(([k, v]) => { LU_ALIAS[k] = v; });
 const LU_KEYS = Object.keys(LU_ALIAS).sort((a, b) => b.length - a.length);
 const LETTER = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
@@ -687,7 +707,7 @@ const accTxt = s => Array.from(s).map(c => (c === '#' || c === '♯' || c === '�
 function parseRootStr(s){
   s = String(s);
   const t = toTrad(s);
-  for (const k of LU_KEYS) if (t.startsWith(k)){ const pc = LU_ALIAS[k]; return {pc, len:k.length, txt:WEST[pc], lu:true}; }
+  for (const k of LU_KEYS) if (t.startsWith(k)){ const pc = (LU_ALIAS[k] + HZ_PC) % 12; return {pc, len:k.length, txt:WEST[pc], lu:true}; }
   let m = s.match(/^([#b♯♭＃]{1,2})([A-Ga-g])/);
   if (m) return {pc:(LETTER[m[2].toUpperCase()] + accVal(m[1]) + 24) % 12, len:m[0].length, txt:m[2].toUpperCase() + accTxt(m[1])};
   m = s.match(/^([A-Ga-g])([#b♯♭＃]{0,2})/);
@@ -1080,10 +1100,12 @@ function analyzeSheet(items){
 (() => {
 'use strict';
 /* SITE is null in the plain build; the published site passes {repo, version} and gets the kicker, the note on the name and the footer. */
-const SITE = {"repo": "https://github.com/Skatophagos/musicomancy", "version": "1.0.0"};
+const SITE = {"repo": "https://github.com/Skatophagos/musicomancy", "version": "1.1.0"};
 const LANG_KEY = 'yixuan-lang';
 let EN = true;
 try { if (localStorage.getItem(LANG_KEY) === 'zh') EN = false; } catch (e){}
+const HZ_KEY = 'yixuan-hz';
+try { const v = localStorage.getItem(HZ_KEY); if (v != null) setHuangzhong(+v); } catch (e){}
 document.documentElement.lang = EN ? 'en' : 'zh-Hant';
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1096,6 +1118,15 @@ const noteName = m => WEST[pcOf(m)] + octOf(m);
 const zod = pc => LU[pc].zod + '︎';
 const fmt = (x, d) => (Math.round(x * 10 ** d) / 10 ** d).toFixed(d);
 const sgn = (x, d) => (x >= 0 ? '+' : '−') + fmt(Math.abs(x), d);
+// 黃鐘的頻率與 log₂，整數就不帶小數：256、288、341.33；8、8.16993、8.41504。
+const trim = (x, d) => Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : fmt(x, d);
+const hzHz = () => trim(HZ_F, 2);
+const hzLog = () => trim(Math.log2(HZ_F), 5);
+function hzLine(){
+  const a = LU[9];   // 落在 A 上的那一律：三種黃鐘之下 A 都是 432 Hz
+  return L(`黃鐘 = ${WEST[HZ_PC]} = ${hzHz()} Hz，${a.zh} = A = 432 Hz。`,
+    `Huángzhōng ${hz('黃鐘')} = ${WEST[HZ_PC]} = ${hzHz()} Hz, ${a.py} ${hz(a.zh)} = A = 432 Hz.`);
+}
 const lbl = (pair, rootPc) => pair ? esc(pair[EN ? 1 : 0].replace('{R}', WEST[rootPc])) : '';
 const modeTxt = (mode, fb) => mode ? esc(mode[EN ? 'en' : 'zh']) : (fb || L('無通用名', 'no common name'));
 const luN = pc => N(LU[pc].zh, LU[pc].py);
@@ -1112,13 +1143,13 @@ function shapeTitle(pc, s, inv){
 const tHTML = t => EN ? `${esc(t.py)} ${hz(t.zh)}` : esc(t.zh);
 
 const PRESETS = [
-  {zh:'D Dorian · 太簇革調', en:'D Dorian · Tàicù Gé diào', hz:'太簇革調', notes:[62,64,65,67,69,71,72], ref:2},
-  {zh:'So What 和弦 · 姑洗更', en:'So What chord · Gūxiǎn Gēng', hz:'姑洗更', notes:[52,57,62,67,71], ref:4},
+  {zh:'D Dorian', en:'D Dorian', lu:2, tz:'革調', tp:'Gé diào', notes:[62,64,65,67,69,71,72], ref:2},
+  {zh:'So What 和弦', en:'So What chord', lu:4, tz:'更', tp:'Gēng', notes:[52,57,62,67,71], ref:4},
   {zh:'五聲宮調式', en:'Pentatonic, gōng mode', hz:'五聲宮調式', notes:[60,62,64,67,69], ref:0},
-  {zh:'C7 · 黃鐘畢', en:'C7 · Huángzhōng Bì', hz:'黃鐘畢', notes:[48,52,55,58], ref:0},
-  {zh:'C7/B♭ · 黃鐘畢州', en:'C7/B♭ · Huángzhōng Bì zhōu', hz:'黃鐘畢州', notes:[58,60,64,67], ref:10},
-  {zh:'C9 · 黃鐘永', en:'C9 · Huángzhōng Yǒng', hz:'黃鐘永', notes:[48,52,55,58,62], ref:0},
-  {zh:'Cm 四六和弦 · 林鐘戎', en:'Cm 6/4 · Línzhōng Róng', hz:'林鐘戎', notes:[55,60,63], ref:7},
+  {zh:'C7', en:'C7', lu:0, tz:'畢', tp:'Bì', notes:[48,52,55,58], ref:0},
+  {zh:'C7/B♭', en:'C7/B♭', lu:0, tz:'畢州', tp:'Bì zhōu', notes:[58,60,64,67], ref:10},
+  {zh:'C9', en:'C9', lu:0, tz:'永', tp:'Yǒng', notes:[48,52,55,58,62], ref:0},
+  {zh:'Cm 四六和弦', en:'Cm 6/4', lu:7, tz:'戎', tp:'Róng', notes:[55,60,63], ref:7},
   {zh:'C 和聲小調', en:'C harmonic minor', notes:[60,62,63,65,67,68,71], ref:0},
   {zh:'無根音 C9（B♭ D E G）', en:'Rootless C9 (B♭ D E G)', notes:[58,62,64,67], ref:0}
 ];
@@ -1139,8 +1170,11 @@ function fillStatic(){
     ].map(s => `<span>${s}</span>`).join('');
   }
   $('#pageSub').innerHTML = (SITE ? L('以樂為占（musicomancy）的一場遊戲。', 'A playful exercise in musicomancy, divination by music. ') : '') + L(
-    '周易六十四卦記七聲音階，太玄八十一首記疊置和弦。五正聲配五星，五清聲配四顆小行星與黑月，二變配月交點；十二律配十二宮。黃鐘 = C = 256 Hz，南呂 = A = 432 Hz。',
-    `Heptatonic scales are written as the sixty-four hexagrams of the Zhōuyì ${hz('周易')}, stacked chords as the tetragrams of the Tàixuán ${hz('太玄')}. The five principal degrees take the five planets, the five qīng ${hz('清')} degrees take four asteroids and the Black Moon, and the two biàn ${hz('變')} degrees take the lunar nodes; the twelve lǜ ${hz('律')} take the twelve signs. Huángzhōng ${hz('黃鐘')} = C = 256 Hz, Nánlǚ ${hz('南呂')} = A = 432 Hz.`);
+    '周易六十四卦記七聲音階，太玄八十一首記疊置和弦。五正聲配五星，五清聲配四顆小行星與黑月，二變配月交點；十二律配十二宮。' + hzLine(),
+    `Heptatonic scales are written as the sixty-four hexagrams of the Zhōuyì ${hz('周易')}, stacked chords as the tetragrams of the Tàixuán ${hz('太玄')}. The five principal degrees take the five planets, the five qīng ${hz('清')} degrees take four asteroids and the Black Moon, and the two biàn ${hz('變')} degrees take the lunar nodes; the twelve lǜ ${hz('律')} take the twelve signs. ${hzLine()}`);
+  $('#hzLabel').innerHTML = L('黃鐘 =', `Huángzhōng ${hz('黃鐘')} =`);
+  $('#hzSel').innerHTML = HZ_OPTS.map(o => `<option value="${o.pc}">${WEST[o.pc]} · ${trim(o.f, 2)} Hz</option>`).join('');
+  $('#hzSel').value = String(HZ_PC);
   $('#tuningLabel').textContent = L('律制', 'Tuning');
   $('#tuning').innerHTML = [['py', '三分損益（生鐘分）', 'Sānfēn sǔnyì 三分損益 (Pythagorean)'], ['et', '十二平均律', '12-tone equal temperament'], ['ji', '純律（以主音為準）', 'Just intonation (from the tonic)']]
     .map(([v, z, e]) => `<option value="${v}">${L(z, e)}</option>`).join('');
@@ -1172,8 +1206,8 @@ function fillStatic(){
   $('#leadShou').innerHTML = L('四爻全用，自下而上為家、部、州、方。首名與編號照《太玄》本序，不變；排列可選伏羲式（家變化最慢，與二十八宿一致）或揚雄本序（家變化最快）。',
     `All four lines, bottom up: jiā ${hz('家')}, bù ${hz('部')}, zhōu ${hz('州')}, fāng ${hz('方')}. Names and numbers are those of the Tàixuán ${hz('太玄')} and do not change. The grid can be laid out Fúxī style (jiā changes slowest, as with the lodges) or in Yáng Xióng’s ${hz('揚雄')} own order (jiā changes fastest).`);
   $('#hLu').innerHTML = L('十二律', `The twelve lǜ ${hz('律')}`);
-  $('#leadLu').innerHTML = L('黃鐘 = C = 256 Hz，三分損益按《史記·律書》生鐘分連生十一次。頻率 = 256 × 3ᵇ × 2ᵃ，b 就是生鐘分的步數。',
-    `Huángzhōng ${hz('黃鐘')} = C = 256 Hz. Sānfēn sǔnyì ${hz('三分損益')} is applied eleven times, as in the shēngzhōngfēn ${hz('生鐘分')} of the Shǐjì ${hz('史記')}, “Lǜshū” ${hz('律書')}. Frequency = 256 × 3ᵇ × 2ᵃ, where b is the step in the shēngzhōngfēn.`);
+  $('#leadLu').innerHTML = L(`黃鐘 = ${WEST[HZ_PC]} = ${hzHz()} Hz，三分損益按《史記·律書》生鐘分連生十一次。頻率 = ${hzHz()} × 3ᵇ × 2ᵃ，b 就是生鐘分的步數。`,
+    `Huángzhōng ${hz('黃鐘')} = ${WEST[HZ_PC]} = ${hzHz()} Hz. Sānfēn sǔnyì ${hz('三分損益')} is applied eleven times, as in the shēngzhōngfēn ${hz('生鐘分')} of the Shǐjì ${hz('史記')}, “Lǜshū” ${hz('律書')}. Frequency = ${hzHz()} × 3ᵇ × 2ᵃ, where b is the step in the shēngzhōngfēn.`);
   $('#hSheng').innerHTML = L('十二聲與符號', 'Twelve degrees and their symbols');
   $('#leadSheng').innerHTML = L('聲名按離主音的半音數計。五正聲配五星，五清聲配四顆小行星與黑月，二變配月交點；四個傳統偏音同時對應四餘。',
     `Degrees are counted in semitones above the tonic. The principal degrees take the planets, the qīng ${hz('清')} degrees four asteroids and the Black Moon, the biàn ${hz('變')} degrees the lunar nodes. The four traditional piānyīn ${hz('偏音')} also match the sìyú ${hz('四餘')}, the four “remainders”.`);
@@ -1428,17 +1462,17 @@ function noteTable(notes, ref){
   const rows = notes.map(m => {
     const pc = pcOf(m), d = (pc - ref + 12) % 12, S = SHENG[d];
     const f = freqOf(m, tun, ref), fT = freqOf(m - d, tun, ref);
-    const cAbs = 1200 * Math.log2(f / 256);
+    const cAbs = 1200 * Math.log2(f / HZ_F);
     const el = EL[S.el];
     return `<tr><td>${noteName(m)}</td><td>${luN(pc)}</td><td>${N(S.zh, S.py)}</td><td><span class="sym">${S.sym}</span> ${EN ? S.bodyEn : S.bodyZh}</td>
       <td><span class="el ${el.cls}">${EN ? el.en : S.el}</span>${S.yu ? ' <span class="note">' + N(S.yu[0], S.yu[1]) + '</span>' : ''}</td>
       <td><span class="sym">${zod(pc)}</span> ${zodN(pc)}</td><td><span class="sym">${LU[pc].yang ? '☉' : '☽'}</span> ${yyN(pc)}</td>
       <td class="num">${fmt(f, 3)}</td><td class="num">${fmt(Math.log2(f), 5)}</td><td class="num">${fmt(cAbs, 1)}</td>
-      <td class="num">${fmt(1200 * Math.log2(f / fT), 1)}</td><td class="num">${sgn(cAbs - 100 * (m - 60), 1)}</td></tr>`;
+      <td class="num">${fmt(1200 * Math.log2(f / fT), 1)}</td><td class="num">${sgn(cAbs - 100 * (m - 60 - HZ_PC), 1)}</td></tr>`;
   }).join('');
   const tname = {py:L('三分損益', 'Sānfēn sǔnyì'), et:L('十二平均律', 'equal temperament'), ji:L('純律', 'just intonation')}[tun];
   return `<article class="card span">
-    <div class="ct">${L(`音表 · ${tname} · 黃鐘 C4 = 256 Hz`, `Notes · ${tname} · Huángzhōng C4 = 256 Hz`)}</div>
+    <div class="ct">${L(`音表 · ${tname} · 黃鐘 ${WEST[HZ_PC]}4 = ${hzHz()} Hz`, `Notes · ${tname} · Huángzhōng ${WEST[HZ_PC]}4 = ${hzHz()} Hz`)}</div>
     <div class="tbl-wrap"><table>
       <thead><tr><th>${L('音', 'Note')}</th><th>${N('律', 'lǜ')}</th><th>${L('聲', 'Degree')}</th><th>${L('符號', 'Symbol')}</th><th>${L('五行 · 四餘', 'Phase · remainder')}</th><th>${L('宮', 'Sign')}</th><th>${L('律呂', 'Lǜ / lǚ')}</th><th class="num">Hz</th><th class="num">log₂ f</th><th class="num">${L('音分（黃鐘 0）', 'Cents (Huángzhōng 0)')}</th><th class="num">${L('對主音', 'Above tonic')}</th><th class="num">${L('比平均律', 'vs. equal')}</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
@@ -1529,14 +1563,14 @@ function parseNotes(str){
 
 /* ---------- lead sheet ---------- */
 const SHEET_KEY = 'yixuan-sheet-v1';
-const SHEET_DEFAULT = `C major
+const sheetDefault = () => `C major
 | Dm7 G7 | Cmaj7 | A7alt | D-9 G7b9 |
 | CΔ7/E | Ebo7 | Dm9 | Gdom7sus4 G7 | C6/9 |
 A harmonic minor
 | Bø7 | E7b9 | Am(maj7) | Am6 |
 bB lydian dominant
 | Bb7#11 | % |
-太簇革調
+${LU[2].zh}革調
 | Dm7 | Em7/D | Dm9 | Dm6/9 |`;
 let sheetItems = [];
 const mini = {u:10, t:5, g:3};
@@ -1654,10 +1688,10 @@ function playSheet(){
 function initSheet(){
   let saved = null;
   try { saved = localStorage.getItem(SHEET_KEY); } catch (e){}
-  $('#sheetInput').value = saved != null && saved.trim() ? saved : SHEET_DEFAULT;
+  $('#sheetInput').value = saved != null && saved.trim() ? saved : sheetDefault();
   let timer = null;
   $('#sheetInput').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(renderSheet, 250); });
-  $('#sheetReset').addEventListener('click', () => { $('#sheetInput').value = SHEET_DEFAULT; renderSheet(); });
+  $('#sheetReset').addEventListener('click', () => { $('#sheetInput').value = sheetDefault(); renderSheet(); });
   $('#sheetPlay').addEventListener('click', playSheet);
   $('#sheetOut').addEventListener('click', e => {
     const b = e.target.closest('[data-sheet]'); if (!b) return;
@@ -1671,7 +1705,8 @@ function initSheet(){
 
 /* ---------- browse views ---------- */
 function luOptions(sel){
-  return LU.map((l, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${EN ? `${WEST[i]} · ${l.py} ${l.zh}` : `${l.zh} ${WEST[i]}`}</option>`).join('');
+  return LU0.map((l0, k) => { const i = (k + HZ_PC) % 12, l = LU[i];
+    return `<option value="${i}"${i === sel ? ' selected' : ''}>${EN ? `${WEST[i]} · ${l.py} ${l.zh}` : `${l.zh} ${WEST[i]}`}</option>`; }).join('');
 }
 function renderGuaGrid(){
   const tonic = +$('#guaTonic').value, order = $('#guaOrder').value;
@@ -1702,14 +1737,15 @@ function renderXuanGrid(){
 
 /* ---------- reference tables ---------- */
 function renderLuTables(){
-  const rows = LU.map((l, pc) => {
-    const p = PY[pc], f = 256 * p.r, c = 1200 * Math.log2(p.r);
-    return `<tr><td>${N(l.zh, l.py)}</td><td>${l.west}${pc === 5 ? L('（≈F）', ' (≈F)') : ''}</td><td>${N(l.zhi, l.zhiPy)}</td><td><span class="sym">${l.yang ? '☉' : '☽'}</span> ${yyN(pc)}</td>
+  const rows = LU0.map((l0, k) => {
+    const pc = (k + HZ_PC) % 12, l = LU[pc];
+    const p = PY[k], f = HZ_F * p.r, c = 1200 * Math.log2(p.r);
+    return `<tr><td>${N(l.zh, l.py)}</td><td>${l.west}${l.west !== WEST[pc] ? L(`（≈${WEST[pc]}）`, ` (≈${WEST[pc]})`) : ''}</td><td>${N(l.zhi, l.zhiPy)}</td><td><span class="sym">${l.yang ? '☉' : '☽'}</span> ${yyN(pc)}</td>
       <td><span class="sym">${zod(pc)}</span> ${zodN(pc)}${L('（', ' (')}${N(l.ci, l.ciPy)}${L('）', ')')}</td><td class="num">${SZF[l.b]}</td><td>${N(ZHI[l.b], ZHI_PY[l.b])} ${l.b}</td>
-      <td class="num">(${p.a}, ${p.b})</td><td class="num">${p.num}/${p.den}</td><td class="num">${fmt(f, 3)}</td><td class="num">${fmt(Math.log2(f), 5)}</td><td class="num">${fmt(c, 1)}</td><td class="num">${sgn(c - 100 * pc, 1)}</td></tr>`;
+      <td class="num">(${p.a}, ${p.b})</td><td class="num">${p.num}/${p.den}</td><td class="num">${fmt(f, 3)}</td><td class="num">${fmt(Math.log2(f), 5)}</td><td class="num">${fmt(c, 1)}</td><td class="num">${sgn(c - 100 * k, 1)}</td></tr>`;
   }).join('');
   $('#luTable').innerHTML = `<table><thead><tr><th>${N('律', 'lǜ')}</th><th>${L('音名', 'Note')}</th><th>${N('辰', 'chén')}</th><th>${L('律呂', 'Lǜ / lǚ')}</th><th>${L('宮（次）', 'Sign (cì 次)')}</th><th class="num">${L('生鐘分（管長）', 'Shēngzhōngfēn (pipe length)')}</th><th>${L('第幾步', 'Step')}</th><th class="num">${L('指數 (a, b)', 'Exponents (a, b)')}</th><th class="num">${L('頻率比', 'Ratio')}</th><th class="num">Hz</th><th class="num">log₂ f</th><th class="num">${L('音分', 'Cents')}</th><th class="num">${L('比平均律', 'vs. equal')}</th></tr></thead><tbody>${rows}
-    <tr><td>${N('清黃鐘', 'qīng Huángzhōng')}</td><td>C</td><td colspan="3"></td><td class="num">1/2</td><td></td><td class="num">(1, 0)</td><td class="num">2/1</td><td class="num">512.000</td><td class="num">9.00000</td><td class="num">1200.0</td><td class="num">+0.0</td></tr></tbody></table>`;
+    <tr><td>${N('清黃鐘', 'qīng Huángzhōng')}</td><td>${WEST[HZ_PC]}</td><td colspan="3"></td><td class="num">1/2</td><td></td><td class="num">(1, 0)</td><td class="num">2/1</td><td class="num">${fmt(2 * HZ_F, 3)}</td><td class="num">${fmt(Math.log2(2 * HZ_F), 5)}</td><td class="num">1200.0</td><td class="num">+0.0</td></tr></tbody></table>`;
   $('#shengTable').innerHTML = `<table><thead><tr><th class="num">${L('半音', 'Semitones')}</th><th>${L('聲名', 'Degree')}</th><th>${L('類', 'Class')}</th><th>${L('符號', 'Symbol')}</th><th>${L('天體', 'Body')}</th><th>${N('五行', 'wǔxíng')}</th><th>${L('說明', 'Note')}</th></tr></thead><tbody>${SHENG.map((s, d) =>
     `<tr><td class="num">${d}</td><td>${N(s.zh, s.py)}</td><td>${EN ? KIND_NAME[s.kind][1].replace(/(\S+) (\S+)$/, (m0, a, b) => `${a} ${hz(b)}`) : KIND_NAME[s.kind][0]}</td><td><span class="sym">${s.sym}</span></td><td>${EN ? s.bodyEn : s.bodyZh}</td><td><span class="el ${EL[s.el].cls}">${EN ? EL[s.el].en : s.el}</span></td><td class="wrapcell">${EN ? (s.noteEn || '').replace(/([㐀-鿿\u{20000}-\u{2ffff}]+)/gu, m0 => hz(m0)) : (s.noteZh || '')}</td></tr>`).join('')}</tbody></table>`;
   const five = [0, 2, 4, 7, 9];
@@ -1758,9 +1794,19 @@ function renderLegend(){
       `Yáng Xióng ${hz('揚雄')} orders his eighty-one tetragrams with the bottom line, jiā ${hz('家')}, changing fastest, as if the bottom line were the units digit. The xiāntiān ${hz('先天')} (Fúxī ${hz('伏羲')}) order of the sixty-four hexagrams does the opposite: the top line changes fastest and the bottom line slowest, so the bottom line is the leading digit. The lodges follow the Fúxī order, because a chord’s character rests mainly on its lowest interval (a fourth, a major third or a minor third) and the notes above it are derived; the bottom line is kept the most stable, and neighbouring lodges share their lower part.`)}</p>
     <p>${L('於是亢至女以天起，虛至畢以地起，觜至軫以人起。和弦標記仍按爻象：屬七和弦（地人人）為畢，小七和弦（人地人）為星，大七和弦（地人地）為昴。八十一首的名稱與編號不動，只在「太玄」頁提供伏羲式排列。',
       `So Kàng ${hz('亢')} to Nǚ ${hz('女')} begin with tiān, Xū ${hz('虛')} to Bì ${hz('畢')} with dì, and Zī ${hz('觜')} to Zhěn ${hz('軫')} with rén. The chord labels stay with their line patterns: the dominant seventh (dì rén rén) is Bì ${hz('畢')}, the minor seventh (rén dì rén) Xīng ${hz('星')}, the major seventh (dì rén dì) Mǎo ${hz('昴')}. The names and numbers of the eighty-one tetragrams are unchanged; the Tàixuán page only offers a Fúxī-style layout of them.`)}</p></article>
+  <article class="card"><div class="ct">${L('附註 · 黃鐘定在哪個音', 'Note · the pitch of Huángzhōng')}</div>
+    <p>${L('頁首可以把黃鐘定在 C、D 或 F。C 是現代論著通行的記法。F 見於錢德明（Amiot，1779），他把宮、商、角、徵、羽寫作 fa、sol、la、ut、ré。D 是日本樂律的對應：黃鐘相當於壱越。三者都只是記法；歷代黃鐘的實際音高各不相同，本頁不作考定。',
+      `Huángzhōng can be set to C, D or F at the top of the page. C is the usual convention in modern writing. F goes back to Amiot (1779), who wrote the notes gōng, shāng, jué, zhǐ, yǔ as fa, sol, la, ut, ré. D follows Japanese theory, where Huángzhōng answers to ichikotsu ${hz('壱越')}. All three are ways of writing: the actual pitch of Huángzhōng changed from dynasty to dynasty, and nothing is claimed about it here.`)}</p>
+    <p class="note">${L('三個選項的頻率取自同一條五度鏈：C = 256、D = 288、F = 341.33 Hz，所以三分損益之下 A 都是 432 Hz。鍵盤上的音不動，動的是律名，以及跟著律名走的辰、次、宮。',
+      'The three options take their frequency from one chain of fifths: C = 256, D = 288, F = 341.33 Hz, so in the sānfēn sǔnyì series A is 432 Hz under all three. The notes on the keyboard stay where they are. What moves is the lǜ names, and with them the chén, the stations and the signs.')}</p></article>
+  <article class="card"><div class="ct">${L('附註 · 十二律怎樣配十二宮', 'Note · how the signs are reckoned')}</div>
+    <p>${L('律配月，月配辰：《史記·律書》「十一月也，律中黃鍾……其於十二子為子」。辰配次：《晉書·天文志》列十二次，玄枵「於辰在子」。次配宮：七政四餘與明清曆書以辰、次稱十二宮，子宮玄枵就是寶瓶。於是黃鐘 = 子 = 玄枵 = 寶瓶，大呂 = 丑 = 星紀 = 摩羯，以下逆著十二宮的次序走一圈。',
+      `Each lǜ has a month and each month a chén ${hz('辰')}: the Shǐjì ${hz('史記')}, “Lǜshū” ${hz('律書')}, puts Huángzhōng in the eleventh month, which among the twelve branches is zǐ ${hz('子')}. Each chén has a station (cì ${hz('次')}): in the list of the Jìnshū ${hz('晉書')}, “Tiānwén zhì” ${hz('天文志')}, Xuánxiāo ${hz('玄枵')} is the station of zǐ. Each station has a sign: the qīzhèng sìyú ${hz('七政四餘')} astrologers and the Ming and Qing calendar books name the twelve signs by branch and station, and the house of zǐ, Xuánxiāo, is Aquarius. So Huángzhōng = zǐ = Xuánxiāo = Aquarius, Dàlǚ ${hz('大呂')} = chǒu ${hz('丑')} = Xīngjì ${hz('星紀')} = Capricorn, and so on, backwards through the zodiac.`)}</p>
+    <p class="note">${L('另一種算法看那個月太陽在哪裡：十一月冬至，日在星紀，即摩羯；鄭玄注《周禮·大師》說黃鍾「辰在星紀」，用的就是這一種。照此黃鐘在摩羯、大呂在寶瓶，十二律順著十二宮走。兩種算法正好差一個六合（子丑合、寅亥合……）。本頁取前一種，按辰名對應。',
+      `There is another way to reckon, by where the sun stands in the month of each lǜ. The eleventh month holds the winter solstice, when the sun is in Xīngjì, that is Capricorn; Zhèng Xuán’s ${hz('鄭玄')} note on the Zhōulǐ ${hz('周禮')}, Dàshī ${hz('大師')}, pairs Huángzhōng with Xīngjì in this way. Then Huángzhōng is Capricorn and Dàlǚ Aquarius, and the lǜ run forwards through the zodiac. The two reckonings differ by one liùhé ${hz('六合')} pairing (zǐ with chǒu, yín ${hz('寅')} with hài ${hz('亥')}, and so on). This page uses the first and goes by the name of the branch.`)}</p></article>
   <article class="card"><div class="ct">${L('換算', 'Arithmetic')}</div>
-    <div class="formula">${L('頻率比（三分損益） = 3ᵇ × 2ᵃ，b = 生鐘分步數\n頻率 = 256 × 頻率比（黃鐘 C4 = 256 Hz）\nlog₂ f = 8 + log₂(頻率比)\n音分 = 1200 × log₂(f ÷ 256)\n音程 = 兩音音分之差',
-      'ratio (Pythagorean) = 3ᵇ × 2ᵃ, b = shēngzhōngfēn step\nfrequency = 256 × ratio (Huángzhōng C4 = 256 Hz)\nlog₂ f = 8 + log₂(ratio)\ncents = 1200 × log₂(f ÷ 256)\ninterval = difference of cents')}</div>
+    <div class="formula">${L(`頻率比（三分損益） = 3ᵇ × 2ᵃ，b = 生鐘分步數\n頻率 = ${hzHz()} × 頻率比（黃鐘 ${WEST[HZ_PC]}4 = ${hzHz()} Hz）\nlog₂ f = ${hzLog()} + log₂(頻率比)\n音分 = 1200 × log₂(f ÷ ${hzHz()})\n音程 = 兩音音分之差`,
+      `ratio (Pythagorean) = 3ᵇ × 2ᵃ, b = shēngzhōngfēn step\nfrequency = ${hzHz()} × ratio (Huángzhōng ${WEST[HZ_PC]}4 = ${hzHz()} Hz)\nlog₂ f = ${hzLog()} + log₂(ratio)\ncents = 1200 × log₂(f ÷ ${hzHz()})\ninterval = difference of cents`)}</div>
     <p class="note">${L('純律以三分損益下的主音為基準，再按 5-limit 比例取音。三分損益固定十二律，換主音時仲呂到黃鐘的五度只有 678.5 音分。',
       `Just intonation takes the tonic from the Pythagorean series and builds 5-limit ratios above it. With the twelve Pythagorean lǜ fixed, the fifth from Zhònglǚ ${hz('仲呂')} to Huángzhōng is only 678.5 cents.`)}</p></article>${SITE ? `
   <article class="card"><div class="ct">${L('名目 · Musicomancy', 'The name · Musicomancy')}</div>
@@ -1948,8 +1994,8 @@ function renderEggStatic(){
   $('#eggNote').innerHTML = `<div class="ct">${L('名目與出處', 'Names and sources')}</div>
     <p>${L('《漢書·揚雄傳》：「故《玄》三方、九州、二十七部、八十一家、二百四十三表、七百二十九贊。」本譜的太玄爻自下而上是家、部、州、方；這一頁在家的下面再添一爻當作表。《太玄》本身沒有第五爻，這是借用。再往下每表三贊，共七百二十九贊，正好留給第六爻。',
       `The Hànshū ${hz('漢書')}, “Biography of Yáng Xióng” ${hz('揚雄傳')}: ${hz('故《玄》三方、九州、二十七部、八十一家、二百四十三表、七百二十九贊')} (“So the Xuán has three fāng, nine zhōu, twenty-seven bù, eighty-one jiā, two hundred and forty-three biǎo and seven hundred and twenty-nine zàn”). In this notation the Tàixuán lines are, bottom up, jiā ${hz('家')}, bù ${hz('部')}, zhōu ${hz('州')}, fāng ${hz('方')}; this page adds one more line below jiā and calls it biǎo ${hz('表')}. The Tàixuán itself has no fifth line: the usage is borrowed. Below it each biǎo has three zàn ${hz('贊')}, 729 in all, which would be a sixth line.`)}</p>
-    <p>${L('天、地、人與三種切法的對應是本頁自己定的，薩菲丁的書裡沒有；他只用了第一式。十七個音的音高依通行的整理：從起音往上四個五度、往下十二個五度，都是 2 和 3 的比。發聲以 C4 = 256 Hz 為準，不隨頁首的律制選項改變。',
-      `The matching of tiān, dì and rén with the three cuts is this page’s own; nothing like it is in Ṣafī al-Dīn, who used only the first figure. The pitches follow the usual reconstruction: four fifths above the starting note and twelve below, all ratios of 2 and 3. Sound is always given from C4 = 256 Hz and does not follow the tuning chosen at the top of the page.`)}</p>`;
+    <p>${L('天、地、人與三種切法的對應是本頁自己定的，薩菲丁的書裡沒有；他只用了第一式。十七個音的音高依通行的整理：從起音往上四個五度、往下十二個五度，都是 2 和 3 的比。發聲以 C4 = 256 Hz 為準，不隨頁首的律制與黃鐘選項改變。',
+      `The matching of tiān, dì and rén with the three cuts is this page’s own; nothing like it is in Ṣafī al-Dīn, who used only the first figure. The pitches follow the usual reconstruction: four fifths above the starting note and twelve below, all ratios of 2 and 3. Sound is always given from C4 = 256 Hz and follows neither the tuning nor the Huángzhōng setting at the top of the page.`)}</p>`;
 }
 function eggFreqs(ps){
   const f0 = 256 * 2 ** (eC(ps[0]) / 1200), out = [f0];
@@ -2002,8 +2048,13 @@ function route(){
   });
 }
 
+function presetLabel(p){
+  if (p.tz == null) return EN ? esc(p.en) + (p.hz ? ' ' + hz(p.hz) : '') : esc(p.zh);
+  const l = LU[p.lu];
+  return EN ? `${esc(p.en)} · ${l.py} ${p.tp} ${hz(l.zh + p.tz)}` : `${esc(p.zh)} · ${l.zh}${p.tz}`;
+}
 function renderPresets(){
-  $('#presets').innerHTML = PRESETS.map((p, i) => `<button type="button" class="btn" data-preset="${i}">${EN ? esc(p.en) + (p.hz ? ' ' + hz(p.hz) : '') : esc(p.zh)}</button>`).join('');
+  $('#presets').innerHTML = PRESETS.map((p, i) => `<button type="button" class="btn" data-preset="${i}">${presetLabel(p)}</button>`).join('');
 }
 // 換語言：保留各選單的選擇，把所有文字重畫一遍。
 function renderAll(){
@@ -2026,6 +2077,14 @@ function init(){
   $('#lang').addEventListener('change', e => {
     EN = e.target.value !== 'zh';
     try { localStorage.setItem(LANG_KEY, EN ? 'en' : 'zh'); } catch (err){}
+    renderAll();
+  });
+  // 換黃鐘：鍵盤上的音不動，律名、頻率和跟著律名走的辰、次、宮全部重算。
+  $('#hzSel').addEventListener('change', e => {
+    const sample = $('#sheetInput').value === sheetDefault();
+    setHuangzhong(+e.target.value);
+    try { localStorage.setItem(HZ_KEY, String(HZ_PC)); } catch (err){}
+    if (sample) $('#sheetInput').value = sheetDefault();
     renderAll();
   });
   fillStatic();
@@ -2062,8 +2121,8 @@ function init(){
     const c = e.target.closest('[data-chord]');
     if (c) loadChord(c.dataset.chord.split('').map(Number), +c.dataset.root);
   });
-  $('#guaTonic').innerHTML = luOptions(0);
-  $('#xuanRoot').innerHTML = luOptions(0);
+  $('#guaTonic').innerHTML = luOptions(HZ_PC);
+  $('#xuanRoot').innerHTML = luOptions(HZ_PC);
   $('#guaTonic').addEventListener('change', renderGuaGrid);
   $('#guaOrder').addEventListener('change', renderGuaGrid);
   $('#xuanRoot').addEventListener('change', renderXuanGrid);
