@@ -1,5 +1,7 @@
 # Musicomancy
 
+![A keyboard labelled with the twelve lǜ, and the D Dorian scale written as hexagram 49](musicomancy-card.png)
+
 Music written in the signs of divination: a notation game in one self-contained web page (English / 中文).
 
 **Live demo:** https://skatophagos.github.io/musicomancy/
