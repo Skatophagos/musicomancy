@@ -4,7 +4,7 @@
 
 Music written in the signs of divination: a notation game in one self-contained web page (English / 中文).
 
-**Live demo:** https://skatophagos.github.io/musicomancy/
+**Live demo:** https://koprophagos.neocities.org/musicomancy
 
 Open `index.html` in any browser to run it offline. No installation, no build step. (The typefaces come from Google Fonts when the machine is online; offline the page falls back to system fonts.)
 
